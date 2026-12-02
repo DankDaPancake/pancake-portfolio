@@ -1,7 +1,7 @@
 name: Deploy portfolio to GitHub Pages
 on:
   push:
-    branches: [portfolio-rebuild]
+    branches: [master]
   workflow_dispatch:
 
 concurrency:
@@ -30,7 +30,7 @@ jobs:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/portfolio-rebuild'
+    if: github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
     permissions:
