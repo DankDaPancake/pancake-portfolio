@@ -2,9 +2,6 @@
   "name": "pancake-portfolio",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs && tailwindcss -i assets/tailwind.css -o assets/site.css --content index.html --minify"
-  },
-  "devDependencies": {
-    "tailwindcss": "3.4.19"
+    "build": "node scripts/build.mjs"
   }
 }
