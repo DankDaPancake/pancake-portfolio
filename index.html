@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minh Nguyễn — Specialty Coffee Menu Portfolio</title>
+
+  <!-- Google Fonts: Fraunces (Serif), Inter (Sans), JetBrains Mono (Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body class="bg-[#FAF7F2] text-[#2C1E18] font-sans-menu antialiased selection:bg-[#C27D38]/20 selection:text-[#2C1E18]">
+
+  <!-- Design draft. Replace the sample identity, content, and contact details before launch. -->
+  <!-- Main Editorial Menu Container -->
+  <div class="max-w-4xl mx-auto px-6 sm:px-10 md:px-14 py-10 sm:py-16">
+
+    <!-- =================================================================== -->
+    <!-- 1. TOP MENU HEADER / MASTHEAD                                       -->
+    <!-- =================================================================== -->
+    <header id="top" class="pb-8 border-b border-[#E2D9CC]">
+      <!-- Top Edition Meta Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-6 mb-6 border-b border-[#E2D9CC]/70 font-mono-menu text-[11px] uppercase tracking-[0.18em] text-[#6E5C52]">
+        <span>EDITION NO. 04 &bull; SAIGON</span>
+        <span class="inline-flex items-center gap-2 text-[#6F7D63]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#6F7D63]"></span>
+          AVAILABLE FOR SELECT ROLES
+        </span>
+      </div>
+
+      <!-- Brand Name & Static Anchor Navigation -->
+      <div class="flex flex-col md:flex-row md:items-baseline justify-between gap-5">
+        <div>
+          <a href="#top" class="font-serif-menu text-2xl sm:text-3xl font-medium tracking-tight text-[#2C1E18]">
+            Minh Nguyễn
+          </a>
+          <p class="font-mono-menu text-xs text-[#6E5C52] mt-1 tracking-wide">
+            Software Engineer &amp; Systems Architect
+          </p>
+        </div>
+
+        <nav aria-label="Menu Navigation" class="no-print flex flex-wrap items-center gap-x-6 gap-y-2 font-mono-menu text-xs uppercase tracking-wider text-[#6E5C52]">
+          <a href="#signature-brews" class="hover:text-[#C27D38] transition-colors">Signature Brews</a>
+          <a href="#house-blend" class="hover:text-[#C27D38] transition-colors">House Blend</a>
+          <a href="#brew-log" class="hover:text-[#C27D38] transition-colors">Brew Log</a>
+          <a href="#grab-a-coffee" class="text-[#2C1E18] border-b border-[#C27D38] pb-0.5 hover:text-[#C27D38] transition-colors">Grab a Coffee</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO / WELCOME NOTE                                              -->
+    <!-- =================================================================== -->
+    <section class="py-16 sm:py-24 border-b border-[#E2D9CC]">
+      <p class="font-mono-menu text-xs uppercase tracking-[0.2em] text-[#C27D38] mb-5">
+        Welcome Note &mdash; Tasting Menu
+      </p>
+
+      <h1 class="font-serif-menu text-4xl sm:text-5xl md:text-[54px] font-light leading-[1.12] tracking-tight text-[#2C1E18] max-w-3xl">
+        Crafting resilient backend systems &amp; quiet interfaces, poured with precision.
+      </h1>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <p class="md:col-span-8 text-base sm:text-[17px] text-[#6E5C52] leading-relaxed font-light">
+          Good software shares the same philosophy as a carefully dialed-in pour-over:
+          <span class="text-[#2C1E18] font-normal">clarity over clutter</span>, balanced proportions, and respect for every detail beneath the surface.
+          Over the past 4+ years in Saigon, I’ve focused on designing clean APIs, scalable data pipelines, and maintainable web products.
+        </p>
+
+        <!-- Small Roastery Spec Card -->
+        <div class="md:col-span-4 rounded-xl bg-[#F4EFE6] border border-[#E2D9CC] p-4 font-mono-menu text-[11px] space-y-2 text-[#6E5C52]">
+          <div class="flex justify-between">
+            <span class="uppercase tracking-wider">Origin</span>
+            <span class="text-[#2C1E18]">Ho Chi Minh City</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="uppercase tracking-wider">Focus</span>
+            <span class="text-[#2C1E18]">Backend &amp; Data</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="uppercase tracking-wider">Method</span>
+            <span class="text-[#2C1E18]">Clean &amp; Minimal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SIGNATURE BREWS (SELECTED PROJECTS)                              -->
+    <!-- =================================================================== -->
+    <section id="signature-brews" class="py-16 sm:py-20 border-b border-[#E2D9CC]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-12">
+        <div>
+          <p class="font-mono-menu text-[11px] uppercase tracking-[0.2em] text-[#6E5C52] mb-2">
+            Section I &mdash; Selected Projects
+          </p>
+          <h2 class="font-serif-menu text-3xl sm:text-4xl font-normal text-[#2C1E18]">
+            Signature Brews
+          </h2>
+        </div>
+        <span class="font-mono-menu text-xs text-[#6E5C52]">
+          04 Curated Works
+        </span>
+      </div>
+
+      <div class="space-y-12">
+        <!-- Project 01 -->
+        <article class="pb-10 border-b border-[#E2D9CC]">
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono-menu text-xs text-[#C27D38] font-medium">01</span>
+              <h3 class="font-serif-menu text-xl sm:text-2xl text-[#2C1E18]">
+                Saigon Stream &mdash; Real-Time ETL Pipeline
+              </h3>
+            </div>
+            <div class="hidden sm:block dotted-leader"></div>
+            <span class="font-mono-menu text-xs text-[#6E5C52] shrink-0">2025 &middot; FinTech</span>
+          </div>
+
+          <p class="mt-3.5 text-sm sm:text-[15px] text-[#6E5C52] leading-relaxed max-w-2xl">
+            Event-driven transaction processing pipeline handling 18,000 events/second with sub-120ms p99 latency. Redesigned storage partitioning to cut cloud infrastructure costs by 40%.
+          </p>
+
+          <!-- Structured Coffee Metadata -->
+          <div class="mt-5 rounded-xl bg-[#F4EFE6]/80 border border-[#E2D9CC] px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-menu text-xs">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Tasting Notes</span>
+              <span class="text-[#2C1E18]">Python, Kafka, ClickHouse</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Roast Level</span>
+              <span class="text-[#2C1E18]">High Scale &middot; 18k req/s</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Origin</span>
+              <span class="text-[#2C1E18]">Lead Backend Engineer</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="pb-10 border-b border-[#E2D9CC]">
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono-menu text-xs text-[#C27D38] font-medium">02</span>
+              <h3 class="font-serif-menu text-xl sm:text-2xl text-[#2C1E18]">
+                KafeMetrics &mdash; Multi-Tenant Analytics API
+              </h3>
+            </div>
+            <div class="hidden sm:block dotted-leader"></div>
+            <span class="font-mono-menu text-xs text-[#6E5C52] shrink-0">2024 &middot; Retail SaaS</span>
+          </div>
+
+          <p class="mt-3.5 text-sm sm:text-[15px] text-[#6E5C52] leading-relaxed max-w-2xl">
+            Unified revenue and inventory reporting platform serving 120+ specialty F&amp;B outlets. Built multi-layer Redis caching, granular RBAC, and scheduled PDF/CSV exports.
+          </p>
+
+          <div class="mt-5 rounded-xl bg-[#F4EFE6]/80 border border-[#E2D9CC] px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-menu text-xs">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Tasting Notes</span>
+              <span class="text-[#2C1E18]">FastAPI, PostgreSQL, Redis</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Roast Level</span>
+              <span class="text-[#2C1E18]">Medium-Dark &middot; 99.98% SLA</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Origin</span>
+              <span class="text-[#2C1E18]">Full-Stack Engineer</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="pb-10 border-b border-[#E2D9CC]">
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono-menu text-xs text-[#C27D38] font-medium">03</span>
+              <h3 class="font-serif-menu text-xl sm:text-2xl text-[#2C1E18]">
+                DripDoc &mdash; Internal Developer Portal
+              </h3>
+            </div>
+            <div class="hidden sm:block dotted-leader"></div>
+            <span class="font-mono-menu text-xs text-[#6E5C52] shrink-0">2024 &middot; Platform</span>
+          </div>
+
+          <p class="mt-3.5 text-sm sm:text-[15px] text-[#6E5C52] leading-relaxed max-w-2xl">
+            Automated service catalog synchronizing OpenAPI schemas and architecture graphs across 30+ microservices, reducing new engineer onboarding time from two weeks to three days.
+          </p>
+
+          <div class="mt-5 rounded-xl bg-[#F4EFE6]/80 border border-[#E2D9CC] px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-menu text-xs">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Tasting Notes</span>
+              <span class="text-[#2C1E18]">Go, Next.js, TypeScript</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Roast Level</span>
+              <span class="text-[#2C1E18]">Medium &middot; 30+ Services</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Origin</span>
+              <span class="text-[#2C1E18]">Core Maintainer</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article>
+          <div class="flex items-baseline justify-between gap-2">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono-menu text-xs text-[#C27D38] font-medium">04</span>
+              <h3 class="font-serif-menu text-xl sm:text-2xl text-[#2C1E18]">
+                RoastQueue &mdash; Lightweight Job Runner
+              </h3>
+            </div>
+            <div class="hidden sm:block dotted-leader"></div>
+            <span class="font-mono-menu text-xs text-[#6E5C52] shrink-0">2023 &middot; Open Source</span>
+          </div>
+
+          <p class="mt-3.5 text-sm sm:text-[15px] text-[#6E5C52] leading-relaxed max-w-2xl">
+            Minimalist background task queue built on Python and Redis Streams with exponential backoff, dead-letter queues, and zero-config observability metrics.
+          </p>
+
+          <div class="mt-5 rounded-xl bg-[#F4EFE6]/80 border border-[#E2D9CC] px-4 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono-menu text-xs">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Tasting Notes</span>
+              <span class="text-[#2C1E18]">Python, Redis, Pytest</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Roast Level</span>
+              <span class="text-[#2C1E18]">Light &middot; 420+ GitHub Stars</span>
+            </div>
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-[#C27D38] mb-0.5">Origin</span>
+              <span class="text-[#2C1E18]">Creator &amp; Author</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. HOUSE BLEND (SKILLS & TECH STACK)                                -->
+    <!-- =================================================================== -->
+    <section id="house-blend" class="py-16 sm:py-20 border-b border-[#E2D9CC]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-12">
+        <div>
+          <p class="font-mono-menu text-[11px] uppercase tracking-[0.2em] text-[#6E5C52] mb-2">
+            Section II &mdash; Capabilities
+          </p>
+          <h2 class="font-serif-menu text-3xl sm:text-4xl font-normal text-[#2C1E18]">
+            House Blend
+          </h2>
+        </div>
+        <span class="font-mono-menu text-xs text-[#6E5C52]">
+          Daily Technical Stack
+        </span>
+      </div>
+
+      <!-- Two-Column Tasting Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+
+        <!-- Category 1: Core Languages -->
+        <div>
+          <h3 class="font-mono-menu text-xs uppercase tracking-[0.18em] text-[#C27D38] pb-3 border-b border-[#E2D9CC] mb-4">
+            01 / Core Languages
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Python</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Primary &middot; 4+ yrs</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">TypeScript / Node.js</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Production</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Go (Golang)</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Microservices</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">SQL (PostgreSQL)</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Query Tuning</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category 2: Data & Backend -->
+        <div>
+          <h3 class="font-mono-menu text-xs uppercase tracking-[0.18em] text-[#C27D38] pb-3 border-b border-[#E2D9CC] mb-4">
+            02 / Data &amp; Backend
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">FastAPI &amp; GraphQL</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">REST / RPC</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Apache Kafka &amp; Airflow</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Streaming</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">ClickHouse &amp; Redis</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">OLAP / Cache</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">System Architecture</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Distributed</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category 3: Frontend & Design -->
+        <div>
+          <h3 class="font-mono-menu text-xs uppercase tracking-[0.18em] text-[#C27D38] pb-3 border-b border-[#E2D9CC] mb-4">
+            03 / Frontend &amp; Design
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">React &amp; Next.js</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Web Apps</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Tailwind CSS</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Design Systems</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Data Visualization</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Dashboards</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Accessibility &amp; UI</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Editorial</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category 4: DevOps & Tooling -->
+        <div>
+          <h3 class="font-mono-menu text-xs uppercase tracking-[0.18em] text-[#C27D38] pb-3 border-b border-[#E2D9CC] mb-4">
+            04 / DevOps &amp; Tooling
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Docker &amp; Kubernetes</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Containers</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">AWS &amp; Terraform</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Cloud IaC</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">GitHub Actions</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">CI / CD</span>
+            </li>
+            <li class="flex items-baseline">
+              <span class="font-medium text-[#2C1E18]">Prometheus &amp; Grafana</span>
+              <span class="dotted-leader"></span>
+              <span class="font-mono-menu text-xs text-[#6E5C52]">Observability</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. BREW LOG (EXPERIENCE / BACKGROUND)                               -->
+    <!-- =================================================================== -->
+    <section id="brew-log" class="py-16 sm:py-20 border-b border-[#E2D9CC]">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-12">
+        <div>
+          <p class="font-mono-menu text-[11px] uppercase tracking-[0.2em] text-[#6E5C52] mb-2">
+            Section III &mdash; Roastery Log
+          </p>
+          <h2 class="font-serif-menu text-3xl sm:text-4xl font-normal text-[#2C1E18]">
+            Brew Log
+          </h2>
+        </div>
+        <span class="font-mono-menu text-xs text-[#6E5C52]">
+          2021 &mdash; Present
+        </span>
+      </div>
+
+      <div class="divide-y divide-[#E2D9CC]">
+        <!-- Entry 1 -->
+        <div class="py-7 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+          <div class="sm:col-span-3 font-mono-menu text-xs text-[#6E5C52] pt-1">
+            <span class="text-[#C27D38] block mb-0.5">2024 &mdash; PRESENT</span>
+            <span>Ho Chi Minh City</span>
+          </div>
+          <div class="sm:col-span-9">
+            <h3 class="font-serif-menu text-xl text-[#2C1E18]">
+              Senior Backend Engineer &mdash; PayFlow Vietnam
+            </h3>
+            <p class="mt-2 text-sm text-[#6E5C52] leading-relaxed">
+              Leading the core settlement &amp; streaming data team serving 2M+ monthly active users. Architected real-time fraud monitoring pipelines and mentored four mid-level engineers.
+            </p>
+          </div>
+        </div>
+
+        <!-- Entry 2 -->
+        <div class="py-7 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+          <div class="sm:col-span-3 font-mono-menu text-xs text-[#6E5C52] pt-1">
+            <span class="text-[#2C1E18] block mb-0.5">2022 &mdash; 2024</span>
+            <span>Ho Chi Minh City</span>
+          </div>
+          <div class="sm:col-span-9">
+            <h3 class="font-serif-menu text-xl text-[#2C1E18]">
+              Software Engineer &mdash; CloudBean Tech
+            </h3>
+            <p class="mt-2 text-sm text-[#6E5C52] leading-relaxed">
+              Built multi-tenant analytics APIs and POS synchronization services for F&amp;B retail chains. Improved average API response time by 55% through query optimization and Redis caching.
+            </p>
+          </div>
+        </div>
+
+        <!-- Entry 3 -->
+        <div class="py-7 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6">
+          <div class="sm:col-span-3 font-mono-menu text-xs text-[#6E5C52] pt-1">
+            <span class="text-[#2C1E18] block mb-0.5">2021 &mdash; 2022</span>
+            <span>Saigon</span>
+          </div>
+          <div class="sm:col-span-9">
+            <h3 class="font-serif-menu text-xl text-[#2C1E18]">
+              B.Sc. in Computer Science &mdash; VNU-HCM
+            </h3>
+            <p class="mt-2 text-sm text-[#6E5C52] leading-relaxed">
+              Focused on distributed systems, database internals, and software engineering fundamentals. Thesis on fault-tolerant stream processing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. GRAB A COFFEE (CONTACT & FOOTER)                                 -->
+    <!-- =================================================================== -->
+    <footer id="grab-a-coffee" class="pt-16 pb-6">
+      <div class="rounded-2xl bg-[#F4EFE6] border border-[#E2D9CC] p-8 sm:p-10">
+        <p class="font-mono-menu text-[11px] uppercase tracking-[0.2em] text-[#6F7D63] mb-3">
+          Grab a Coffee
+        </p>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div class="max-w-lg">
+            <h2 class="font-serif-menu text-2xl sm:text-3xl font-normal text-[#2C1E18] leading-snug">
+              Have a complex system to build, or just want to talk coffee in Saigon?
+            </h2>
+            <p class="mt-3 text-sm text-[#6E5C52] leading-relaxed">
+              Always happy to chat about backend architecture, data engineering, or grab a hand-brewed pour-over in District 1 or District 3.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-3 shrink-0">
+            <span
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#2C1E18] text-[#FAF7F2] font-mono-menu text-xs tracking-wide hover:bg-[#C27D38] transition-colors"
+            >
+              minh.nguyen@brewcode.dev
+            </span>
+            <span
+              class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#FAF7F2] border border-[#E2D9CC] text-[#2C1E18] font-mono-menu text-xs tracking-wide hover:border-[#C27D38] transition-colors"
+            >
+              Download Menu (CV) &darr;
+            </span>
+          </div>
+        </div>
+
+        <!-- Social Links Row -->
+        <div class="mt-8 pt-6 border-t border-[#E2D9CC] flex flex-wrap items-center justify-between gap-4 font-mono-menu text-xs text-[#6E5C52]">
+          <div class="flex flex-wrap items-center gap-6">
+            <span class="hover:text-[#2C1E18] transition-colors">GitHub &nearr;</span>
+            <span class="hover:text-[#2C1E18] transition-colors">LinkedIn &nearr;</span>
+            <span class="hover:text-[#2C1E18] transition-colors">Email &nearr;</span>
+          </div>
+          <span class="text-[#6F7D63]">Response time: &lt; 24 hours</span>
+        </div>
+      </div>
+
+      <!-- Subtle Colophon Footer -->
+      <div class="mt-12 pt-6 border-t border-[#E2D9CC] flex flex-col sm:flex-row justify-between items-center gap-2 font-mono-menu text-[11px] text-[#6E5C52]">
+        <span>&copy; 2026 Minh Nguyễn &mdash; Edition No. 04</span>
+        <span>Set in Fraunces, Inter &amp; JetBrains Mono &bull; Brewed in Saigon</span>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
