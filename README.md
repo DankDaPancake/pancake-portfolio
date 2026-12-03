@@ -10,3 +10,7 @@ The site uses static HTML and CSS. Run `npm run build` with Node.js to generate 
 - `scripts/build.mjs` combines the layout and sections into the static entry point.
 
 Add future animation by section ID. Keep the content visible without JavaScript and use `prefers-reduced-motion` to provide a static experience for visitors who request it.
+
+## Release
+
+Open a pull request into `master` for each change. Merging into `master` triggers the GitHub Pages workflow.

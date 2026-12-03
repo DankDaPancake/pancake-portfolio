@@ -38,7 +38,7 @@ Domain thuộc tài khoản của bạn và đã chốt địa chỉ chính. [Ư
 
 ## Phase 3 — Phát hành trên URL GitHub Pages
 
-- [ ] Agent kiểm tra nguồn publish và custom domain hiện tại trong GitHub Pages, cùng trạng thái bản Vercel cũ nếu còn truy cập được. Ghi lại cấu hình đang dùng. Nếu gh-pages đã là nguồn publish, push vào nhánh sẽ phát hành ngay.
+- [ ] Agent kiểm tra nguồn publish và custom domain hiện tại trong GitHub Pages. Ghi lại cấu hình đang dùng. Nếu gh-pages đã là nguồn publish, push vào nhánh sẽ phát hành ngay.
 
 - [ ] Agent chuẩn bị danh sách tệp publish. Bản hiện tại có danh tính và email mẫu, nội dung minh họa và nhãn tải CV chưa gắn tệp. Bạn chỉ cần duyệt bản nào được public. Nếu muốn thử hạ tầng ngay, agent có thể chuẩn bị một bản thử được ghi rõ là preview và bỏ các thông tin mẫu dễ bị hiểu là thật. Giữ `noindex` trên bản thử nếu cần và coi URL Pages là công khai.
 - [ ] Reviewer kiểm tra tệp trong artifact, đường dẫn dưới `/pancake-portfolio/`, mẫu thông tin cá nhân, nút chưa có đích và cấu hình nhánh. Bạn xác nhận bản nào được công khai và reviewer duyệt SHA trước lần push phát hành đầu tiên.
