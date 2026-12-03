@@ -4,7 +4,7 @@
     /* Conveyor belt dash movement */
     .belt-track {
       stroke-dasharray: 10 10;
-      animation: beltMove 1.8s linear infinite;
+      animation: var(--ambient-motion, beltMove 1.8s linear infinite);
     }
 
     @keyframes beltMove {
@@ -29,13 +29,13 @@
     .spin-slow {
       transform-box: fill-box;
       transform-origin: center;
-      animation: spinClockwise 14s linear infinite;
+      animation: var(--ambient-motion, spinClockwise 14s linear infinite);
     }
 
     .spin-reverse {
       transform-box: fill-box;
       transform-origin: center;
-      animation: spinCounter 10s linear infinite;
+      animation: var(--ambient-motion, spinCounter 10s linear infinite);
     }
 
     @keyframes spinClockwise {
@@ -52,7 +52,7 @@
     .flame-flicker {
       transform-box: fill-box;
       transform-origin: bottom center;
-      animation: flamePulse 1.6s ease-in-out infinite alternate;
+      animation: var(--ambient-motion, flamePulse 1.6s ease-in-out infinite alternate);
     }
 
     @keyframes flamePulse {
@@ -73,7 +73,7 @@
     /* V60 coffee pour stream */
     .pour-stream {
       stroke-dasharray: 6 6;
-      animation: pourFlow 0.9s linear infinite;
+      animation: var(--ambient-motion, pourFlow 0.9s linear infinite);
     }
 
     @keyframes pourFlow {
@@ -83,7 +83,7 @@
 
     /* Rising steam curls */
     .steam-curl {
-      animation: steamRise 3.2s ease-in-out infinite;
+      animation: var(--ambient-motion, steamRise 3.2s ease-in-out infinite);
     }
     .steam-curl.s2 { animation-delay: 1s; }
     .steam-curl.s3 { animation-delay: 2s; }
