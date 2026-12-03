@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="{{root}}assets/site.css?v=roast-milestones" />
+  <link rel="stylesheet" href="{{root}}assets/site.css?v=brew-grind" />
 </head>
 <body id="stage-origin">
 
@@ -245,6 +245,34 @@
         delete roast.dataset.roastStage;
         marks.forEach((mark) => mark.removeAttribute('data-active'));
         ['turn', 'color', 'heat', 'remaining'].forEach((name) => roast.style.removeProperty('--roast-' + name));
+      });
+
+      const brew = document.querySelector('.brew-scene');
+      const brewSteps = [...brew.querySelectorAll('.brew-steps li')];
+      const brewProperties = ['turn', 'drop', 'beans', 'grounds-x', 'grounds-y', 'powder', 'flow', 'swirl', 'fill'];
+
+      observeScroll(brew, () => {
+        const progress = clamp((window.innerHeight * 0.55 - brew.getBoundingClientRect().top) / (window.innerHeight * 0.67));
+        const grind = clamp(progress / 0.34);
+        const transfer = clamp((progress - 0.34) / 0.28);
+        const extract = clamp((progress - 0.62) / 0.38);
+        const values = [
+          grind * 420 + 'deg',
+          grind * 64 + 'px',
+          1 - clamp((grind - 0.75) / 0.25),
+          transfer * 242 + 'px',
+          (transfer * -52) + 'px',
+          progress >= 0.34 && progress < 0.62 ? 1 : 0,
+          Math.min(extract * 5, (1 - extract) * 6, 1),
+          -extract * 34,
+          clamp((extract - 0.1) / 0.9),
+        ];
+        brewProperties.forEach((name, i) => brew.style.setProperty('--brew-' + name, String(values[i])));
+        const active = progress < 0.34 ? 0 : progress < 0.62 ? 1 : 2;
+        brewSteps.forEach((step, i) => step.toggleAttribute('data-active', i === active));
+      }, () => {
+        brewProperties.forEach((name) => brew.style.removeProperty('--brew-' + name));
+        brewSteps.forEach((step) => step.removeAttribute('data-active'));
       });
     })();
   </script>

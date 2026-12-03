@@ -222,5 +222,17 @@
   "review10": {
     "en": "BATCH",
     "vi": "MẺ"
+  },
+  "brewGrind": {
+    "en": "Grind the beans",
+    "vi": "Xay hạt"
+  },
+  "brewTransfer": {
+    "en": "Transfer the grounds",
+    "vi": "Chuyển bột vào phễu"
+  },
+  "brewExtract": {
+    "en": "Extract into the carafe",
+    "vi": "Chiết xuất vào bình"
   }
 }

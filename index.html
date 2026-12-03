@@ -14,7 +14,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./assets/site.css?v=roast-milestones" />
+  <link rel="stylesheet" href="./assets/site.css?v=brew-grind" />
 </head>
 <body id="stage-origin">
 
@@ -337,16 +337,17 @@
       </div>
 
 
-      <div class="illustration-stage reveal">
+      <div class="illustration-stage brew-scene">
         <svg viewBox="0 0 680 165" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Burr grinder gears and V60 pour-over extraction">
 
+          <g class="brew-beans" fill="#6B3E26"><ellipse cx="120" cy="18" rx="6" ry="4" /><ellipse cx="137" cy="25" rx="6" ry="4" /><ellipse cx="152" cy="13" rx="6" ry="4" /></g>
           <g transform="translate(80, 26)">
-            <g class="spin-slow">
+            <g class="brew-burr brew-burr-large">
               <circle cx="52" cy="56" r="32" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-dasharray="8 5" />
               <circle cx="52" cy="56" r="20" fill="#EBE0D2" stroke="#C47335" stroke-width="1.6" />
               <circle cx="52" cy="56" r="6" fill="#261B14" />
             </g>
-            <g class="spin-reverse">
+            <g class="brew-burr brew-burr-small">
               <circle cx="116" cy="78" r="22" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-dasharray="6 4" />
               <circle cx="116" cy="78" r="11" fill="#EBE0D2" stroke="#637A5B" stroke-width="1.5" />
               <circle cx="116" cy="78" r="4" fill="#261B14" />
@@ -357,24 +358,27 @@
 
           <path d="M250 82 L380 82" stroke="#DFD3C3" stroke-width="2" stroke-dasharray="5 5" />
           <polygon points="380,77 390,82 380,87" fill="#C47335" />
+          <g class="brew-grounds" fill="#6B3E26"><circle cx="255" cy="76" r="3" /><circle cx="268" cy="83" r="2.5" /><circle cx="280" cy="77" r="2" /></g>
 
 
           <g transform="translate(435, 10)">
 
             <path d="M36 14 L124 14 L96 62 L64 62 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" />
+            <ellipse class="brew-water" cx="80" cy="26" rx="24" ry="5" fill="none" stroke="#637A5B" stroke-width="2" stroke-dasharray="8 5" />
             <path d="M52 38 L108 38 L96 62 L64 62 Z" fill="#8C4E27" opacity="0.85" />
 
-            <line x1="80" y1="62" x2="80" y2="108" stroke="#C47335" stroke-width="2.5" class="pour-stream" />
+            <line x1="80" y1="62" x2="80" y2="108" stroke="#C47335" stroke-width="2.5" class="brew-stream" />
 
             <path d="M58 64 L102 64 L122 134 C124 141 119 146 112 146 L48 146 C41 146 36 141 38 134 Z" fill="#FAF6F0" fill-opacity="0.65" stroke="#261B14" stroke-width="2" />
 
-            <path d="M47 108 L113 108 L120 133 C122 139 118 144 112 144 L48 144 C42 144 38 139 40 133 Z" fill="#4A2E1F" opacity="0.92" />
+            <path class="brew-liquid" d="M47 108 L113 108 L120 133 C122 139 118 144 112 144 L48 144 C42 144 38 139 40 133 Z" fill="#4A2E1F" opacity="0.92" />
           </g>
         </svg>
         <div class="illustration-caption">
           <span>FIG. 03 &mdash; BURR GRINDING &amp; V60 EXTRACTION</span>
           <span>TDS: 1.38% &middot; BALANCED</span>
         </div>
+        <ol class="brew-steps"><li>Grind the beans</li><li>Transfer the grounds</li><li>Extract into the carafe</li></ol>
       </div>
 
 
@@ -654,6 +658,34 @@
         delete roast.dataset.roastStage;
         marks.forEach((mark) => mark.removeAttribute('data-active'));
         ['turn', 'color', 'heat', 'remaining'].forEach((name) => roast.style.removeProperty('--roast-' + name));
+      });
+
+      const brew = document.querySelector('.brew-scene');
+      const brewSteps = [...brew.querySelectorAll('.brew-steps li')];
+      const brewProperties = ['turn', 'drop', 'beans', 'grounds-x', 'grounds-y', 'powder', 'flow', 'swirl', 'fill'];
+
+      observeScroll(brew, () => {
+        const progress = clamp((window.innerHeight * 0.55 - brew.getBoundingClientRect().top) / (window.innerHeight * 0.67));
+        const grind = clamp(progress / 0.34);
+        const transfer = clamp((progress - 0.34) / 0.28);
+        const extract = clamp((progress - 0.62) / 0.38);
+        const values = [
+          grind * 420 + 'deg',
+          grind * 64 + 'px',
+          1 - clamp((grind - 0.75) / 0.25),
+          transfer * 242 + 'px',
+          (transfer * -52) + 'px',
+          progress >= 0.34 && progress < 0.62 ? 1 : 0,
+          Math.min(extract * 5, (1 - extract) * 6, 1),
+          -extract * 34,
+          clamp((extract - 0.1) / 0.9),
+        ];
+        brewProperties.forEach((name, i) => brew.style.setProperty('--brew-' + name, String(values[i])));
+        const active = progress < 0.34 ? 0 : progress < 0.62 ? 1 : 2;
+        brewSteps.forEach((step, i) => step.toggleAttribute('data-active', i === active));
+      }, () => {
+        brewProperties.forEach((name) => brew.style.removeProperty('--brew-' + name));
+        brewSteps.forEach((step) => step.removeAttribute('data-active'));
       });
     })();
   </script>
