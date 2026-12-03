@@ -198,7 +198,7 @@
 
       observeScroll(sorter, () => {
         const top = sorter.getBoundingClientRect().top;
-        const progress = clamp((window.innerHeight * 0.82 - top) / (window.innerHeight * 0.64));
+        const progress = clamp((window.innerHeight * 0.55 - top) / (window.innerHeight * 0.67));
         let scanning = false;
         beans.forEach((bean, index) => {
           const t = progress * 1.68 - index * 0.17;

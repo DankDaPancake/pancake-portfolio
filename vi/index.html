@@ -164,8 +164,8 @@
       </div>
 
 
-      <div class="illustration-stage reveal">
-        <svg viewBox="0 0 680 170" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Băng chuyền phân loại hạt cà phê">
+      <div class="illustration-stage">
+        <svg viewBox="0 0 680 170" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Băng chuyền phân loại hạt cà phê">
 
           <path d="M24 22 L94 22 L76 82 L42 82 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="1.8" stroke-linejoin="round" />
           <path d="M36 42 L82 42 L74 72 L44 72 Z" fill="#637A5B" opacity="0.35" />
@@ -242,7 +242,7 @@
 
 
       <div class="illustration-stage reveal">
-        <svg viewBox="0 0 680 210" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Máy rang cà phê và biểu đồ nhiệt độ">
+        <svg viewBox="0 0 680 210" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Máy rang cà phê và biểu đồ nhiệt độ">
 
           <g transform="translate(20, 14)">
 
@@ -338,7 +338,7 @@
 
 
       <div class="illustration-stage reveal">
-        <svg viewBox="0 0 680 165" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Máy xay và phễu pha V60">
+        <svg viewBox="0 0 680 165" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Máy xay và phễu pha V60">
 
           <g transform="translate(80, 26)">
             <g class="spin-slow">
@@ -418,7 +418,7 @@
 
 
         <div class="cupping-svg-wrap">
-          <svg viewBox="0 0 280 210" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tách cà phê nóng cạnh túi giấy">
+          <svg viewBox="0 0 280 210" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tách cà phê nóng cạnh túi giấy">
 
             <g transform="translate(26, 22)">
               <path d="M16 14 L98 14 L106 154 L8 154 Z" fill="#E5D5C0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" />
@@ -607,7 +607,7 @@
 
       observeScroll(sorter, () => {
         const top = sorter.getBoundingClientRect().top;
-        const progress = clamp((window.innerHeight * 0.82 - top) / (window.innerHeight * 0.64));
+        const progress = clamp((window.innerHeight * 0.55 - top) / (window.innerHeight * 0.67));
         let scanning = false;
         beans.forEach((bean, index) => {
           const t = progress * 1.68 - index * 0.17;
