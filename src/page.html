@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="{{root}}assets/site.css?v=sort-scanner" />
+  <link rel="stylesheet" href="{{root}}assets/site.css?v=roast-milestones" />
 </head>
 <body id="stage-origin">
 
@@ -218,6 +218,33 @@
           bean.style.removeProperty('opacity');
         });
         sorter.style.removeProperty('--scanner-opacity');
+      });
+
+      const roast = document.querySelector('.roast-scene');
+      const marks = [...roast.querySelectorAll('.roast-mark')];
+      const roastStages = [
+        { start: 0, turn: 0, speed: 260, color: '#637A5B', heat: 0.55 },
+        { start: 0.25, turn: 65, speed: 400, color: '#A36837', heat: 0.75 },
+        { start: 0.5, turn: 165, speed: 620, color: '#784226', heat: 1 },
+        { start: 0.75, turn: 320, speed: 200, color: '#4A2E1F', heat: 0.62 },
+      ];
+
+      observeScroll(roast, () => {
+        const top = roast.getBoundingClientRect().top;
+        const progress = clamp((window.innerHeight * 0.55 - top) / (window.innerHeight * 0.67));
+        const index = Math.min(Math.floor(progress * roastStages.length), roastStages.length - 1);
+        const phase = roastStages[index];
+        const turn = phase.turn + (progress - phase.start) * phase.speed;
+        roast.dataset.roastStage = String(index);
+        roast.style.setProperty('--roast-turn', turn.toFixed(2) + 'deg');
+        roast.style.setProperty('--roast-color', phase.color);
+        roast.style.setProperty('--roast-heat', String(phase.heat));
+        roast.style.setProperty('--roast-remaining', String(1 - progress));
+        marks.forEach((mark, i) => mark.toggleAttribute('data-active', i === index));
+      }, () => {
+        delete roast.dataset.roastStage;
+        marks.forEach((mark) => mark.removeAttribute('data-active'));
+        ['turn', 'color', 'heat', 'remaining'].forEach((name) => roast.style.removeProperty('--roast-' + name));
       });
     })();
   </script>
