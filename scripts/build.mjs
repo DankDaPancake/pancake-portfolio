@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { sketchIllustrations } from './rough-svg.mjs';
 
 const source = await readFile(new URL('../src/page.html', import.meta.url), 'utf8');
 const layout = source.replaceAll('\r\n', '\n');
@@ -8,7 +9,7 @@ const fragments = new Map();
 for (const [marker, indent, name] of layout.matchAll(sections)) {
   const file = new URL(`../src/sections/${name}.html`, import.meta.url);
   const fragment = (await readFile(file, 'utf8')).trimEnd();
-  const indented = fragment.split(/\r?\n/).map((line) => line ? indent + line : '').join('\n');
+  const indented = sketchIllustrations(fragment).split(/\r?\n/).map((line) => line ? indent + line : '').join('\n');
   fragments.set(marker, indented);
 }
 
