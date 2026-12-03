@@ -11,17 +11,20 @@ const base = import.meta.env.BASE_URL;
       <a href="#stage-origin" class="brand-mark">ALEKSANBREW <span>//</span> PORTFOLIO</a>
 
       <nav class="top-nav" aria-label={t.t6}>
-        <a href="#stage-origin" data-nav="stage-origin" class="is-active">{t.t1}</a>
+        <a href="#stage-origin" data-nav="stage-origin" class="is-active" aria-current="location">{t.t1}</a>
         <a href="#stage-sort" data-nav="stage-sort">{t.t2}</a>
         <a href="#stage-roast" data-nav="stage-roast">{t.t3}</a>
         <a href="#stage-brew" data-nav="stage-brew">{t.t4}</a>
         <a href="#stage-serve" data-nav="stage-serve">{t.t5}</a>
       </nav>
 
-      <nav class="language-switch" aria-label={t.t0}>
-        <a href={base} hreflang="en" lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
-        <a href={base + "vi/"} hreflang="vi" lang="vi" aria-current={locale === "vi" ? "page" : undefined}>VI</a>
-      </nav>
+      <div class="header-utilities">
+        <nav class="language-switch" aria-label={t.t0}>
+          <a href={base} hreflang="en" lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
+          <a href={base + "vi/"} hreflang="vi" lang="vi" aria-current={locale === "vi" ? "page" : undefined}>VI</a>
+        </nav>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-label={t.motionFull} aria-pressed="false" hidden>{t.motionToggle}</button>
+      </div>
     </div>
   </header>
 
@@ -30,7 +33,7 @@ const base = import.meta.env.BASE_URL;
 
   <aside class="pipeline-rail" aria-label={t.t7}>
     <div class="rail-nodes">
-      <a href="#stage-origin" class="rail-node is-active" data-stage="stage-origin">
+      <a href="#stage-origin" class="rail-node is-active" data-stage="stage-origin" aria-current="location">
         00
         <span class="rail-tooltip">{t.t1}</span>
       </a>

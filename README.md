@@ -15,7 +15,9 @@ Open `/pancake-portfolio/` for English and `/pancake-portfolio/vi/` for Vietname
 - `src/data/translations.json` holds the English and Vietnamese copy.
 - `src/styles/` contains the design tokens, layouts, scene animations, and responsive, print, and reduced-motion rules.
 
-Add future animation by section ID. Keep the content visible without JavaScript and use `prefers-reduced-motion` to provide a static experience for visitors who request it.
+The Motion button saves the visitor's choice across both languages. With the system's reduced-motion setting and no saved choice, scroll-controlled scenes stay active and looping effects stop.
+
+To use a profile photo, add `src/assets/portrait.jpg`. Astro displays it in the existing 3:4 arch. The illustration appears when the file is absent.
 
 ## Release
 

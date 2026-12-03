@@ -1,4 +1,16 @@
 {
+  "motionToggle": {
+    "en": "Motion",
+    "vi": "Hiệu ứng"
+  },
+  "motionFull": {
+    "en": "Full motion",
+    "vi": "Đầy đủ hiệu ứng"
+  },
+  "portraitAlt": {
+    "en": "Portrait of Ly Huynh Minh Dang",
+    "vi": "Chân dung Lý Huỳnh Minh Đăng"
+  },
   "t0": {
     "en": "Language",
     "vi": "Ngôn ngữ"

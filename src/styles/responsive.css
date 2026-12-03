@@ -57,8 +57,21 @@
 
 
 .top-bar-inner { flex-wrap: wrap; }
+.header-utilities { display: flex; align-items: center; gap: 12px; }
 .language-switch { display: flex; gap: 12px; font: 500 12px var(--font-mono); }
 .language-switch [aria-current] { text-decoration: underline; font-weight: 700; }
+.motion-toggle {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-umber);
+  border-radius: var(--radius-pill);
+  color: var(--ink-espresso);
+  background: var(--bg-cream);
+  font: 500 12px var(--font-mono);
+  cursor: pointer;
+}
+.motion-toggle[aria-pressed="true"] { background: var(--bg-card-deep); border-color: var(--ink-roast); }
+.motion-toggle:focus-visible { outline: 2px solid var(--accent-sage); outline-offset: 3px; }
 .pipeline-section { position: relative; }
 .legacy-anchor { position: absolute; top: 0; scroll-margin-top: 100px; }
 .project-showcase { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -70,14 +83,33 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
 .project-body > .tasting-tag { align-self: flex-start; }
 .project-body a { text-decoration: underline; text-underline-offset: 4px; }
 
-@media (prefers-reduced-motion: reduce), print {
+:root[data-force-motion="false"] {
+  --ambient-motion: none;
+  scroll-behavior: auto;
+}
+
+:root[data-force-motion="false"] .reveal { opacity: 1; }
+:root[data-force-motion="false"] :is(.reveal, .lot-card, .roast-batch-card, .project-card, .btn-primary, .btn-secondary, .rail-tooltip) {
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-force-motion="true"]) {
+    --ambient-motion: none;
+    scroll-behavior: auto;
+  }
+  :root:not([data-force-motion="true"]) .reveal { transform: none; }
+}
+
+@media print {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
 
-  .reveal { opacity: 1; transform: none; }
+  .reveal { opacity: 1 !important; transform: none; }
   .roast-curve-line { stroke-dasharray: none; stroke-dashoffset: 0; }
   .mini-bean { transform: translateX(25px); }
   .mini-bean.m2 { transform: translateX(125px); }
@@ -86,7 +118,7 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
 
 @media print {
   .top-bar { position: static; }
-  .pipeline-rail, .top-nav, .language-switch { display: none; }
+  .pipeline-rail, .top-nav, .header-utilities { display: none; }
   article, .illustration-stage { break-inside: avoid; }
 }
 
