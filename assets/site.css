@@ -852,16 +852,15 @@
 
     /* Mini hero conveyor beans */
     .mini-bean {
-      animation: miniGlide 6s linear infinite;
+      transform: translateX(calc(25px + var(--origin-travel, 0px)));
     }
-    .mini-bean.m2 { animation-delay: -2s; }
-    .mini-bean.m3 { animation-delay: -4s; }
 
-    @keyframes miniGlide {
-      0% { transform: translateX(-16px); opacity: 0; }
-      12% { opacity: 1; }
-      88% { opacity: 1; }
-      100% { transform: translateX(350px); opacity: 0; }
+    .mini-bean.m2 {
+      transform: translateX(calc(125px + var(--origin-travel, 0px)));
+    }
+
+    .mini-bean.m3 {
+      transform: translateX(calc(225px + var(--origin-travel, 0px)));
     }
 
     /* Scanner beam gentle pulse */

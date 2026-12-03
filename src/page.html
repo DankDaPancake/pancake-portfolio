@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="{{root}}assets/site.css?v=pipeline-review" />
+  <link rel="stylesheet" href="{{root}}assets/site.css?v=origin-scroll" />
 </head>
 <body id="stage-origin">
 
@@ -132,5 +132,55 @@
     })();
   </script>
 
+  <script>
+    (() => {
+      const origin = document.querySelector('.hero-grid');
+      const diagram = origin.querySelector('.mini-pipeline-box');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      if (!('IntersectionObserver' in window)) return;
+
+      let nearViewport = false;
+      let listening = false;
+      let frame = 0;
+
+      function render() {
+        frame = 0;
+        const { top, height } = origin.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, -top / Math.max(1, height)));
+        diagram.style.setProperty('--origin-travel', (progress * 120).toFixed(2) + 'px');
+      }
+
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(render);
+      }
+
+      function updateListeners() {
+        const shouldListen = nearViewport && !motion.matches;
+        if (shouldListen !== listening) {
+          listening = shouldListen;
+          if (listening) {
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', schedule);
+          } else {
+            window.removeEventListener('scroll', schedule);
+            window.removeEventListener('resize', schedule);
+            cancelAnimationFrame(frame);
+            frame = 0;
+          }
+        }
+
+        if (listening) schedule();
+        if (motion.matches) diagram.style.removeProperty('--origin-travel');
+      }
+
+      const observer = new IntersectionObserver(([entry]) => {
+        nearViewport = entry.isIntersecting;
+        updateListeners();
+      }, { rootMargin: '200px' });
+
+      observer.observe(origin);
+      motion.addEventListener('change', updateListeners);
+    })();
+  </script>
 </body>
 </html>
