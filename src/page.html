@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="{{root}}assets/site.css?v=brew-grind" />
+  <link rel="stylesheet" href="{{root}}assets/site.css?v=serve-pour" />
 </head>
 <body id="stage-origin">
 
@@ -273,6 +273,30 @@
       }, () => {
         brewProperties.forEach((name) => brew.style.removeProperty('--brew-' + name));
         brewSteps.forEach((step) => step.removeAttribute('data-active'));
+      });
+
+      const serve = document.querySelector('.serve-scene');
+      const serveProperties = ['fill', 'stream', 'steam'];
+
+      observeScroll(serve, () => {
+        const height = window.innerHeight;
+        const scroll = window.scrollY;
+        const bottom = Math.max(0, document.documentElement.scrollHeight - height);
+        const top = serve.getBoundingClientRect().top + scroll;
+        // Leave enough travel to complete the final scene even near the page bottom.
+        const start = Math.max(0, Math.min(top - height * 0.8, bottom - height * 0.25));
+        const end = Math.min(start + height * 0.65, bottom);
+        const progress = end > start ? clamp((scroll - start) / (end - start)) : 1;
+        const values = [
+          clamp((progress - 0.08) / 0.78),
+          Math.min(progress * 16, (1 - progress) * 9, 1),
+          clamp((progress - 0.7) / 0.26),
+        ];
+        serveProperties.forEach((name, index) => serve.style.setProperty('--serve-' + name, String(values[index])));
+        serve.toggleAttribute('data-cup-full', progress >= 0.86);
+      }, () => {
+        serveProperties.forEach((name) => serve.style.removeProperty('--serve-' + name));
+        serve.removeAttribute('data-cup-full');
       });
     })();
   </script>
