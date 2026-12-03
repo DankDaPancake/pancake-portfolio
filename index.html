@@ -4,282 +4,377 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ly Huynh Minh Dang — Full-Stack Developer</title>
+  <title>AleksanBrew — Brew Process</title>
+  <meta name="description" content="Ly Huynh Minh Dang (AleksanBrew), full-stack developer. Selected work includes ThinkAlgo and Veylo." />
 
-  <!-- Google Fonts: Fraunces (Serif), Inter (Sans), JetBrains Mono (Mono) -->
+  <!-- Google Fonts: Fraunces (Serif), Plus Jakarta Sans (Body), JetBrains Mono (Metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
-  <meta name="description" content="Ly Huynh Minh Dang (AleksanBrew), full-stack developer. Selected work includes ThinkAlgo and Veylo." />
   <link rel="stylesheet" href="./assets/site.css" />
 </head>
-<body>
-  <div class="menu-page">
-    <header id="top" class="masthead">
-      <div class="masthead-top">
-        <span>Portfolio &middot; 2026</span>
-        <span>Saigon, VN</span>
-      </div>
+<body id="top">
 
-      <div class="masthead-main">
-        <div>
-          <h1 class="brand-title">ALEKSANBREW &mdash; ROASTERY</h1>
-          <p class="brand-subtitle">Ly Huynh Minh Dang &middot; Full-Stack Developer</p>
-        </div>
+  <div class="page-shell">
 
-        <nav class="masthead-nav" aria-label="Menu Sections">
-          <a href="#about-barista">Barista</a>
-          <a href="#signature-brews">Signature Brews</a>
-          <a href="#house-blend">House Blend</a>
-          <a href="#brew-log">Brew Log</a>
-          <a href="#grab-a-coffee">Contact</a>
-        </nav>
+    <!-- =================================================================== -->
+    <!-- 1. TOP MINIMAL HEADER BAR                                           -->
+    <!-- =================================================================== -->
+    <header class="site-header">
+      <a href="#top" class="brand-mark">
+        ALEKSANBREW <span>//</span> PORTFOLIO
+      </a>
+
+      <nav class="header-nav" aria-label="Brew Process Navigation">
+        <a href="#grind">01. Grind</a>
+        <a href="#brew">02. Brew</a>
+        <a href="#pour">03. Pour</a>
+        <a href="#serve">04. Serve</a>
+      </nav>
+
+      <div class="status-pill">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Currently Brewing &middot; Ho Chi Minh City</span>
       </div>
     </header>
-    <main id="main-content">
-      <section id="about-barista" class="section">
-        <div class="barista-grid">
-          <figure class="portrait-figure">
-            <div class="portrait-mat">
-              <div class="portrait-frame">
-                <div class="portrait-placeholder" role="img" aria-label="Coffee-toned profile illustration">
-                  <svg viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="240" height="320" fill="#EDE4D5" />
-                    <rect x="14" y="14" width="212" height="292" stroke="#D8CBB8" stroke-width="1" stroke-dasharray="3 4" />
-                    <circle cx="120" cy="118" r="56" fill="#E3D5C1" />
-                    <circle cx="120" cy="114" r="34" fill="#6B564A" opacity="0.85" />
-                    <path d="M52 262 C52 206, 82 178, 120 178 C158 178, 188 206, 188 262 Z" fill="#2C1E18" opacity="0.82" />
-                    <path d="M102 179 L120 198 L138 179" stroke="#C27D38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO & PROFILE PICTURE SECTION ("THE BREWER")                    -->
+    <!-- =================================================================== -->
+    <section class="hero-section">
+      <span id="about-barista"></span>
+
+      <!-- Left Column: Narrative, Inline V60 SVG & Quick Specs -->
+      <div>
+        <div class="hero-eyebrow-row">
+          <!-- Subtle Inline Static SVG V60 Pour-Over Dripper Icon -->
+          <svg class="v60-inline-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M5 7 L23 7 L17 17 L11 17 Z" stroke="#B56735" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M21 9 C24.5 9, 24.5 14, 19.5 14.5" stroke="#B56735" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="9" y1="20" x2="19" y2="20" stroke="#261B15" stroke-width="1.6" stroke-linecap="round" />
+            <line x1="14" y1="20" x2="14" y2="24" stroke="#B56735" stroke-width="1.5" stroke-dasharray="2 2" stroke-linecap="round" />
+          </svg>
+          <span class="eyebrow">POUR-OVER PORTFOLIO &middot; EDITION 05</span>
+        </div>
+
+        <h1 class="hero-headline">
+          I build web tools for learning and everyday operations.
+        </h1>
+
+        <p class="hero-bio">Hi, I’m <strong>Ly Huynh Minh Dang</strong>, a full-stack developer and Information Technology student at the University of Science, VNU-HCM. My background in competitive programming informs how I approach algorithms, data, and interfaces.</p>
+
+        <div class="quick-specs">
+          <div>
+            <span class="spec-label">Role</span>
+            <span class="spec-value">Full-Stack Developer</span>
+          </div>
+          <div>
+            <span class="spec-label">Focus</span>
+            <span class="spec-value">Web &amp; Algorithms</span>
+          </div>
+          <div>
+            <span class="spec-label">Location</span>
+            <span class="spec-value">Saigon, VN</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Dedicated Artisan Ceramic-Matted Profile Picture Frame -->
+      <div class="brewer-portrait-wrap">
+        <figure class="portrait-card">
+          <div class="roaster-stamp">BATCH 01 &middot; BREWER</div>
+
+          <div class="portrait-inner-border">
+            <div class="portrait-viewport">
+
+              <svg class="portrait-placeholder-svg" viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee-toned profile illustration">
+                <!-- Warm ceramic parchment backdrop -->
+                <rect width="240" height="320" fill="#EFE6D8" />
+                <!-- Soft terracotta sun halo -->
+                <circle cx="120" cy="120" r="60" fill="#E4D4BE" />
+                <!-- Subtle ceramic contour ring -->
+                <circle cx="120" cy="120" r="74" stroke="#DFD3C3" stroke-width="1.2" stroke-dasharray="4 4" />
+                <!-- Minimalist silhouette head -->
+                <circle cx="120" cy="116" r="34" fill="#6B574B" opacity="0.88" />
+                <!-- Minimalist silhouette shoulders -->
+                <path d="M46 276 C46 212, 80 182, 120 182 C160 182, 194 212, 194 276 Z" fill="#261B15" opacity="0.86" />
+                <!-- Terracotta apron/collar line -->
+                <path d="M100 184 L120 206 L140 184" stroke="#B56735" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+          <figcaption class="portrait-caption">FIG. 01 &mdash; PORTRAIT &middot; SAIGON</figcaption>
+        </figure>
+      </div>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. THE 4-STEP STORYTELLING TIMELINE (VERTICAL BREW RAIL)            -->
+    <!-- =================================================================== -->
+    <main class="brew-timeline">
+
+      <!-- ================================================================= -->
+      <!-- STEP 01 — GRIND (25% FULL CUP)                                    -->
+      <!-- ================================================================= -->
+      <section id="grind" class="brew-step">
+        <span id="house-blend"></span>
+        <aside class="step-rail" aria-label="Step 01 Progress: 25%">
+          <div class="step-badge">
+            <span class="step-num">01</span>
+            <!-- Static SVG Cup: 25% Full -->
+            <svg class="step-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8.6 22.5 L23.4 22.5 L22.5 26 C22.2 27.2 21.1 28 19.8 28 L12.2 28 C10.9 28 9.8 27.2 9.5 26 Z" fill="#B56735" />
+              <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B15" stroke-width="1.75" stroke-linejoin="round" />
+              <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B15" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="step-pct">25%</span>
+          </div>
+          <div class="rail-line" aria-hidden="true"></div>
+        </aside>
+
+        <div>
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 01 &mdash; Grind</span>
+              <h2 class="step-title">Core Skills &amp; Technical Foundations</h2>
+              <p class="step-subtitle">Consistent grind size ensures an even, reliable extraction.</p>
+            </div>
+            <span class="mono-meta">3 GRIND PROFILES</span>
+          </div>
+
+          <div class="grind-grid">
+            <!-- Fine Grind -->
+            <div class="grind-card">
+              <div class="grind-card-top">
+                <span class="grind-size-tag">Fine Grind</span>
+                <span class="grind-micron">300&mu;m</span>
+              </div>
+              <h3>Core Languages &amp; Algorithms</h3>
+              <ul class="skill-list">
+                <li><span>Python</span><span class="skill-note">Tooling</span></li>
+                <li><span>TypeScript</span><span class="skill-note">Web / API</span></li>
+                <li><span>JavaScript</span><span class="skill-note">Web</span></li>
+                <li><span>C# &amp; C++</span><span class="skill-note">Algorithms</span></li>
+              </ul>
+            </div>
+
+            <!-- Medium Grind -->
+            <div class="grind-card">
+              <div class="grind-card-top">
+                <span class="grind-size-tag">Medium Grind</span>
+                <span class="grind-micron">650&mu;m</span>
+              </div>
+              <h3>Backend, Data &amp; Systems</h3>
+              <ul class="skill-list">
+                <li><span>NestJS &amp; tRPC</span><span class="skill-note">APIs</span></li>
+                <li><span>PostgreSQL</span><span class="skill-note">Database</span></li>
+                <li><span>Prisma &amp; Drizzle</span><span class="skill-note">ORM</span></li>
+                <li><span>Better Auth</span><span class="skill-note">Authentication</span></li>
+              </ul>
+            </div>
+
+            <!-- Coarse Grind -->
+            <div class="grind-card">
+              <div class="grind-card-top">
+                <span class="grind-size-tag">Coarse Grind</span>
+                <span class="grind-micron">950&mu;m</span>
+              </div>
+              <h3>UI, Testing &amp; Tooling</h3>
+              <ul class="skill-list">
+                <li><span>React &amp; Next.js</span><span class="skill-note">Frontend</span></li>
+                <li><span>Vue</span><span class="skill-note">Frontend</span></li>
+                <li><span>Playwright &amp; xUnit</span><span class="skill-note">Testing</span></li>
+                <li><span>Git</span><span class="skill-note">Version control</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STEP 02 — BREW (50% FULL CUP)                                     -->
+      <!-- ================================================================= -->
+      <section id="brew" class="brew-step">
+        <span id="brew-log"></span>
+        <aside class="step-rail" aria-label="Step 02 Progress: 50%">
+          <div class="step-badge">
+            <span class="step-num">02</span>
+            <!-- Static SVG Cup: 50% Full -->
+            <svg class="step-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7.6 17.5 L24.4 17.5 L23.1 25.5 C22.8 27.2 21.4 28.5 19.7 28.5 L12.3 28.5 C10.6 28.5 9.2 27.2 8.9 25.5 Z" fill="#8C4E27" />
+              <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B15" stroke-width="1.75" stroke-linejoin="round" />
+              <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B15" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="step-pct">50%</span>
+          </div>
+          <div class="rail-line" aria-hidden="true"></div>
+        </aside>
+
+        <div>
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 02 &mdash; Brew</span>
+              <h2 class="step-title">Experience &amp; Education</h2>
+              <p class="step-subtitle">Software, competitive programming, and the teams I’ve learned with.</p>
+            </div>
+            <span class="mono-meta">TEMP 93&deg;C &middot; RATIO 1:16</span>
+          </div>
+
+          <div class="brew-process-grid">
+            <!-- 01. Bloom -->
+            <article class="process-card"><div><span class="process-step-label">2025–Present</span><h3>StuDev</h3><p>Back-end developer and core member. I contribute application features and business logic in a student development team.</p></div></article>
+
+            <!-- 02. Extraction -->
+            <article class="process-card"><div><span class="process-step-label">2024–Present</span><h3>University of Science, VNU-HCM</h3><p>B.Sc. in Information Technology. I received a full-tuition academic scholarship in the second semester of my first year.</p></div></article>
+
+            <!-- 03. Calibration -->
+            <article class="process-card"><div><span class="process-step-label">2021–2024</span><h3>High School for the Gifted, VNU-HCM</h3><p>I specialized in Informatics and reached the national round of the Vietnam Olympiad in Informatics in 2023.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- STEP 03 — POUR (75% FULL CUP)                                     -->
+      <!-- ================================================================= -->
+      <section id="pour" class="brew-step">
+        <span id="signature-brews"></span>
+        <aside class="step-rail" aria-label="Step 03 Progress: 75%">
+          <div class="step-badge">
+            <span class="step-num">03</span>
+            <!-- Static SVG Cup: 75% Full -->
+            <svg class="step-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6.8 12.5 L25.2 12.5 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" fill="#59331E" />
+              <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B15" stroke-width="1.75" stroke-linejoin="round" />
+              <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B15" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="step-pct">75%</span>
+          </div>
+          <div class="rail-line" aria-hidden="true"></div>
+        </aside>
+
+        <div>
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 03 &mdash; Pour</span>
+              <h2 class="step-title">Signature Pours</h2>
+              <p class="step-subtitle">Selected projects in education and delivery coordination.</p>
+            </div>
+            <span class="mono-meta">02 FEATURED BREWS</span>
+          </div>
+
+          <div class="pour-list">
+            <article id="thinkalgo" class="pour-card">
+              <div class="pour-card-header">
+                <div class="pour-title-group">
+                  <span class="pour-number">BREW #01</span>
+                  <h3 class="pour-title">ThinkAlgo</h3>
+                </div>
+                <div class="pour-links"><a href="https://thinkalgo-landing.vercel.app/">Visit ThinkAlgo</a></div>
+              </div>
+              <p class="pour-desc">ThinkAlgo offers courses in competitive programming and mathematical problem solving. Its five repositories cover the course site, admin portal, workflow tooling, job dispatch, and deployment. In Labs, I prototyped a Python worker with provider adapters, runtime tests, and an end-to-end script.</p>
+              <div class="pour-specs-grid">
+                <div>
+                  <span class="spec-label">Stack</span>
+                  <span class="spec-value">Python</span>
+                </div>
+                <div>
+                  <span class="spec-label">Role</span>
+                  <span class="spec-value">Worker prototype</span>
+                </div>
+                <div>
+                  <span class="spec-label">Year</span>
+                  <span class="spec-value">2026</span>
                 </div>
               </div>
-            </div>
-          </figure>
-          <div>
-            <span class="kicker">About the Barista &mdash; Welcome Note</span>
-            <h2 class="welcome-heading">
-              I build web tools for learning and everyday operations.
-            </h2>
-            <p class="welcome-bio">
-              I’m <strong>Ly Huynh Minh Dang</strong>, a full-stack developer and Information Technology student at the University of Science, VNU-HCM. My background in competitive programming informs how I approach algorithms, data, and the interfaces people use to get work done.
-            </p>
+              <div class="tasting-notes-row"><span class="tasting-tag">Education</span><span class="tasting-tag">Job dispatch</span></div>
+            </article>
+            <article id="veylo" class="pour-card">
+              <div class="pour-card-header">
+                <div class="pour-title-group">
+                  <span class="pour-number">BREW #02</span>
+                  <h3 class="pour-title">Veylo</h3>
+                </div>
 
-
-            <div class="tasting-specs">
-              <div class="spec-item">
-                <span class="spec-label">Focus</span>
-                <span class="spec-value">Full-stack development</span>
               </div>
-              <div class="spec-item">
-                <span class="spec-label">Location</span>
-                <span class="spec-value">Saigon, VN</span>
+              <p class="pour-desc">I integrated the dispatcher workspace with our team’s APIs for creating, importing, finding, and updating orders. I handled CSV row errors and conflicting edits, and added server-side checks for dispatcher roles and assigned hubs.</p>
+              <div class="pour-specs-grid">
+                <div>
+                  <span class="spec-label">Stack</span>
+                  <span class="spec-value">Next.js, React, TypeScript, PostgreSQL</span>
+                </div>
+                <div>
+                  <span class="spec-label">Role</span>
+                  <span class="spec-value">Full-stack contributor</span>
+                </div>
+                <div>
+                  <span class="spec-label">Year</span>
+                  <span class="spec-value">2026</span>
+                </div>
               </div>
-              <div class="spec-item">
-                <span class="spec-label">Interest</span>
-                <span class="spec-value">Algorithms</span>
-              </div>
-            </div>
+              <div class="tasting-notes-row"><span class="tasting-tag">Last-mile delivery</span><span class="tasting-tag">Dispatcher tooling</span></div>
+            </article>
           </div>
-
         </div>
       </section>
-      <section id="signature-brews" class="section">
-        <div class="section-header">
-          <div>
-            <span class="kicker">Selected Work</span>
-            <h2 class="section-title">Signature Brews</h2>
+
+      <!-- ================================================================= -->
+      <!-- STEP 04 — SERVE (100% FULL CUP)                                   -->
+      <!-- ================================================================= -->
+      <section id="serve" class="brew-step">
+        <span id="grab-a-coffee"></span>
+        <aside class="step-rail" aria-label="Step 04 Progress: 100%">
+          <div class="step-badge">
+            <span class="step-num">04</span>
+            <!-- Static SVG Cup: 100% Full -->
+            <svg class="step-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M6.3 8.5 L25.7 8.5 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" fill="#261B15" />
+              <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B15" stroke-width="1.75" stroke-linejoin="round" />
+              <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B15" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="step-pct">100%</span>
           </div>
-        </div>
+          <div class="rail-line" aria-hidden="true"></div>
+        </aside>
 
-        <div class="brew-list">
-          <article id="thinkalgo" class="brew-item">
-            <div class="brew-row">
-              <div class="brew-title-wrap">
-                <span class="brew-index">01</span>
-                <h3 class="brew-name">ThinkAlgo</h3>
-              </div>
-              <span class="dotted-leader" aria-hidden="true"></span>
-              <span class="brew-year">2026</span>
+        <div>
+          <div class="step-header">
+            <div>
+              <span class="eyebrow">Step 04 &mdash; Serve</span>
+              <h2 class="step-title">Pull up a chair</h2>
+              <p class="step-subtitle">The cup is ready—let’s talk about your next system or product.</p>
             </div>
-            <p class="brew-desc">ThinkAlgo offers competitive programming and mathematical problem-solving courses. Its five repositories cover the public course site, the admin portal, workflow tooling, job dispatch, and deployment.</p>
-            <p class="brew-desc">In Labs, I prototyped a Python worker that routes jobs across provider backends through adapters. I added runtime tests and an end-to-end job script.</p>
-            <div class="brew-meta-card">
-              <div>
-                <span class="meta-key">Tasting Notes</span>
-                <span class="meta-val">Python</span>
-              </div>
-              <div>
-                <span class="meta-key">Role</span>
-                <span class="meta-val">Worker prototype</span>
-              </div>
-              <div>
-                <span class="meta-key">Domain</span>
-                <span class="meta-val">Education platform</span>
-              </div>
-            </div>
-            <p><a class="brew-link" href="https://thinkalgo-landing.vercel.app/">Visit ThinkAlgo</a></p>
-          </article>
+            <span class="mono-meta">READY TO SERVE</span>
+          </div>
 
-          <article id="veylo" class="brew-item">
-            <div class="brew-row">
-              <div class="brew-title-wrap">
-                <span class="brew-index">02</span>
-                <h3 class="brew-name">Veylo</h3>
-              </div>
-              <span class="dotted-leader" aria-hidden="true"></span>
-              <span class="brew-year">2026</span>
-            </div>
-            <p class="brew-desc">I connected Veylo’s dispatcher workspace to our team’s APIs for creating orders, importing CSVs, searching, and editing or cancelling orders.</p>
-            <p class="brew-desc">I added feedback for specific CSV rows and conflicting edits, and integrated sign-in with server-side checks for dispatcher roles and assigned hubs.</p>
-            <div class="brew-meta-card">
-              <div>
-                <span class="meta-key">Tasting Notes</span>
-                <span class="meta-val">Next.js, React, TypeScript, PostgreSQL</span>
-              </div>
-              <div>
-                <span class="meta-key">Role</span>
-                <span class="meta-val">Full-stack contributor</span>
-              </div>
-              <div>
-                <span class="meta-key">Domain</span>
-                <span class="meta-val">Last-mile delivery</span>
-              </div>
-            </div>
-          </article>
+          <div class="serve-card">
+            <h3 class="serve-heading">Let’s share a pour-over and build something lasting.</h3>
+            <p class="serve-copy">Have a role or a project in mind? I’d love to hear what you’re working on.</p>
+
+            <div class="serve-actions"><a href="https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/" class="btn-espresso">Connect on LinkedIn</a><a href="https://github.com/DankDaPancake" class="btn-ceramic">GitHub</a></div>
+
+
+          </div>
         </div>
       </section>
-      <section id="house-blend" class="section">
-        <div class="section-header">
-          <div>
-            <span class="kicker">Technical Toolkit</span>
-            <h2 class="section-title">House Blend</h2>
-          </div>
-        </div>
 
-        <div class="blend-grid">
-
-          <!-- Column 1: Single Origins (Languages) -->
-          <div class="blend-col">
-            <h3 class="blend-heading">
-              Single Origins
-              <span class="blend-sub">Languages</span>
-            </h3>
-            <ul class="blend-list">
-              <li><span>TypeScript</span><span class="blend-note">Web</span></li>
-              <li><span>JavaScript</span><span class="blend-note">Web</span></li>
-              <li><span>Python</span><span class="blend-note">Tooling</span></li>
-              <li><span>C# &amp; C++</span><span class="blend-note">Programming</span></li>
-            </ul>
-          </div>
-
-          <!-- Column 2: Brewing Gear (Frameworks & Tools) -->
-          <div class="blend-col">
-            <h3 class="blend-heading">
-              Brewing Gear
-              <span class="blend-sub">Frameworks &amp; Tools</span>
-            </h3>
-            <ul class="blend-list">
-              <li><span>React &amp; Next.js</span><span class="blend-note">Web UI</span></li>
-              <li><span>Vue</span><span class="blend-note">Web UI</span></li>
-              <li><span>NestJS &amp; tRPC</span><span class="blend-note">APIs</span></li>
-              <li><span>Better Auth</span><span class="blend-note">Authentication</span></li>
-            </ul>
-          </div>
-
-          <!-- Column 3: Roastery Ops (Data & Cloud) -->
-          <div class="blend-col">
-            <h3 class="blend-heading">
-              Roastery Ops
-              <span class="blend-sub">Data &amp; Testing</span>
-            </h3>
-            <ul class="blend-list">
-              <li><span>PostgreSQL</span><span class="blend-note">Database</span></li>
-              <li><span>Prisma &amp; Drizzle</span><span class="blend-note">ORM</span></li>
-              <li><span>Git</span><span class="blend-note">Version control</span></li>
-              <li><span>Playwright &amp; xUnit</span><span class="blend-note">Testing</span></li>
-            </ul>
-          </div>
-
-        </div>
-      </section>
-      <section id="brew-log" class="section">
-        <div class="section-header">
-          <div>
-            <span class="kicker">Experience &amp; Education</span>
-            <h2 class="section-title">Brew Log</h2>
-          </div>
-          <span class="section-meta">2021 &mdash; Present</span>
-        </div>
-
-        <div class="log-list">
-
-          <!-- Batch 01 -->
-          <article class="log-entry">
-            <div>
-              <span class="log-date">2025 &mdash; Present</span>
-              <span class="log-batch">Experience</span>
-            </div>
-            <div>
-              <h3 class="log-role">StuDev</h3>
-              <ul class="log-bullets"><li>Back-end developer and core member. I contribute application features and business logic in a student development team.</li></ul>
-            </div>
-          </article>
-
-          <!-- Batch 02 -->
-          <article class="log-entry">
-            <div>
-              <span class="log-date">2024 &mdash; Present</span>
-              <span class="log-batch">Education</span>
-            </div>
-            <div>
-              <h3 class="log-role">University of Science, VNU-HCM</h3>
-              <ul class="log-bullets"><li>B.Sc. in Information Technology. Received a full-tuition academic scholarship in the second semester of my first year.</li></ul>
-            </div>
-          </article>
-
-          <!-- Batch 03 -->
-          <article class="log-entry">
-            <div>
-              <span class="log-date">2021 &mdash; 2024</span>
-              <span class="log-batch">Education</span>
-            </div>
-            <div>
-              <h3 class="log-role">High School for the Gifted, VNU-HCM</h3>
-              <ul class="log-bullets"><li>Specialized in Informatics and reached the national round of the Vietnam Olympiad in Informatics in 2023.</li></ul>
-            </div>
-          </article>
-
-        </div>
-      </section>
     </main>
-    <footer id="grab-a-coffee" class="footer-section">
-      <div class="contact-card">
-        <span class="kicker">Grab a Coffee</span>
-        <div class="contact-top">
-          <div class="contact-copy">
-            <h2 class="contact-title">Have a role or a project in mind?</h2>
-            <p class="contact-text">
-              I’d love to hear what you’re working on.
-            </p>
-          </div>
 
-          <div class="contact-actions">
-            <a href="https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/" class="btn-primary">Connect on LinkedIn</a>
-            <a href="https://github.com/DankDaPancake" class="btn-secondary">GitHub</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="colophon">
-        <span>&copy; 2026 Ly Huynh Minh Dang</span>
-        <span>AleksanBrew</span>
-      </div>
+    <!-- =================================================================== -->
+    <!-- 4. MINIMAL FOOTER                                                   -->
+    <!-- =================================================================== -->
+    <footer class="site-footer">
+      <span>&copy; 2026 Ly Huynh Minh Dang</span>
+      <span>Slow-brewed with clean HTML &amp; CSS</span>
+      <a href="#top" class="back-to-top">Back to top &uarr;</a>
     </footer>
+
   </div>
+
 </body>
 </html>

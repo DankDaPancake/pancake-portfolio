@@ -1,65 +1,80 @@
-<section id="signature-brews" class="section">
-  <div class="section-header">
-    <div>
-      <span class="kicker">Selected Work</span>
-      <h2 class="section-title">Signature Brews</h2>
+<section id="pour" class="brew-step">
+  <span id="signature-brews"></span>
+  <aside class="step-rail" aria-label="Step 03 Progress: 75%">
+    <div class="step-badge">
+      <span class="step-num">03</span>
+      <!-- Static SVG Cup: 75% Full -->
+      <svg class="step-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6.8 12.5 L25.2 12.5 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" fill="#59331E" />
+        <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B15" stroke-width="1.75" stroke-linejoin="round" />
+        <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B15" stroke-width="1.75" stroke-linecap="round" />
+      </svg>
+      <span class="step-pct">75%</span>
     </div>
-  </div>
+    <div class="rail-line" aria-hidden="true"></div>
+  </aside>
 
-  <div class="brew-list">
-    <article id="thinkalgo" class="brew-item">
-      <div class="brew-row">
-        <div class="brew-title-wrap">
-          <span class="brew-index">01</span>
-          <h3 class="brew-name">ThinkAlgo</h3>
-        </div>
-        <span class="dotted-leader" aria-hidden="true"></span>
-        <span class="brew-year">2026</span>
+  <div>
+    <div class="step-header">
+      <div>
+        <span class="eyebrow">Step 03 &mdash; Pour</span>
+        <h2 class="step-title">Signature Pours</h2>
+        <p class="step-subtitle">Selected projects in education and delivery coordination.</p>
       </div>
-      <p class="brew-desc">ThinkAlgo offers competitive programming and mathematical problem-solving courses. Its five repositories cover the public course site, the admin portal, workflow tooling, job dispatch, and deployment.</p>
-      <p class="brew-desc">In Labs, I prototyped a Python worker that routes jobs across provider backends through adapters. I added runtime tests and an end-to-end job script.</p>
-      <div class="brew-meta-card">
-        <div>
-          <span class="meta-key">Tasting Notes</span>
-          <span class="meta-val">Python</span>
-        </div>
-        <div>
-          <span class="meta-key">Role</span>
-          <span class="meta-val">Worker prototype</span>
-        </div>
-        <div>
-          <span class="meta-key">Domain</span>
-          <span class="meta-val">Education platform</span>
-        </div>
-      </div>
-      <p><a class="brew-link" href="https://thinkalgo-landing.vercel.app/">Visit ThinkAlgo</a></p>
-    </article>
+      <span class="mono-meta">02 FEATURED BREWS</span>
+    </div>
 
-    <article id="veylo" class="brew-item">
-      <div class="brew-row">
-        <div class="brew-title-wrap">
-          <span class="brew-index">02</span>
-          <h3 class="brew-name">Veylo</h3>
+    <div class="pour-list">
+      <article id="thinkalgo" class="pour-card">
+        <div class="pour-card-header">
+          <div class="pour-title-group">
+            <span class="pour-number">BREW #01</span>
+            <h3 class="pour-title">ThinkAlgo</h3>
+          </div>
+          <div class="pour-links"><a href="https://thinkalgo-landing.vercel.app/">Visit ThinkAlgo</a></div>
         </div>
-        <span class="dotted-leader" aria-hidden="true"></span>
-        <span class="brew-year">2026</span>
-      </div>
-      <p class="brew-desc">I connected Veylo’s dispatcher workspace to our team’s APIs for creating orders, importing CSVs, searching, and editing or cancelling orders.</p>
-      <p class="brew-desc">I added feedback for specific CSV rows and conflicting edits, and integrated sign-in with server-side checks for dispatcher roles and assigned hubs.</p>
-      <div class="brew-meta-card">
-        <div>
-          <span class="meta-key">Tasting Notes</span>
-          <span class="meta-val">Next.js, React, TypeScript, PostgreSQL</span>
+        <p class="pour-desc">ThinkAlgo offers courses in competitive programming and mathematical problem solving. Its five repositories cover the course site, admin portal, workflow tooling, job dispatch, and deployment. In Labs, I prototyped a Python worker with provider adapters, runtime tests, and an end-to-end script.</p>
+        <div class="pour-specs-grid">
+          <div>
+            <span class="spec-label">Stack</span>
+            <span class="spec-value">Python</span>
+          </div>
+          <div>
+            <span class="spec-label">Role</span>
+            <span class="spec-value">Worker prototype</span>
+          </div>
+          <div>
+            <span class="spec-label">Year</span>
+            <span class="spec-value">2026</span>
+          </div>
         </div>
-        <div>
-          <span class="meta-key">Role</span>
-          <span class="meta-val">Full-stack contributor</span>
+        <div class="tasting-notes-row"><span class="tasting-tag">Education</span><span class="tasting-tag">Job dispatch</span></div>
+      </article>
+      <article id="veylo" class="pour-card">
+        <div class="pour-card-header">
+          <div class="pour-title-group">
+            <span class="pour-number">BREW #02</span>
+            <h3 class="pour-title">Veylo</h3>
+          </div>
+
         </div>
-        <div>
-          <span class="meta-key">Domain</span>
-          <span class="meta-val">Last-mile delivery</span>
+        <p class="pour-desc">I integrated the dispatcher workspace with our team’s APIs for creating, importing, finding, and updating orders. I handled CSV row errors and conflicting edits, and added server-side checks for dispatcher roles and assigned hubs.</p>
+        <div class="pour-specs-grid">
+          <div>
+            <span class="spec-label">Stack</span>
+            <span class="spec-value">Next.js, React, TypeScript, PostgreSQL</span>
+          </div>
+          <div>
+            <span class="spec-label">Role</span>
+            <span class="spec-value">Full-stack contributor</span>
+          </div>
+          <div>
+            <span class="spec-label">Year</span>
+            <span class="spec-value">2026</span>
+          </div>
         </div>
-      </div>
-    </article>
+        <div class="tasting-notes-row"><span class="tasting-tag">Last-mile delivery</span><span class="tasting-tag">Dispatcher tooling</span></div>
+      </article>
+    </div>
   </div>
 </section>

@@ -1,54 +1,74 @@
-<section id="house-blend" class="section">
-  <div class="section-header">
-    <div>
-      <span class="kicker">Technical Toolkit</span>
-      <h2 class="section-title">House Blend</h2>
+<section id="grind" class="brew-step">
+  <span id="house-blend"></span>
+  <aside class="step-rail" aria-label="Step 01 Progress: 25%">
+    <div class="step-badge">
+      <span class="step-num">01</span>
+      <!-- Static SVG Cup: 25% Full -->
+      <svg class="step-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8.6 22.5 L23.4 22.5 L22.5 26 C22.2 27.2 21.1 28 19.8 28 L12.2 28 C10.9 28 9.8 27.2 9.5 26 Z" fill="#B56735" />
+        <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B15" stroke-width="1.75" stroke-linejoin="round" />
+        <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B15" stroke-width="1.75" stroke-linecap="round" />
+      </svg>
+      <span class="step-pct">25%</span>
     </div>
-  </div>
+    <div class="rail-line" aria-hidden="true"></div>
+  </aside>
 
-  <div class="blend-grid">
-
-    <!-- Column 1: Single Origins (Languages) -->
-    <div class="blend-col">
-      <h3 class="blend-heading">
-        Single Origins
-        <span class="blend-sub">Languages</span>
-      </h3>
-      <ul class="blend-list">
-        <li><span>TypeScript</span><span class="blend-note">Web</span></li>
-        <li><span>JavaScript</span><span class="blend-note">Web</span></li>
-        <li><span>Python</span><span class="blend-note">Tooling</span></li>
-        <li><span>C# &amp; C++</span><span class="blend-note">Programming</span></li>
-      </ul>
-    </div>
-
-    <!-- Column 2: Brewing Gear (Frameworks & Tools) -->
-    <div class="blend-col">
-      <h3 class="blend-heading">
-        Brewing Gear
-        <span class="blend-sub">Frameworks &amp; Tools</span>
-      </h3>
-      <ul class="blend-list">
-        <li><span>React &amp; Next.js</span><span class="blend-note">Web UI</span></li>
-        <li><span>Vue</span><span class="blend-note">Web UI</span></li>
-        <li><span>NestJS &amp; tRPC</span><span class="blend-note">APIs</span></li>
-        <li><span>Better Auth</span><span class="blend-note">Authentication</span></li>
-      </ul>
+  <div>
+    <div class="step-header">
+      <div>
+        <span class="eyebrow">Step 01 &mdash; Grind</span>
+        <h2 class="step-title">Core Skills &amp; Technical Foundations</h2>
+        <p class="step-subtitle">Consistent grind size ensures an even, reliable extraction.</p>
+      </div>
+      <span class="mono-meta">3 GRIND PROFILES</span>
     </div>
 
-    <!-- Column 3: Roastery Ops (Data & Cloud) -->
-    <div class="blend-col">
-      <h3 class="blend-heading">
-        Roastery Ops
-        <span class="blend-sub">Data &amp; Testing</span>
-      </h3>
-      <ul class="blend-list">
-        <li><span>PostgreSQL</span><span class="blend-note">Database</span></li>
-        <li><span>Prisma &amp; Drizzle</span><span class="blend-note">ORM</span></li>
-        <li><span>Git</span><span class="blend-note">Version control</span></li>
-        <li><span>Playwright &amp; xUnit</span><span class="blend-note">Testing</span></li>
-      </ul>
-    </div>
+    <div class="grind-grid">
+      <!-- Fine Grind -->
+      <div class="grind-card">
+        <div class="grind-card-top">
+          <span class="grind-size-tag">Fine Grind</span>
+          <span class="grind-micron">300&mu;m</span>
+        </div>
+        <h3>Core Languages &amp; Algorithms</h3>
+        <ul class="skill-list">
+          <li><span>Python</span><span class="skill-note">Tooling</span></li>
+          <li><span>TypeScript</span><span class="skill-note">Web / API</span></li>
+          <li><span>JavaScript</span><span class="skill-note">Web</span></li>
+          <li><span>C# &amp; C++</span><span class="skill-note">Algorithms</span></li>
+        </ul>
+      </div>
 
+      <!-- Medium Grind -->
+      <div class="grind-card">
+        <div class="grind-card-top">
+          <span class="grind-size-tag">Medium Grind</span>
+          <span class="grind-micron">650&mu;m</span>
+        </div>
+        <h3>Backend, Data &amp; Systems</h3>
+        <ul class="skill-list">
+          <li><span>NestJS &amp; tRPC</span><span class="skill-note">APIs</span></li>
+          <li><span>PostgreSQL</span><span class="skill-note">Database</span></li>
+          <li><span>Prisma &amp; Drizzle</span><span class="skill-note">ORM</span></li>
+          <li><span>Better Auth</span><span class="skill-note">Authentication</span></li>
+        </ul>
+      </div>
+
+      <!-- Coarse Grind -->
+      <div class="grind-card">
+        <div class="grind-card-top">
+          <span class="grind-size-tag">Coarse Grind</span>
+          <span class="grind-micron">950&mu;m</span>
+        </div>
+        <h3>UI, Testing &amp; Tooling</h3>
+        <ul class="skill-list">
+          <li><span>React &amp; Next.js</span><span class="skill-note">Frontend</span></li>
+          <li><span>Vue</span><span class="skill-note">Frontend</span></li>
+          <li><span>Playwright &amp; xUnit</span><span class="skill-note">Testing</span></li>
+          <li><span>Git</span><span class="skill-note">Version control</span></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
