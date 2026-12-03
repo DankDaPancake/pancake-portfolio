@@ -234,5 +234,25 @@
   "brewExtract": {
     "en": "Extract into the carafe",
     "vi": "Chiết xuất vào bình"
+  },
+  "profileName": {
+    "en": "Ly Huynh Minh Dang",
+    "vi": "Lý Huỳnh Minh Đăng"
+  },
+  "profileRole": {
+    "en": "Full-stack developer",
+    "vi": "Lập trình viên full-stack"
+  },
+  "profileIntro": {
+    "en": "I study Information Technology at the University of Science, VNU-HCM. I build web tools for learning and everyday operations, drawing on a background in competitive programming.",
+    "vi": "Mình học Công nghệ thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Từ nền tảng lập trình thi đấu, mình xây công cụ web cho việc học và vận hành."
+  },
+  "profileProjects": {
+    "en": "View projects",
+    "vi": "Xem dự án"
+  },
+  "profileContact": {
+    "en": "Get in touch",
+    "vi": "Liên hệ"
   }
 }
