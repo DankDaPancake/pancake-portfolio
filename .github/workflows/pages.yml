@@ -1,12 +1,14 @@
-name: Deploy portfolio to GitHub Pages
+name: Build and deploy portfolio
 on:
+  pull_request:
+    branches: [master]
   push:
     branches: [master]
   workflow_dispatch:
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: github-pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -15,24 +17,19 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build, verify, and upload Pages artifact
+        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         with:
           node-version: '24'
-      - run: npm ci
-      - run: npm run build
-      - name: Stage public files
-        run: |
-          mkdir -p dist/assets dist/vi
-          cp index.html dist/
-          cp vi/index.html dist/vi/
-          cp assets/site.css dist/assets/
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist
+          package-manager: npm
+          cache: 'false'
+          build-cmd: git diff --exit-code -- package-lock.json && bash scripts/build-pages.sh
 
   deploy:
-    if: github.ref == 'refs/heads/master'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -43,4 +40,4 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
