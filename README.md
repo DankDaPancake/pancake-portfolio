@@ -1,6 +1,6 @@
 # AleksanBrew portfolio
 
-The site uses static HTML and CSS. Run `npm run build` with Node.js to generate the page. Open the generated `index.html` to view the site locally. The root is English and `vi/index.html` is Vietnamese. Publish both HTML files and `assets/site.css`. Edit bilingual copy in `src/translations.json`.
+The site uses static HTML and CSS. Run `npm ci` and then `npm run build` with Node.js to generate the page. Open the generated `index.html` to view the site locally. The root is English and `vi/index.html` is Vietnamese. Publish both HTML files and `assets/site.css`. Edit bilingual copy in `src/translations.json`.
 
 ## Edit the site
 
@@ -14,3 +14,5 @@ Add future animation by section ID. Keep the content visible without JavaScript 
 ## Release
 
 Open a pull request into `master` for each change. Merging into `master` triggers the GitHub Pages workflow.
+
+Illustration outlines marked with `data-rough` in the section templates are generated at build time by Rough.js.
