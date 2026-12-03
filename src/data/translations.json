@@ -1,4 +1,20 @@
 {
+  "introWelcome": {
+    "en": "Welcome to my portfolio. Let me pour you a cup of coffee.",
+    "vi": "Chào mừng đến với portfolio của tôi, để tôi mời bạn một ly cà phê nhé"
+  },
+  "introContinue": {
+    "en": "Enter portfolio",
+    "vi": "Vào portfolio"
+  },
+  "introHint": {
+    "en": "Click anywhere or press Space or Enter to continue.",
+    "vi": "Click bất kỳ đâu hoặc nhấn Space hoặc Enter để tiếp tục."
+  },
+  "introReplay": {
+    "en": "Replay intro",
+    "vi": "Xem lại Intro"
+  },
   "motionToggle": {
     "en": "Motion",
     "vi": "Hiệu ứng"
