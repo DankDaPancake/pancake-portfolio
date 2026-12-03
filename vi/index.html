@@ -14,7 +14,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="../assets/site.css?v=origin-scroll" />
+  <link rel="stylesheet" href="../assets/site.css?v=sort-scanner" />
 </head>
 <body id="stage-origin">
 
@@ -543,20 +543,17 @@
 
   <script>
     (() => {
-      const origin = document.querySelector('.hero-grid');
-      const diagram = origin.querySelector('.mini-pipeline-box');
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       if (!('IntersectionObserver' in window)) return;
 
-      let nearViewport = false;
-      let listening = false;
-      let frame = 0;
+      function observeScroll(target, draw, reset) {
+        let nearViewport = false;
+        let listening = false;
+        let frame = 0;
 
-      function render() {
-        frame = 0;
-        const { top, height } = origin.getBoundingClientRect();
-        const progress = Math.max(0, Math.min(1, -top / Math.max(1, height)));
-        diagram.style.setProperty('--origin-travel', (progress * 120).toFixed(2) + 'px');
+        function render() {
+          frame = 0;
+          draw();
       }
 
       function schedule() {
@@ -579,7 +576,7 @@
         }
 
         if (listening) schedule();
-        if (motion.matches) diagram.style.removeProperty('--origin-travel');
+        if (motion.matches) reset();
       }
 
       const observer = new IntersectionObserver(([entry]) => {
@@ -587,8 +584,50 @@
         updateListeners();
       }, { rootMargin: '200px' });
 
-      observer.observe(origin);
+      observer.observe(target);
       motion.addEventListener('change', updateListeners);
+      }
+
+      const clamp = (n) => Math.max(0, Math.min(1, n));
+      const origin = document.querySelector('.hero-grid');
+      const diagram = origin.querySelector('.mini-pipeline-box');
+      observeScroll(origin, () => {
+        const { top, height } = origin.getBoundingClientRect();
+        diagram.style.setProperty('--origin-travel', (clamp(-top / Math.max(1, height)) * 120).toFixed(2) + 'px');
+      }, () => diagram.style.removeProperty('--origin-travel'));
+
+      const sorter = document.querySelector('#stage-sort .illustration-stage');
+      const beans = [...sorter.querySelectorAll('.conveyor-bean')];
+      // Spend half of each bean's trip crossing the scanner (x=284 to x=396).
+      function beanX(t) {
+        if (t < 0.25) return 58 + (284 - 58) * t / 0.25;
+        if (t < 0.75) return 284 + (396 - 284) * (t - 0.25) / 0.5;
+        return 396 + (622 - 396) * (t - 0.75) / 0.25;
+      }
+
+      observeScroll(sorter, () => {
+        const top = sorter.getBoundingClientRect().top;
+        const progress = clamp((window.innerHeight * 0.82 - top) / (window.innerHeight * 0.64));
+        let scanning = false;
+        beans.forEach((bean, index) => {
+          const t = progress * 1.68 - index * 0.17;
+          const x = beanX(clamp(t));
+          scanning ||= t >= 0.25 && t < 0.75;
+          bean.dataset.sortPosition = '';
+          bean.dataset.sortResult = t >= 0.75 ? (index === 2 ? 'review' : 'accepted') : '';
+          bean.style.setProperty('--sort-x', (x - 44).toFixed(2) + 'px');
+          bean.style.opacity = t < 0 || t > 1 ? '0' : '1';
+        });
+        sorter.style.setProperty('--scanner-opacity', scanning ? '0.58' : '0.22');
+      }, () => {
+        beans.forEach((bean) => {
+          delete bean.dataset.sortPosition;
+          delete bean.dataset.sortResult;
+          bean.style.removeProperty('--sort-x');
+          bean.style.removeProperty('opacity');
+        });
+        sorter.style.removeProperty('--scanner-opacity');
+      });
     })();
   </script>
 </body>

@@ -834,22 +834,6 @@
       to { stroke-dashoffset: -20; }
     }
 
-    /* Gliding green beans along conveyor */
-    .conveyor-bean {
-      animation: beanGlide 9s linear infinite;
-    }
-    .conveyor-bean.b2 { animation-delay: -1.8s; }
-    .conveyor-bean.b3 { animation-delay: -3.6s; }
-    .conveyor-bean.b4 { animation-delay: -5.4s; }
-    .conveyor-bean.b5 { animation-delay: -7.2s; }
-
-    @keyframes beanGlide {
-      0% { transform: translateX(-40px); opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { transform: translateX(620px); opacity: 0; }
-    }
-
     /* Mini hero conveyor beans */
     .mini-bean {
       transform: translateX(calc(25px + var(--origin-travel, 0px)));
@@ -861,16 +845,6 @@
 
     .mini-bean.m3 {
       transform: translateX(calc(225px + var(--origin-travel, 0px)));
-    }
-
-    /* Scanner beam gentle pulse */
-    .scanner-beam {
-      animation: scannerGlow 2.8s ease-in-out infinite;
-    }
-
-    @keyframes scannerGlow {
-      0%, 100% { opacity: 0.16; }
-      50% { opacity: 0.42; }
     }
 
     /* Rotating roaster drum & burr gears */
@@ -1037,11 +1011,6 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
 
   .reveal { opacity: 1; transform: none; }
   .roast-curve-line { stroke-dasharray: none; stroke-dashoffset: 0; }
-  .conveyor-bean { transform: translateX(65px); }
-  .conveyor-bean.b2 { transform: translateX(170px); }
-  .conveyor-bean.b3 { transform: translateX(275px); }
-  .conveyor-bean.b4 { transform: translateX(380px); }
-  .conveyor-bean.b5 { transform: translateX(485px); }
   .mini-bean { transform: translateX(25px); }
   .mini-bean.m2 { transform: translateX(125px); }
   .mini-bean.m3 { transform: translateX(225px); }
@@ -1052,3 +1021,14 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
   .pipeline-rail, .top-nav, .language-switch { display: none; }
   article, .illustration-stage { break-inside: avoid; }
 }
+
+.conveyor-bean { transform: translateX(65px); }
+.conveyor-bean.b2 { transform: translateX(170px); }
+.conveyor-bean.b3 { transform: translateX(275px); }
+.conveyor-bean.b4 { transform: translateX(380px); }
+.conveyor-bean.b5 { transform: translateX(485px); }
+
+.scanner-beam { opacity: var(--scanner-opacity, 0.22); }
+.conveyor-bean[data-sort-position] { transform: translateX(var(--sort-x)); }
+.conveyor-bean[data-sort-result="accepted"] ellipse { stroke: #41633B; stroke-width: 2.4; }
+.conveyor-bean[data-sort-result="review"] ellipse { stroke: #A85A29; stroke-width: 2.4; }
