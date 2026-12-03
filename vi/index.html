@@ -587,8 +587,10 @@
       }
 
       const observer = new IntersectionObserver(([entry]) => {
+        const wasListening = listening;
         nearViewport = entry.isIntersecting;
         updateListeners();
+        if (wasListening && !listening && !motion.matches) draw();
       }, { rootMargin: '200px' });
 
       observer.observe(target);
@@ -596,11 +598,26 @@
       }
 
       const clamp = (n) => Math.max(0, Math.min(1, n));
+      const header = document.querySelector('.top-bar');
+
+      function sceneProgress(scene, entry = 0.8) {
+        const height = window.innerHeight;
+        const scroll = window.scrollY;
+        const bottom = Math.max(0, document.documentElement.scrollHeight - height);
+        const top = scene.getBoundingClientRect().top + scroll;
+
+        // Finish before the top of the artwork reaches the sticky header.
+        const finishLine = Math.min(header.getBoundingClientRect().bottom + height * 0.08, height * 0.95);
+        const entryLine = Math.max(height * entry, finishLine + 16);
+        const end = Math.max(0, Math.min(top - finishLine, bottom));
+        const start = Math.max(0, Math.min(top - entryLine, end - height * 0.2));
+        return end > start ? clamp((scroll - start) / (end - start)) : 1;
+      }
+
       const origin = document.querySelector('.hero-grid');
       const diagram = origin.querySelector('.mini-pipeline-box');
-      observeScroll(origin, () => {
-        const { top, height } = origin.getBoundingClientRect();
-        diagram.style.setProperty('--origin-travel', (clamp(-top / Math.max(1, height)) * 120).toFixed(2) + 'px');
+      observeScroll(diagram, () => {
+        diagram.style.setProperty('--origin-travel', (sceneProgress(diagram) * 120).toFixed(2) + 'px');
       }, () => diagram.style.removeProperty('--origin-travel'));
 
       const sorter = document.querySelector('#stage-sort .illustration-stage');
@@ -613,8 +630,7 @@
       }
 
       observeScroll(sorter, () => {
-        const top = sorter.getBoundingClientRect().top;
-        const progress = clamp((window.innerHeight * 0.55 - top) / (window.innerHeight * 0.67));
+        const progress = sceneProgress(sorter, 0.55);
         let scanning = false;
         beans.forEach((bean, index) => {
           const t = progress * 1.68 - index * 0.17;
@@ -646,8 +662,7 @@
       ];
 
       observeScroll(roast, () => {
-        const top = roast.getBoundingClientRect().top;
-        const progress = clamp((window.innerHeight * 0.55 - top) / (window.innerHeight * 0.67));
+        const progress = sceneProgress(roast, 0.55);
         const index = Math.min(Math.floor(progress * roastStages.length), roastStages.length - 1);
         const phase = roastStages[index];
         const turn = phase.turn + (progress - phase.start) * phase.speed;
@@ -668,7 +683,7 @@
       const brewProperties = ['turn', 'drop', 'beans', 'grounds-x', 'grounds-y', 'powder', 'flow', 'swirl', 'fill'];
 
       observeScroll(brew, () => {
-        const progress = clamp((window.innerHeight * 0.80 - brew.getBoundingClientRect().top) / (window.innerHeight * 0.92));
+        const progress = sceneProgress(brew);
         const grind = clamp(progress / 0.34);
         const transfer = clamp((progress - 0.34) / 0.28);
         const extract = clamp((progress - 0.62) / 0.38);
@@ -695,14 +710,7 @@
       const serveProperties = ['fill', 'stream', 'steam'];
 
       observeScroll(serve, () => {
-        const height = window.innerHeight;
-        const scroll = window.scrollY;
-        const bottom = Math.max(0, document.documentElement.scrollHeight - height);
-        const top = serve.getBoundingClientRect().top + scroll;
-        // Leave enough travel to complete the final scene even near the page bottom.
-        const start = Math.max(0, Math.min(top - height * 0.8, bottom - height * 0.25));
-        const end = Math.min(start + height * 0.65, bottom);
-        const progress = end > start ? clamp((scroll - start) / (end - start)) : 1;
+        const progress = sceneProgress(serve);
         const values = [
           clamp((progress - 0.08) / 0.78),
           Math.min(progress * 16, (1 - progress) * 9, 1),
