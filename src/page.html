@@ -252,7 +252,7 @@
       const brewProperties = ['turn', 'drop', 'beans', 'grounds-x', 'grounds-y', 'powder', 'flow', 'swirl', 'fill'];
 
       observeScroll(brew, () => {
-        const progress = clamp((window.innerHeight * 0.55 - brew.getBoundingClientRect().top) / (window.innerHeight * 0.67));
+        const progress = clamp((window.innerHeight * 0.80 - brew.getBoundingClientRect().top) / (window.innerHeight * 0.92));
         const grind = clamp(progress / 0.34);
         const transfer = clamp((progress - 0.34) / 0.28);
         const extract = clamp((progress - 0.62) / 0.38);
