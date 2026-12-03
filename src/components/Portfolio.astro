@@ -1,0 +1,27 @@
+---
+import { getTranslation, type Locale } from '../data/i18n';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Masthead from './Masthead.astro';
+import StageOrigin from './StageOrigin.astro';
+import StageSort from './StageSort.astro';
+import StageRoast from './StageRoast.astro';
+import StageBrew from './StageBrew.astro';
+import StageServe from './StageServe.astro';
+import Footer from './Footer.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = getTranslation(locale);
+---
+
+<BaseLayout locale={locale}>
+  <Masthead t={t} locale={locale} />
+  <main class="page-container">
+    <StageOrigin t={t} />
+    <StageSort t={t} />
+    <StageRoast t={t} />
+    <StageBrew t={t} />
+    <StageServe t={t} />
+    <Footer />
+  </main>
+</BaseLayout>

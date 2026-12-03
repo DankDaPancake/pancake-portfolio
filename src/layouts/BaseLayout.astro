@@ -1,10 +1,20 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/pipeline-scenes.css';
+import '../styles/responsive.css';
+import type { Locale } from '../data/i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
 <!DOCTYPE html>
-<html lang="{{lang}}">
+<html lang={locale}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ly Huynh Minh Dang — AleksanBrew</title>
-
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -13,55 +23,11 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="{{root}}assets/site.css?v=profile-layout" />
 </head>
 <body id="stage-origin">
+  <slot />
 
-
-
-
-
-<!-- include: masthead -->
-
-  <main class="page-container">
-
-
-
-
-
-<!-- include: intro -->
-
-
-
-
-
-<!-- include: skills -->
-
-
-
-
-
-<!-- include: background -->
-
-
-
-
-
-<!-- include: work -->
-
-
-
-
-
-<!-- include: contact -->
-<!-- include: footer -->
-
-  </main>
-
-
-
-
-  <script>
+  <script is:inline>
     (function () {
       // 1. Scroll-reveal using IntersectionObserver
       const revealEls = document.querySelectorAll('.reveal');
@@ -132,7 +98,7 @@
     })();
   </script>
 
-  <script>
+  <script is:inline>
     (() => {
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       if (!('IntersectionObserver' in window)) return;

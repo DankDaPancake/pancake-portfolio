@@ -2,15 +2,13 @@ import rough from 'roughjs';
 
 const generator = rough.generator();
 
-// Only source shapes explicitly marked data-rough take part in the build step.
-export function sketchIllustrations(fragment) {
-  let seed = 740;
-  return fragment.replace(/<(path|line|circle|rect)\b([^<>]*?) data-rough="(outline|hatch)"\s*\/>/g,
+export function sketchShape(source, seed) {
+  return source.replace(/<(path|line|circle|rect)\b([^<>]*?) data-rough="(outline|hatch)"\s*\/>/,
     (source, shape, attributes, finish) => {
       const attrs = Object.fromEntries([...attributes.matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]));
       const coord = (name) => Number(attrs[name] ?? 0);
       const settings = {
-        seed: ++seed,
+        seed,
         stroke: attrs.stroke,
         strokeWidth: Number(attrs['stroke-width'] ?? 1) * 0.85,
         roughness: 0.85,

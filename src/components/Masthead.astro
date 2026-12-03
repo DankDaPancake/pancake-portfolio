@@ -1,43 +1,54 @@
+---
+import type { Locale, Translation } from '../data/i18n';
+
+interface Props { t: Translation; locale: Locale }
+const { t, locale } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
 <header class="top-bar">
     <div class="top-bar-inner">
       <a href="#stage-origin" class="brand-mark">ALEKSANBREW <span>//</span> PORTFOLIO</a>
 
-      <nav class="top-nav" aria-label="{{t6}}">
-        <a href="#stage-origin" data-nav="stage-origin" class="is-active">{{t1}}</a>
-        <a href="#stage-sort" data-nav="stage-sort">{{t2}}</a>
-        <a href="#stage-roast" data-nav="stage-roast">{{t3}}</a>
-        <a href="#stage-brew" data-nav="stage-brew">{{t4}}</a>
-        <a href="#stage-serve" data-nav="stage-serve">{{t5}}</a>
+      <nav class="top-nav" aria-label={t.t6}>
+        <a href="#stage-origin" data-nav="stage-origin" class="is-active">{t.t1}</a>
+        <a href="#stage-sort" data-nav="stage-sort">{t.t2}</a>
+        <a href="#stage-roast" data-nav="stage-roast">{t.t3}</a>
+        <a href="#stage-brew" data-nav="stage-brew">{t.t4}</a>
+        <a href="#stage-serve" data-nav="stage-serve">{t.t5}</a>
       </nav>
 
-      <nav class="language-switch" aria-label="{{t0}}"><a href="{{root}}" hreflang="en" lang="en" {{currentEn}}>EN</a><a href="{{root}}vi/" hreflang="vi" lang="vi" {{currentVi}}>VI</a></nav>
+      <nav class="language-switch" aria-label={t.t0}>
+        <a href={base} hreflang="en" lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
+        <a href={base + "vi/"} hreflang="vi" lang="vi" aria-current={locale === "vi" ? "page" : undefined}>VI</a>
+      </nav>
     </div>
   </header>
 
 
 
 
-  <aside class="pipeline-rail" aria-label="{{t7}}">
+  <aside class="pipeline-rail" aria-label={t.t7}>
     <div class="rail-nodes">
       <a href="#stage-origin" class="rail-node is-active" data-stage="stage-origin">
         00
-        <span class="rail-tooltip">{{t1}}</span>
+        <span class="rail-tooltip">{t.t1}</span>
       </a>
       <a href="#stage-sort" class="rail-node" data-stage="stage-sort">
         01
-        <span class="rail-tooltip">{{t2}}</span>
+        <span class="rail-tooltip">{t.t2}</span>
       </a>
       <a href="#stage-roast" class="rail-node" data-stage="stage-roast">
         02
-        <span class="rail-tooltip">{{t3}}</span>
+        <span class="rail-tooltip">{t.t3}</span>
       </a>
       <a href="#stage-brew" class="rail-node" data-stage="stage-brew">
         03
-        <span class="rail-tooltip">{{t4}}</span>
+        <span class="rail-tooltip">{t.t4}</span>
       </a>
       <a href="#stage-serve" class="rail-node" data-stage="stage-serve">
         04
-        <span class="rail-tooltip">{{t5}}</span>
+        <span class="rail-tooltip">{t.t5}</span>
       </a>
     </div>
 
