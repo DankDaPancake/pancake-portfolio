@@ -1,6 +1,6 @@
 # AleksanBrew portfolio
 
-The site uses static HTML and CSS. Run `npm run build` with Node.js to generate the page. Open the generated `index.html` to view the site locally. Publish `index.html` and `assets/site.css` as the runtime files.
+The site uses static HTML and CSS. Run `npm run build` with Node.js to generate the page. Open the generated `index.html` to view the site locally. The root is English and `vi/index.html` is Vietnamese. Publish both HTML files and `assets/site.css`. Edit bilingual copy in `src/translations.json`.
 
 ## Edit the site
 

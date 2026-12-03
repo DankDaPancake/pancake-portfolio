@@ -1,38 +1,91 @@
-<section id="brew" class="brew-step">
-  <span id="brew-log" class="section-anchor" aria-hidden="true"></span>
-  <aside class="step-rail" aria-label="Step 02 Progress: 50%">
-    <div class="step-badge">
-      <span class="step-num">02</span>
-      <!-- Static SVG Cup: 50% Full -->
-      <svg class="step-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M7.6 17.5 L24.4 17.5 L23.1 25.5 C22.8 27.2 21.4 28.5 19.7 28.5 L12.3 28.5 C10.6 28.5 9.2 27.2 8.9 25.5 Z" fill="#8C4E27" />
-        <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B15" stroke-width="1.75" stroke-linejoin="round" />
-        <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B15" stroke-width="1.75" stroke-linecap="round" />
-      </svg>
-      <span class="step-pct">50%</span>
-    </div>
-    <div class="rail-line" aria-hidden="true"></div>
-  </aside>
+<section id="stage-roast" class="pipeline-section"><span class="legacy-anchor" id="brew" aria-hidden="true"></span><span class="legacy-anchor" id="brew-log" aria-hidden="true"></span>
+      <div class="section-head-row reveal">
+        <div>
+          <span class="section-eyebrow">{{t10}}</span>
+          <h2 class="section-title">{{t15}}</h2>
+          <p class="section-lead">{{t24}}</p>
+        </div>
 
-  <div>
-    <div class="step-header">
-      <div>
-        <span class="eyebrow">Step 02 &mdash; Brew</span>
-        <h2 class="step-title">Experience &amp; Education</h2>
-        <p class="step-subtitle">Software, competitive programming, and the teams I’ve learned with.</p>
       </div>
-      <span class="mono-meta">TEMP 93&deg;C &middot; RATIO 1:16</span>
-    </div>
 
-    <div class="brew-process-grid">
-      <!-- 01. Bloom -->
-      <article class="process-card"><div><span class="process-step-label">2025–Present</span><h3>StuDev</h3><p>Back-end developer and core member. I contribute application features and business logic in a student development team.</p></div></article>
 
-      <!-- 02. Extraction -->
-      <article class="process-card"><div><span class="process-step-label">2024–Present</span><h3>University of Science, VNU-HCM</h3><p>B.Sc. in Information Technology. I received a full-tuition academic scholarship in the second semester of my first year.</p></div></article>
+      <div class="illustration-stage reveal">
+        <svg viewBox="0 0 680 210" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Craft coffee roaster drum and roast temperature curve">
 
-      <!-- 03. Calibration -->
-      <article class="process-card"><div><span class="process-step-label">2021–2024</span><h3>High School for the Gifted, VNU-HCM</h3><p>I specialized in Informatics and reached the national round of the Vietnam Olympiad in Informatics in 2023.</p></div></article>
-    </div>
-  </div>
-</section>
+          <g transform="translate(20, 14)">
+
+            <rect x="26" y="148" width="168" height="22" rx="6" fill="#261B14" />
+
+            <g class="flame-flicker">
+              <path d="M84 148 Q92 126 100 148 Z" fill="#C47335" />
+              <path d="M102 148 Q110 120 118 148 Z" fill="#E08E45" />
+              <path d="M120 148 Q128 128 136 148 Z" fill="#C47335" />
+            </g>
+
+            <circle cx="110" cy="82" r="54" fill="#FAF6F0" stroke="#261B14" stroke-width="2.2" />
+            <circle cx="110" cy="82" r="44" fill="#EBE0D2" stroke="#DFD3C3" stroke-width="1.5" />
+
+            <g class="spin-slow">
+              <line x1="110" y1="42" x2="110" y2="122" stroke="#C47335" stroke-width="1.6" stroke-dasharray="4 4" />
+              <line x1="70" y1="82" x2="150" y2="82" stroke="#C47335" stroke-width="1.6" stroke-dasharray="4 4" />
+              <ellipse cx="92" cy="66" rx="7" ry="4.5" fill="#4A2E1F" transform="rotate(-25 92 66)" />
+              <ellipse cx="128" cy="70" rx="7" ry="4.5" fill="#6B3E26" transform="rotate(30 128 70)" />
+              <ellipse cx="118" cy="104" rx="7" ry="4.5" fill="#261B14" transform="rotate(-15 118 104)" />
+              <ellipse cx="86" cy="96" rx="7" ry="4.5" fill="#8C4E27" transform="rotate(40 86 96)" />
+              <circle cx="110" cy="82" r="10" fill="#261B14" />
+              <circle cx="110" cy="82" r="4" fill="#FAF6F0" />
+            </g>
+            <text x="110" y="163" text-anchor="middle" fill="#FAF6F0" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">DRUM ROASTER // 60 RPM</text>
+          </g>
+
+
+          <g transform="translate(245, 18)">
+
+            <rect x="0" y="0" width="415" height="170" rx="12" fill="#FAF6F0" stroke="#DFD3C3" stroke-width="1.4" />
+
+            <line x1="42" y1="36" x2="392" y2="36" stroke="#EBE0D2" stroke-width="1" />
+            <line x1="42" y1="74" x2="392" y2="74" stroke="#EBE0D2" stroke-width="1" />
+            <line x1="42" y1="112" x2="392" y2="112" stroke="#EBE0D2" stroke-width="1" />
+
+            <line x1="42" y1="20" x2="42" y2="142" stroke="#261B14" stroke-width="1.4" />
+            <line x1="42" y1="142" x2="395" y2="142" stroke="#261B14" stroke-width="1.4" />
+
+
+            <text x="34" y="40" text-anchor="end" fill="#665448" font-family="JetBrains Mono, monospace" font-size="8.5">210&deg;</text>
+            <text x="34" y="78" text-anchor="end" fill="#665448" font-family="JetBrains Mono, monospace" font-size="8.5">170&deg;</text>
+            <text x="34" y="116" text-anchor="end" fill="#665448" font-family="JetBrains Mono, monospace" font-size="8.5">120&deg;</text>
+
+
+            <path
+              d="M42 128 C95 138, 130 108, 185 84 C240 60, 290 48, 385 32"
+              stroke="#C47335"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              class="roast-curve-line"
+            />
+
+
+            <circle cx="115" cy="118" r="4" fill="#637A5B" />
+            <text x="115" y="135" text-anchor="middle" fill="#637A5B" font-family="JetBrains Mono, monospace" font-size="8">{{t43}}</text>
+
+            <circle cx="200" cy="78" r="4" fill="#C47335" />
+            <text x="200" y="68" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8">Maillard</text>
+
+            <circle cx="292" cy="48" r="4.5" fill="#261B14" />
+            <text x="292" y="38" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8">{{t44}}</text>
+
+            <circle cx="378" cy="33" r="4.5" fill="#C47335" />
+            <text x="362" y="54" text-anchor="middle" fill="#C47335" font-family="JetBrains Mono, monospace" font-size="8">{{t45}}</text>
+          </g>
+        </svg>
+        <div class="illustration-caption">
+          <span>{{t20}}</span>
+          <span>{{t41}}</span>
+        </div>
+      </div>
+
+
+      <div class="roast-log-grid"><article class="roast-batch-card reveal"><div class="batch-meta-top">{{t29}}</div><h3>StuDev</h3><p class="batch-desc">{{t30}}</p></article>
+<article class="roast-batch-card reveal"><div class="batch-meta-top">{{t31}}</div><h3>VNU-HCM</h3><p class="batch-desc">{{t32}}</p></article>
+<article class="roast-batch-card reveal"><div class="batch-meta-top">{{t33}}</div><h3>VOI 2023</h3><p class="batch-desc">{{t34}}</p></article></div>
+    </section>

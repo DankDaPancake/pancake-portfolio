@@ -1,839 +1,1037 @@
-  /* =====================================================================
-     1. DESIGN TOKENS & RESET
-     ===================================================================== */
-  :root {
-    --bg-ceramic: #FBF8F3;
-    --bg-linen: #F2EBE0;
-    --bg-parchment: #EFE6D8;
-    --ink-espresso: #261B15;
-    --ink-roast: #6B574B;
-    --accent-terracotta: #B56735;
-    --border-ceramic: #DFD3C3;
 
-    --font-serif: 'Fraunces', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-
-    --radius-sm: 8px;
-    --radius-md: 16px;
-    --radius-lg: 24px;
-    --radius-pill: 999px;
-  }
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    background-color: var(--bg-ceramic);
-    color: var(--ink-espresso);
-    font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  ul {
-    list-style: none;
-  }
-
-  /* =====================================================================
-     2. PAGE CONTAINER & SHARED TYPOGRAPHY
-     ===================================================================== */
-  .page-shell {
-    max-width: 1020px;
-    margin: 0 auto;
-    padding: 32px 28px 64px;
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent-terracotta);
-  }
-
-  .mono-meta {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-roast);
-  }
-
-  /* =====================================================================
-     3. TOP MINIMAL HEADER BAR
-     ===================================================================== */
-  .site-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    padding-bottom: 24px;
-    border-bottom: 1px solid var(--border-ceramic);
-  }
-
-  .brand-mark {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    color: var(--ink-espresso);
-  }
-
-  .brand-mark span {
-    color: var(--accent-terracotta);
-  }
-
-  .header-nav {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-roast);
-  }
-
-  .header-nav a {
-    padding-bottom: 2px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .header-nav a:hover {
-    color: var(--ink-espresso);
-    border-bottom-color: var(--accent-terracotta);
-  }
-
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 14px;
-    border-radius: var(--radius-pill);
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-roast);
-  }
-
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: var(--accent-terracotta);
-    display: inline-block;
-  }
-
-  /* =====================================================================
-     4. HERO & PROFILE PICTURE SECTION ("THE BREWER")
-     ===================================================================== */
-  .hero-section {
-    padding: 64px 0 72px;
-    border-bottom: 1px solid var(--border-ceramic);
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-    gap: 56px;
-    align-items: center;
-    scroll-margin-top: 28px;
-  }
-
-  .hero-eyebrow-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-
-  .v60-inline-icon {
-    width: 24px;
-    height: 24px;
-    flex-shrink: 0;
-  }
-
-  .hero-headline {
-    font-family: var(--font-serif);
-    font-size: 48px;
-    font-weight: 300;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    color: var(--ink-espresso);
-    margin-bottom: 22px;
-  }
-
-  .hero-bio {
-    font-size: 16px;
-    color: var(--ink-roast);
-    line-height: 1.75;
-    max-width: 520px;
-    margin-bottom: 32px;
-  }
-
-  .hero-bio strong {
-    color: var(--ink-espresso);
-    font-weight: 600;
-  }
-
-  /* Quick-Specs Strip */
-  .quick-specs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    padding: 16px 18px;
-    border-radius: var(--radius-md);
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-  }
-
-  .spec-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent-terracotta);
-    margin-bottom: 4px;
-  }
-
-  .spec-value {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-espresso);
-    font-weight: 500;
-  }
-
-  /* Dedicated Artisan Ceramic-Matted Profile Picture Card */
-  .brewer-portrait-wrap {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .portrait-card {
-    position: relative;
-    width: 100%;
-    max-width: 310px;
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-    border-radius: 140px 140px 18px 18px;
-    padding: 14px 14px 16px;
-  }
-
-  /* Tilted Coffee-Roaster Stamp Badge */
-  .roaster-stamp {
-    position: absolute;
-    top: 18px;
-    right: -12px;
-    z-index: 2;
-    transform: rotate(7deg);
-    background-color: var(--bg-ceramic);
-    border: 1.5px solid var(--accent-terracotta);
-    color: var(--accent-terracotta);
-    padding: 5px 11px;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    box-shadow: 0 4px 12px rgba(38, 27, 21, 0.06);
-  }
-
-  /* Inner Double Hairline Terracotta / Espresso Frame */
-  .portrait-inner-border {
-    border: 1px solid var(--accent-terracotta);
-    border-radius: 128px 128px 10px 10px;
-    padding: 5px;
-    background-color: var(--bg-ceramic);
-  }
-
-  .portrait-viewport {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    border: 1px solid var(--ink-espresso);
-    border-radius: 122px 122px 6px 6px;
-    overflow: hidden;
-    background-color: var(--bg-parchment);
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* Ready-to-use class when replacing placeholder with a real <img> */
-  .profile-photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .portrait-placeholder-svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .portrait-caption {
-    margin-top: 12px;
-    text-align: center;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--ink-roast);
-  }
-
-  /* =====================================================================
-     5. 4-STEP STORYTELLING TIMELINE (VERTICAL BREW RAIL)
-     ===================================================================== */
-  .brew-timeline {
-    padding-top: 64px;
-  }
-
-  .brew-step {
-    display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 32px;
-    padding-bottom: 72px;
-    position: relative;
-    scroll-margin-top: 28px;
-  }
-
-  .section-anchor {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-    scroll-margin-top: 28px;
-  }
-
-  .brew-step:last-child {
-    padding-bottom: 0;
-  }
-
-  /* Left Vertical Rail Column */
-  .step-rail {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
-  }
-
-  .step-badge {
-    width: 68px;
-    padding: 10px 6px;
-    border-radius: var(--radius-md);
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    z-index: 1;
-  }
-
-  .step-num {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--accent-terracotta);
-    letter-spacing: 0.08em;
-  }
-
-  .step-cup-svg {
-    width: 30px;
-    height: 26px;
-    display: block;
-  }
-
-  .step-pct {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--ink-roast);
-  }
-
-  .rail-line {
-    flex: 1;
-    width: 1px;
-    background-color: var(--border-ceramic);
-    margin-top: 12px;
-    min-height: 40px;
-  }
-
-  .brew-step:last-child .rail-line {
-    display: none;
-  }
-
-  /* Step Content Header */
-  .step-header {
-    padding-bottom: 22px;
-    margin-bottom: 28px;
-    border-bottom: 1px solid var(--border-ceramic);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .step-title {
-    font-family: var(--font-serif);
-    font-size: 32px;
-    font-weight: 400;
-    line-height: 1.15;
-    color: var(--ink-espresso);
-    margin-top: 6px;
-  }
-
-  .step-subtitle {
-    font-size: 14px;
-    color: var(--ink-roast);
-    margin-top: 6px;
-  }
-
-  /* =====================================================================
-     6. STEP 01 — GRIND (SKILLS BY GRIND SIZE)
-     ===================================================================== */
-  .grind-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .grind-card {
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-    border-radius: var(--radius-md);
-    padding: 22px 20px;
-  }
-
-  .grind-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .grind-size-tag {
-    color: var(--accent-terracotta);
-    font-weight: 500;
-  }
-
-  .grind-micron {
-    color: var(--ink-roast);
-  }
-
-  .grind-card h3 {
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 400;
-    color: var(--ink-espresso);
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-ceramic);
-  }
-
-  .skill-list li {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 13.5px;
-    padding: 6px 0;
-    color: var(--ink-espresso);
-  }
-
-  .skill-note {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-roast);
-    text-align: right;
-  }
-
-  /* =====================================================================
-     7. STEP 02 — BREW (PROCESS & PHILOSOPHY)
-     ===================================================================== */
-  .brew-process-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-  }
-
-  .process-card {
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-    border-radius: var(--radius-md);
-    padding: 22px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .process-step-label {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent-terracotta);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    display: block;
-  }
-
-  .process-card h3 {
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 400;
-    color: var(--ink-espresso);
-    margin-bottom: 10px;
-  }
-
-  .process-card p {
-    font-size: 13.5px;
-    color: var(--ink-roast);
-    line-height: 1.65;
-  }
-
-  .recipe-meta {
-    margin-top: 18px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--border-ceramic);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-roast);
-  }
-
-  /* =====================================================================
-     8. STEP 03 — POUR (SIGNATURE POURS / FEATURED PROJECTS)
-     ===================================================================== */
-  .pour-list {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .pour-card {
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-    border-radius: var(--radius-md);
-    padding: 26px 28px;
-  }
-
-  .pour-card-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-
-  .pour-title-group {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-
-  .pour-number {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--accent-terracotta);
-  }
-
-  .pour-title {
-    font-family: var(--font-serif);
-    font-size: 24px;
-    font-weight: 400;
-    color: var(--ink-espresso);
-  }
-
-  .pour-links {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-  }
-
-  .pour-links a {
-    color: var(--ink-espresso);
-    border-bottom: 1px solid var(--accent-terracotta);
-    padding-bottom: 1px;
-  }
-
-  .pour-links a:hover {
-    color: var(--accent-terracotta);
-  }
-
-  .pour-desc {
-    font-size: 14.5px;
-    color: var(--ink-roast);
-    line-height: 1.7;
-    max-width: 680px;
-    margin-bottom: 20px;
-  }
-
-  .pour-specs-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    padding: 14px 16px;
-    border-radius: var(--radius-sm);
-    background-color: var(--bg-ceramic);
-    border: 1px solid var(--border-ceramic);
-    margin-bottom: 16px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-  }
-
-  .tasting-notes-row {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .tasting-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--accent-terracotta);
-    margin-right: 4px;
-  }
-
-  .tasting-tag {
-    padding: 4px 10px;
-    border-radius: var(--radius-pill);
-    background-color: var(--bg-ceramic);
-    border: 1px solid var(--border-ceramic);
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-espresso);
-  }
-
-  /* =====================================================================
-     9. STEP 04 — SERVE (CONTACT & CLOSING)
-     ===================================================================== */
-  .serve-card {
-    background-color: var(--bg-linen);
-    border: 1px solid var(--border-ceramic);
-    border-radius: var(--radius-lg);
-    padding: 44px 36px;
-    text-align: center;
-  }
-
-  .serve-heading {
-    font-family: var(--font-serif);
-    font-size: 34px;
-    font-weight: 300;
-    line-height: 1.2;
-    color: var(--ink-espresso);
-    margin-bottom: 12px;
-  }
-
-  .serve-copy {
-    font-size: 15px;
-    color: var(--ink-roast);
-    max-width: 520px;
-    margin: 0 auto 28px;
-    line-height: 1.7;
-  }
-
-  .serve-actions {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 28px;
-  }
-
-  .btn-espresso {
-    display: inline-block;
-    padding: 12px 24px;
-    border-radius: var(--radius-pill);
-    background-color: var(--ink-espresso);
-    color: var(--bg-ceramic);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    transition: background-color 0.2s ease;
-  }
-
-  .btn-espresso:hover {
-    background-color: var(--accent-terracotta);
-  }
-
-  .btn-ceramic {
-    display: inline-block;
-    padding: 11px 22px;
-    border-radius: var(--radius-pill);
-    background-color: var(--bg-ceramic);
-    border: 1px solid var(--border-ceramic);
-    color: var(--ink-espresso);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .btn-ceramic:hover {
-    border-color: var(--accent-terracotta);
-    color: var(--accent-terracotta);
-  }
-
-  .serve-links {
-    padding-top: 22px;
-    border-top: 1px solid var(--border-ceramic);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 24px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-roast);
-  }
-
-  .serve-links a:hover {
-    color: var(--ink-espresso);
-  }
-
-  /* =====================================================================
-     10. MINIMAL FOOTER
-     ===================================================================== */
-  .site-footer {
-    margin-top: 56px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border-ceramic);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-roast);
-  }
-
-  /* =====================================================================
-     11. RESPONSIVE BREAKPOINTS
-     ===================================================================== */
-  @media (max-width: 840px) {
-    .hero-section {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      padding: 44px 0 52px;
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE RESET
+       ===================================================================== */
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-parchment: #F2EAE0;
+      --bg-card-deep: #EBE0D2;
+      --ink-espresso: #261B14;
+      --ink-roast: #665448;
+      --accent-caramel: #C47335;
+      --accent-sage: #637A5B;
+      --accent-sage-soft: rgba(99, 122, 91, 0.14);
+      --border-umber: #DFD3C3;
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 12px 30px rgba(38, 27, 20, 0.06);
+      --shadow-hover: 0 18px 40px rgba(38, 27, 20, 0.1);
     }
 
-    .brewer-portrait-wrap {
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--ink-espresso);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* =====================================================================
+       2. STICKY TOP NAVIGATION BAR
+       ===================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(250, 246, 240, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-umber);
+    }
+
+    .top-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink-espresso);
+      white-space: nowrap;
+    }
+
+    .brand-mark span {
+      color: var(--accent-caramel);
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-roast);
+    }
+
+    .top-nav a {
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .top-nav a:hover,
+    .top-nav a.is-active {
+      color: var(--ink-espresso);
+      border-bottom-color: var(--accent-caramel);
+    }
+
+    .batch-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-espresso);
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-sage);
+      box-shadow: 0 0 0 0 rgba(99, 122, 91, 0.6);
+      animation: statusPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes statusPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(99, 122, 91, 0.55);
+        background-color: var(--accent-sage);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(196, 115, 53, 0);
+        background-color: var(--accent-caramel);
+      }
+    }
+
+    /* =====================================================================
+       3. FIXED VERTICAL PIPELINE PROGRESS RAIL (DESKTOP)
+       ===================================================================== */
+    .pipeline-rail {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 10px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(242, 234, 224, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-umber);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .rail-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+    }
+
+    .rail-nodes::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background-color: var(--border-umber);
+      transform: translateX(-50%);
+      z-index: 0;
+    }
+
+    .rail-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
       justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--border-umber);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink-roast);
+      transition: all 0.25s ease;
+    }
+
+    .rail-node .rail-tooltip {
+      position: absolute;
+      right: 34px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--ink-espresso);
+      color: var(--bg-cream);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .rail-node:hover .rail-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .rail-node.is-active {
+      background-color: var(--accent-caramel);
+      border-color: var(--accent-caramel);
+      color: var(--bg-cream);
+      transform: scale(1.1);
+    }
+
+    .rail-node[data-stage="stage-sort"].is-active {
+      background-color: var(--accent-sage);
+      border-color: var(--accent-sage);
+    }
+
+    .rail-cup-wrap {
+      padding-top: 8px;
+      border-top: 1px solid var(--border-umber);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rail-cup-svg {
+      width: 28px;
+      height: 26px;
+      display: block;
+    }
+
+    .rail-cup-pct {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink-roast);
+    }
+
+    /* =====================================================================
+       4. MAIN PAGE SHELL & SHARED SECTION STYLES
+       ===================================================================== */
+    .page-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 28px 80px;
+    }
+
+    .pipeline-section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--border-umber);
+      scroll-margin-top: 72px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-caramel);
+      margin-bottom: 10px;
+    }
+
+    .section-eyebrow.sage {
+      color: var(--accent-sage);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink-espresso);
+    }
+
+    .section-lead {
+      margin-top: 10px;
+      font-size: 15.5px;
+      color: var(--ink-roast);
+      max-width: 600px;
+    }
+
+    .section-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .telemetry-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      color: var(--ink-roast);
+    }
+
+    .illustration-stage {
+      width: 100%;
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 36px;
+      overflow: hidden;
+    }
+
+    .illustration-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-roast);
+    }
+
+    /* =====================================================================
+       5. HERO SECTION — THE ROASTERY & HEAD ROASTER
+       ===================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.85fr;
+      gap: 52px;
+      align-items: center;
+      padding: 64px 0 76px;
+      border-bottom: 1px solid var(--border-umber);
     }
 
     .hero-headline {
-      font-size: 38px;
+      font-family: var(--font-serif);
+      font-size: 50px;
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--ink-espresso);
+      margin-bottom: 20px;
     }
 
-    .grind-grid,
-    .brew-process-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 680px) {
-    .page-shell {
-      padding: 24px 18px 48px;
+    .hero-copy {
+      font-size: 16px;
+      color: var(--ink-roast);
+      line-height: 1.75;
+      max-width: 530px;
+      margin-bottom: 28px;
     }
 
-    .brew-step {
-      grid-template-columns: 1fr;
-      gap: 18px;
-      padding-bottom: 52px;
+    .hero-copy strong {
+      color: var(--ink-espresso);
+      font-weight: 600;
     }
 
-    .step-rail {
-      flex-direction: row;
+    .mini-pipeline-box {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+    }
+
+    .mini-pipeline-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-roast);
+      margin-bottom: 8px;
+    }
+
+    /* Profile Picture Frame (Soft Architectural Arch, 3:4) */
+    .portrait-column {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .portrait-card {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      border-radius: 155px 155px 20px 20px;
+      padding: 14px 14px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .roaster-stamp {
+      position: absolute;
+      top: 20px;
+      right: -14px;
+      z-index: 3;
+      transform: rotate(7deg);
+      background-color: var(--bg-cream);
+      border: 1.5px solid var(--accent-caramel);
+      color: var(--accent-caramel);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(38, 27, 20, 0.08);
+    }
+
+    .portrait-hairline-outer {
+      border: 1px solid var(--accent-caramel);
+      border-radius: 142px 142px 12px 12px;
+      padding: 5px;
+      background-color: var(--bg-cream);
+    }
+
+    .portrait-viewport {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border: 1px solid var(--ink-espresso);
+      border-radius: 136px 136px 8px 8px;
+      overflow: hidden;
+      background-color: var(--bg-card-deep);
+      display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
     }
 
-    .step-badge {
-      flex-direction: row;
-      width: auto;
-      padding: 8px 14px;
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .rail-line {
-      height: 1px;
-      width: auto;
-      min-height: 1px;
-      margin-top: 0;
+    .portrait-caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-roast);
     }
 
-    .quick-specs,
-    .pour-specs-grid {
-      grid-template-columns: 1fr;
+    /* =====================================================================
+       6. STAGE 01 — HARVEST & SORTING (GREEN BEAN LOT CARDS)
+       ===================================================================== */
+    .lot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
     }
 
-    .serve-card {
-      padding: 32px 20px;
-    }
-  }
-
-  /* =====================================================================
-     12. PRINT-FRIENDLY STYLES
-     ===================================================================== */
-  @media print {
-    body {
-      background-color: #FBF8F3 !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+    .lot-card {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      border-top: 3px solid var(--accent-sage);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .page-shell {
-      max-width: 100%;
-      padding: 12px;
+    .lot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
     }
 
-    .header-nav,
-    .back-to-top {
-      display: none !important;
+    .lot-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent-sage);
+      margin-bottom: 10px;
     }
 
-    .hero-section,
-    .brew-step,
-    .pour-card,
-    .serve-card {
-      break-inside: avoid;
+    .purity-badge {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-sage-soft);
+      color: var(--accent-sage);
+      font-weight: 500;
     }
-  }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    .lot-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink-espresso);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-umber);
+    }
+
+    .lot-skills li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 0;
+      font-size: 13.5px;
+      color: var(--ink-espresso);
+    }
+
+    .lot-skills span:last-child {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-roast);
+    }
+
+    /* =====================================================================
+       7. STAGE 02 — THE ROASTING DRUM (ROAST LOG TIMELINE)
+       ===================================================================== */
+    .roast-log-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .roast-batch-card {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .roast-batch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .batch-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent-caramel);
+      margin-bottom: 10px;
+    }
+
+    .roast-batch-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 400;
+      color: var(--ink-espresso);
+      margin-bottom: 4px;
+    }
+
+    .batch-org {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-roast);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .batch-desc {
+      font-size: 13.5px;
+      color: var(--ink-roast);
+      line-height: 1.65;
+    }
+
+    .batch-telemetry {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-umber);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-roast);
+    }
+
+    /* =====================================================================
+       8. STAGE 03 — GRIND & EXTRACTION LINE (VISUAL PROJECT SHOWCASE)
+       ===================================================================== */
+    .project-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-caramel);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-card-deep);
+      border-bottom: 1px solid var(--border-umber);
+      display: block;
+    }
+
+    .project-body {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-lot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent-caramel);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 400;
+      color: var(--ink-espresso);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .project-desc {
+      font-size: 13.5px;
+      color: var(--ink-roast);
+      line-height: 1.65;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .extraction-metric {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-umber);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-espresso);
+      margin-bottom: 14px;
+    }
+
+    .extraction-metric span {
+      color: var(--accent-caramel);
+      margin-right: 6px;
+    }
+
+    .tasting-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tasting-tag {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-umber);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-roast);
+    }
+
+    /* =====================================================================
+       9. STAGE 04 — PACKAGING & CUPPING ROOM (CONTACT & SERVE)
+       ===================================================================== */
+    .cupping-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+      background-color: var(--bg-parchment);
+      border: 1px solid var(--border-umber);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+    }
+
+    .cupping-svg-wrap {
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-umber);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cupping-title {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--ink-espresso);
+      margin-bottom: 12px;
+    }
+
+    .cupping-copy {
+      font-size: 15px;
+      color: var(--ink-roast);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--ink-espresso);
+      color: var(--bg-cream);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-caramel);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-umber);
+      color: var(--ink-espresso);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-caramel);
+      color: var(--accent-caramel);
+      transform: translateY(-2px);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-umber);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-roast);
+    }
+
+    .social-links a:hover {
+      color: var(--ink-espresso);
+    }
+
+    .site-footer {
+      padding-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-roast);
+    }
+
+    /* =====================================================================
+       10. LIGHT & TASTEFUL CSS KEYFRAME ANIMATIONS
+       ===================================================================== */
+    /* Conveyor belt dash movement */
+    .belt-track {
+      stroke-dasharray: 10 10;
+      animation: beltMove 1.8s linear infinite;
+    }
+
+    @keyframes beltMove {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -20; }
+    }
+
+    /* Gliding green beans along conveyor */
+    .conveyor-bean {
+      animation: beanGlide 9s linear infinite;
+    }
+    .conveyor-bean.b2 { animation-delay: -1.8s; }
+    .conveyor-bean.b3 { animation-delay: -3.6s; }
+    .conveyor-bean.b4 { animation-delay: -5.4s; }
+    .conveyor-bean.b5 { animation-delay: -7.2s; }
+
+    @keyframes beanGlide {
+      0% { transform: translateX(-40px); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(620px); opacity: 0; }
+    }
+
+    /* Mini hero conveyor beans */
+    .mini-bean {
+      animation: miniGlide 6s linear infinite;
+    }
+    .mini-bean.m2 { animation-delay: -2s; }
+    .mini-bean.m3 { animation-delay: -4s; }
+
+    @keyframes miniGlide {
+      0% { transform: translateX(-16px); opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateX(350px); opacity: 0; }
+    }
+
+    /* Scanner beam gentle pulse */
+    .scanner-beam {
+      animation: scannerGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes scannerGlow {
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.42; }
+    }
+
+    /* Rotating roaster drum & burr gears */
+    .spin-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinClockwise 14s linear infinite;
+    }
+
+    .spin-reverse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinCounter 10s linear infinite;
+    }
+
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounter {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Subtle flickering roaster flame */
+    .flame-flicker {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flamePulse 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes flamePulse {
+      0% { transform: scaleY(0.92) scaleX(0.98); opacity: 0.85; }
+      100% { transform: scaleY(1.08) scaleX(1.03); opacity: 1; }
+    }
+
+    /* Roast curve animated trace */
+    .roast-curve-line {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawCurve 4.5s ease-out forwards infinite;
+    }
+
+    @keyframes drawCurve {
+      0% { stroke-dashoffset: 420; }
+      65%, 100% { stroke-dashoffset: 0; }
+    }
+
+    /* V60 coffee pour stream */
+    .pour-stream {
+      stroke-dasharray: 6 6;
+      animation: pourFlow 0.9s linear infinite;
+    }
+
+    @keyframes pourFlow {
+      from { stroke-dashoffset: 12; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Rising steam curls */
+    .steam-curl {
+      animation: steamRise 3.2s ease-in-out infinite;
+    }
+    .steam-curl.s2 { animation-delay: 1s; }
+    .steam-curl.s3 { animation-delay: 2s; }
+
+    @keyframes steamRise {
+      0% { transform: translateY(8px); opacity: 0; }
+      35% { opacity: 0.75; }
+      100% { transform: translateY(-14px); opacity: 0; }
+    }
+
+    /* Scroll-Reveal Fade-Up */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       11. RESPONSIVE & REDUCED MOTION
+       ===================================================================== */
+    @media (max-width: 1240px) {
+      .pipeline-rail {
+        display: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cupping-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .portrait-column {
+        justify-content: center;
+      }
+
+      .lot-grid,
+      .roast-log-grid,
+      .project-showcase {
+        grid-template-columns: 1fr;
+      }
+
+      .top-nav {
+        display: none;
+      }
+
+      .hero-headline {
+        font-size: 38px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-container {
+        padding: 0 18px 56px;
+      }
+
+      .pipeline-section {
+        padding: 56px 0;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .cupping-grid {
+        padding: 24px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+.top-bar-inner { flex-wrap: wrap; }
+.language-switch { display: flex; gap: 12px; }
+.language-switch [aria-current] { text-decoration: underline; font-weight: 700; }
+.pipeline-section { position: relative; }
+.legacy-anchor { position: absolute; top: 0; scroll-margin-top: 100px; }
+.project-showcase { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width:760px) { .project-showcase { grid-template-columns: 1fr; } }
+html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

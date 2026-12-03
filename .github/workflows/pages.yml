@@ -22,8 +22,9 @@ jobs:
       - run: npm run build
       - name: Stage public files
         run: |
-          mkdir -p dist/assets
+          mkdir -p dist/assets dist/vi
           cp index.html dist/
+          cp vi/index.html dist/vi/
           cp assets/site.css dist/assets/
       - uses: actions/upload-pages-artifact@v4
         with:

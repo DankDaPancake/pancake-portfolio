@@ -1,67 +1,59 @@
-<section id="about-barista" class="hero-section">
+<section id="about-barista" class="hero-grid">
+      <div class="reveal">
+        <span class="section-eyebrow">{{t8}}</span>
+        <h1 class="hero-headline">
+          {{t13}}
+        </h1>
+        <p class="hero-copy">{{t22}}</p>
 
-  <!-- Left Column: Narrative, Inline V60 SVG & Quick Specs -->
-  <div>
-    <div class="hero-eyebrow-row">
-      <!-- Subtle Inline Static SVG V60 Pour-Over Dripper Icon -->
-      <svg class="v60-inline-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M5 7 L23 7 L17 17 L11 17 Z" stroke="#B56735" stroke-width="1.6" stroke-linejoin="round" />
-        <path d="M21 9 C24.5 9, 24.5 14, 19.5 14.5" stroke="#B56735" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="9" y1="20" x2="19" y2="20" stroke="#261B15" stroke-width="1.6" stroke-linecap="round" />
-        <line x1="14" y1="20" x2="14" y2="24" stroke="#B56735" stroke-width="1.5" stroke-dasharray="2 2" stroke-linecap="round" />
-      </svg>
-      <span class="eyebrow">POUR-OVER PORTFOLIO &middot; EDITION 05</span>
-    </div>
 
-    <h1 class="hero-headline">
-      I build web tools for learning and everyday operations.
-    </h1>
+        <div class="mini-pipeline-box">
+          <div class="mini-pipeline-label">
+            <span>{{t18}}</span>
 
-    <p class="hero-bio">Hi, I’m <strong>Ly Huynh Minh Dang</strong>, a full-stack developer and Information Technology student at the University of Science, VNU-HCM. My background in competitive programming informs how I approach algorithms, data, and interfaces.</p>
+          </div>
+          <svg viewBox="0 0 380 46" width="100%" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mini animated coffee conveyor schematic">
 
-    <div class="quick-specs">
-      <div>
-        <span class="spec-label">Role</span>
-        <span class="spec-value">Full-Stack Developer</span>
-      </div>
-      <div>
-        <span class="spec-label">Focus</span>
-        <span class="spec-value">Web &amp; Algorithms</span>
-      </div>
-      <div>
-        <span class="spec-label">Location</span>
-        <span class="spec-value">Saigon, VN</span>
-      </div>
-    </div>
-  </div>
+            <line x1="14" y1="30" x2="366" y2="30" stroke="#DFD3C3" stroke-width="4" stroke-linecap="round" />
+            <line x1="14" y1="30" x2="366" y2="30" stroke="#C47335" stroke-width="1.5" class="belt-track" />
 
-  <!-- Right Column: Dedicated Artisan Ceramic-Matted Profile Picture Frame -->
-  <div class="brewer-portrait-wrap">
-    <figure class="portrait-card">
-      <div class="roaster-stamp">BATCH 01 &middot; BREWER</div>
+            <circle cx="18" cy="30" r="4" fill="#FAF6F0" stroke="#261B14" stroke-width="1.5" />
+            <circle cx="362" cy="30" r="4" fill="#FAF6F0" stroke="#261B14" stroke-width="1.5" />
 
-      <div class="portrait-inner-border">
-        <div class="portrait-viewport">
-
-          <svg class="portrait-placeholder-svg" viewBox="0 0 240 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee-toned profile illustration">
-            <!-- Warm ceramic parchment backdrop -->
-            <rect width="240" height="320" fill="#EFE6D8" />
-            <!-- Soft terracotta sun halo -->
-            <circle cx="120" cy="120" r="60" fill="#E4D4BE" />
-            <!-- Subtle ceramic contour ring -->
-            <circle cx="120" cy="120" r="74" stroke="#DFD3C3" stroke-width="1.2" stroke-dasharray="4 4" />
-            <!-- Minimalist silhouette head -->
-            <circle cx="120" cy="116" r="34" fill="#6B574B" opacity="0.88" />
-            <!-- Minimalist silhouette shoulders -->
-            <path d="M46 276 C46 212, 80 182, 120 182 C160 182, 194 212, 194 276 Z" fill="#261B15" opacity="0.86" />
-            <!-- Terracotta apron/collar line -->
-            <path d="M100 184 L120 206 L140 184" stroke="#B56735" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <g class="mini-bean">
+              <ellipse cx="14" cy="21" rx="7" ry="4.5" fill="#637A5B" stroke="#261B14" stroke-width="1.2" />
+              <path d="M9 21 Q14 19 19 21" stroke="#FAF6F0" stroke-width="0.9" />
+            </g>
+            <g class="mini-bean m2">
+              <ellipse cx="14" cy="21" rx="7" ry="4.5" fill="#C47335" stroke="#261B14" stroke-width="1.2" />
+              <path d="M9 21 Q14 19 19 21" stroke="#FAF6F0" stroke-width="0.9" />
+            </g>
+            <g class="mini-bean m3">
+              <ellipse cx="14" cy="21" rx="7" ry="4.5" fill="#4A2E1F" stroke="#261B14" stroke-width="1.2" />
+              <path d="M9 21 Q14 19 19 21" stroke="#FAF6F0" stroke-width="0.9" />
+            </g>
           </svg>
         </div>
       </div>
 
-      <figcaption class="portrait-caption">FIG. 01 &mdash; PORTRAIT &middot; SAIGON</figcaption>
-    </figure>
-  </div>
 
-</section>
+      <div class="portrait-column reveal">
+        <figure class="portrait-card">
+
+          <div class="portrait-hairline-outer">
+            <div class="portrait-viewport">
+
+              <svg viewBox="0 0 240 320" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Head Roaster portrait placeholder">
+                <rect width="240" height="320" fill="#EBE0D2" />
+                <circle cx="120" cy="118" r="58" fill="#E0D1BE" />
+                <circle cx="120" cy="118" r="74" stroke="#DFD3C3" stroke-width="1.2" stroke-dasharray="4 4" />
+                <circle cx="120" cy="114" r="34" fill="#665448" opacity="0.88" />
+                <path d="M46 276 C46 212, 80 182, 120 182 C160 182, 194 212, 194 276 Z" fill="#261B14" opacity="0.86" />
+                <path d="M100 184 L120 206 L140 184" stroke="#C47335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+
+        </figure>
+      </div>
+    </section>

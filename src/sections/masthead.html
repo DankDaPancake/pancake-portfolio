@@ -1,17 +1,60 @@
-<header class="site-header">
-  <a href="#top" class="brand-mark">
-    ALEKSANBREW <span>//</span> PORTFOLIO
-  </a>
+<header class="top-bar">
+    <div class="top-bar-inner">
+      <a href="#stage-origin" class="brand-mark">ALEKSANBREW <span>//</span> PORTFOLIO</a>
 
-  <nav class="header-nav" aria-label="Brew Process Navigation">
-    <a href="#grind">01. Grind</a>
-    <a href="#brew">02. Brew</a>
-    <a href="#pour">03. Pour</a>
-    <a href="#serve">04. Serve</a>
-  </nav>
+      <nav class="top-nav" aria-label="{{t6}}">
+        <a href="#stage-origin" data-nav="stage-origin" class="is-active">{{t1}}</a>
+        <a href="#stage-sort" data-nav="stage-sort">{{t2}}</a>
+        <a href="#stage-roast" data-nav="stage-roast">{{t3}}</a>
+        <a href="#stage-brew" data-nav="stage-brew">{{t4}}</a>
+        <a href="#stage-serve" data-nav="stage-serve">{{t5}}</a>
+      </nav>
 
-  <div class="status-pill">
-    <span class="status-dot" aria-hidden="true"></span>
-    <span>Currently Brewing &middot; Ho Chi Minh City</span>
-  </div>
-</header>
+      <nav class="language-switch" aria-label="{{t0}}"><a href="{{root}}" hreflang="en" lang="en" {{currentEn}}>EN</a><a href="{{root}}vi/" hreflang="vi" lang="vi" {{currentVi}}>VI</a></nav>
+    </div>
+  </header>
+
+
+
+
+  <aside class="pipeline-rail" aria-label="{{t7}}">
+    <div class="rail-nodes">
+      <a href="#stage-origin" class="rail-node is-active" data-stage="stage-origin">
+        00
+        <span class="rail-tooltip">{{t1}}</span>
+      </a>
+      <a href="#stage-sort" class="rail-node" data-stage="stage-sort">
+        01
+        <span class="rail-tooltip">{{t2}}</span>
+      </a>
+      <a href="#stage-roast" class="rail-node" data-stage="stage-roast">
+        02
+        <span class="rail-tooltip">{{t3}}</span>
+      </a>
+      <a href="#stage-brew" class="rail-node" data-stage="stage-brew">
+        03
+        <span class="rail-tooltip">{{t4}}</span>
+      </a>
+      <a href="#stage-serve" class="rail-node" data-stage="stage-serve">
+        04
+        <span class="rail-tooltip">{{t5}}</span>
+      </a>
+    </div>
+
+
+    <div class="rail-cup-wrap" aria-hidden="true">
+      <svg class="rail-cup-svg" viewBox="0 0 36 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="cup-fill-clip">
+            <path d="M6.8 7.5 L25.2 7.5 L22.8 25.2 C22.5 26.8 21.2 28 19.6 28 L12.4 28 C10.8 28 9.5 26.8 9.2 25.2 Z" />
+          </clipPath>
+        </defs>
+
+        <rect id="cup-liquid" x="5" y="28" width="22" height="0" fill="#C47335" clip-path="url(#cup-fill-clip)" />
+
+        <path d="M6 7 L26 7 L23.2 25.5 C22.9 27.2 21.5 28.5 19.8 28.5 L12.2 28.5 C10.5 28.5 9.1 27.2 8.8 25.5 Z" stroke="#261B14" stroke-width="1.75" stroke-linejoin="round" />
+        <path d="M25.5 11 C29.5 11, 29.5 19, 24.5 19.5" stroke="#261B14" stroke-width="1.75" stroke-linecap="round" />
+      </svg>
+      <span id="cup-pct" class="rail-cup-pct">0%</span>
+    </div>
+  </aside>

@@ -1,0 +1,186 @@
+{
+  "t0": {
+    "en": "Language",
+    "vi": "Ngôn ngữ"
+  },
+  "t1": {
+    "en": "00 Origin",
+    "vi": "00 Khởi đầu"
+  },
+  "t2": {
+    "en": "01 Sort",
+    "vi": "01 Kỹ năng"
+  },
+  "t3": {
+    "en": "02 Roast",
+    "vi": "02 Kinh nghiệm"
+  },
+  "t4": {
+    "en": "03 Brew",
+    "vi": "03 Dự án"
+  },
+  "t5": {
+    "en": "04 Serve",
+    "vi": "04 Liên hệ"
+  },
+  "t6": {
+    "en": "Production Pipeline Stages",
+    "vi": "Các mục portfolio"
+  },
+  "t7": {
+    "en": "Scroll Progress Pipeline",
+    "vi": "Tiến trình đọc"
+  },
+  "t8": {
+    "en": "STAGE 00 &mdash; ORIGIN &amp; HEAD ROASTER",
+    "vi": "CHẶNG 00 — GIỚI THIỆU"
+  },
+  "t9": {
+    "en": "STAGE 01 &mdash; HARVEST &amp; SORTING",
+    "vi": "CHẶNG 01 — KỸ NĂNG"
+  },
+  "t10": {
+    "en": "STAGE 02 &mdash; THE ROASTING DRUM",
+    "vi": "CHẶNG 02 — KINH NGHIỆM"
+  },
+  "t11": {
+    "en": "STAGE 03 &mdash; GRIND &amp; EXTRACTION LINE",
+    "vi": "CHẶNG 03 — DỰ ÁN"
+  },
+  "t12": {
+    "en": "STAGE 04 &mdash; PACKAGING &amp; CUPPING ROOM",
+    "vi": "CHẶNG 04 — LIÊN HỆ"
+  },
+  "t13": {
+    "en": "Turning raw ideas into well-extracted software.",
+    "vi": "Mình xây dựng công cụ web cho việc học và vận hành."
+  },
+  "t14": {
+    "en": "Green Bean Lots &amp; Foundations",
+    "vi": "Nền tảng kỹ thuật"
+  },
+  "t15": {
+    "en": "Roast Profile &amp; Experience Log",
+    "vi": "Kinh nghiệm và học vấn"
+  },
+  "t16": {
+    "en": "Signature Extractions",
+    "vi": "Dự án nổi bật"
+  },
+  "t17": {
+    "en": "Grab a Cup / Start a Conversation",
+    "vi": "Hẹn một buổi cà phê"
+  },
+  "t18": {
+    "en": "Production Flow: Green Bean &rarr; Final Pour",
+    "vi": "Quy trình: Từ hạt xanh đến ly cà phê"
+  },
+  "t19": {
+    "en": "FIG. 01 &mdash; GREEN BEAN OPTICAL SORTING LINE",
+    "vi": "Dây chuyền phân loại hạt cà phê"
+  },
+  "t20": {
+    "en": "FIG. 02 &mdash; CRAFT DRUM ROASTER &amp; TEMPERATURE TELEMETRY",
+    "vi": "Máy rang và biểu đồ nhiệt độ"
+  },
+  "t21": {
+    "en": "FIG. 03 &mdash; BURR GRINDING &amp; V60 EXTRACTION",
+    "vi": "Xay hạt và chiết xuất V60"
+  },
+  "t22": {
+    "en": "I’m <strong>Ly Huynh Minh Dang</strong>, a full-stack developer and Information Technology student at the University of Science, VNU-HCM. My background in competitive programming shapes how I approach algorithms, data, and interfaces.",
+    "vi": "Mình là <strong>Lý Huỳnh Minh Đăng</strong>, lập trình viên full-stack và sinh viên Công nghệ thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Nền tảng lập trình thi đấu giúp mình tiếp cận thuật toán, dữ liệu và giao diện."
+  },
+  "t23": {
+    "en": "Languages, frameworks, and tools I use in team projects.",
+    "vi": "Ngôn ngữ, framework và công cụ mình dùng trong các dự án nhóm."
+  },
+  "t24": {
+    "en": "Student development, education, and competitive programming.",
+    "vi": "Phát triển phần mềm trong nhóm sinh viên, học vấn và lập trình thi đấu."
+  },
+  "t25": {
+    "en": "Selected projects in education and delivery coordination.",
+    "vi": "Các dự án tiêu biểu về giáo dục và điều phối giao hàng."
+  },
+  "t26": {
+    "en": "Languages",
+    "vi": "Ngôn ngữ"
+  },
+  "t27": {
+    "en": "Web &amp; APIs",
+    "vi": "Web và API"
+  },
+  "t28": {
+    "en": "Data &amp; testing",
+    "vi": "Dữ liệu và kiểm thử"
+  },
+  "t29": {
+    "en": "2025–Present",
+    "vi": "2025–nay"
+  },
+  "t30": {
+    "en": "Back-end developer and core member. I contribute application features and business logic in a student development team.",
+    "vi": "Lập trình viên back-end và thành viên nòng cốt. Mình phát triển tính năng và xử lý nghiệp vụ trong nhóm sinh viên."
+  },
+  "t31": {
+    "en": "2024–Present",
+    "vi": "2024–nay"
+  },
+  "t32": {
+    "en": "Information Technology, University of Science. I received a full-tuition academic scholarship in the second semester of my first year.",
+    "vi": "Ngành Công nghệ thông tin, Trường Đại học Khoa học Tự nhiên. Mình nhận học bổng toàn phần học phí vào học kỳ hai năm nhất."
+  },
+  "t33": {
+    "en": "2021–2024",
+    "vi": "2021–2024"
+  },
+  "t34": {
+    "en": "I studied Informatics at the High School for the Gifted and reached the national round of the Vietnam Olympiad in Informatics in 2023.",
+    "vi": "Mình học chuyên Tin tại Trường Phổ thông Năng khiếu và vào vòng quốc gia kỳ thi Olympic Tin học Việt Nam năm 2023."
+  },
+  "t35": {
+    "en": "ThinkAlgo offers courses in competitive programming and mathematical problem solving. In Labs, I prototyped a Python worker with provider adapters, runtime tests and an end-to-end script.",
+    "vi": "ThinkAlgo tổ chức các khóa lập trình thi đấu và toán tư duy. Trong Labs, mình làm nguyên mẫu worker Python với adapter cho các nhà cung cấp, bài kiểm thử runtime và script end-to-end."
+  },
+  "t36": {
+    "en": "Visit ThinkAlgo",
+    "vi": "Xem ThinkAlgo"
+  },
+  "t37": {
+    "en": "I integrated the dispatcher workspace with our team’s order APIs and handled CSV row errors and conflicting edits. I also added server-side checks for dispatcher roles and assigned hubs.",
+    "vi": "Mình tích hợp giao diện điều phối với API đơn hàng của nhóm, xử lý lỗi theo từng dòng CSV và xung đột chỉnh sửa. Mình cũng thêm kiểm tra vai trò và hub được phân công ở phía máy chủ."
+  },
+  "t38": {
+    "en": "Have a role or a project in mind? I’d love to hear what you’re working on.",
+    "vi": "Bạn đang tuyển dụng hoặc có dự án muốn cộng tác? Mình rất muốn nghe thêm."
+  },
+  "t39": {
+    "en": "Connect on LinkedIn",
+    "vi": "Kết nối trên LinkedIn"
+  },
+  "t40": {
+    "en": "GRADE: SPECIALTY 88+",
+    "vi": "Hạt cà phê đặc sản"
+  },
+  "t41": {
+    "en": "ROAST CURVE: MEDIUM-LIGHT",
+    "vi": "Rang sáng vừa"
+  },
+  "t42": {
+    "en": "TDS: 1.38% &middot; BALANCED",
+    "vi": "Chiết xuất cân bằng"
+  },
+  "t43": {
+    "en": "Drying",
+    "vi": "Sấy"
+  },
+  "t44": {
+    "en": "First Crack",
+    "vi": "Nổ lần đầu"
+  },
+  "t45": {
+    "en": "Development",
+    "vi": "Phát triển"
+  }
+}
