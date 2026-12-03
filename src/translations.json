@@ -182,5 +182,45 @@
   "t45": {
     "en": "Development",
     "vi": "Phát triển"
+  },
+  "review1": {
+    "en": "Mini animated coffee conveyor schematic",
+    "vi": "Sơ đồ băng chuyền cà phê"
+  },
+  "review2": {
+    "en": "Head Roaster portrait placeholder",
+    "vi": "Minh họa chân dung"
+  },
+  "review3": {
+    "en": "Animated coffee sorting conveyor belt",
+    "vi": "Băng chuyền phân loại hạt cà phê"
+  },
+  "review4": {
+    "en": "QC-SCAN",
+    "vi": "KIỂM TRA HẠT"
+  },
+  "review5": {
+    "en": "Craft coffee roaster drum and roast temperature curve",
+    "vi": "Máy rang cà phê và biểu đồ nhiệt độ"
+  },
+  "review6": {
+    "en": "DRUM ROASTER // 60 RPM",
+    "vi": "MÁY RANG // 60 RPM"
+  },
+  "review7": {
+    "en": "Burr grinder gears and V60 pour-over extraction",
+    "vi": "Máy xay và phễu pha V60"
+  },
+  "review8": {
+    "en": "BURR GRINDER // 600&mu;m",
+    "vi": "MÁY XAY // 600&mu;m"
+  },
+  "review9": {
+    "en": "Steaming ceramic cup next to a kraft coffee bag",
+    "vi": "Tách cà phê nóng cạnh túi giấy"
+  },
+  "review10": {
+    "en": "BATCH",
+    "vi": "MẺ"
   }
 }

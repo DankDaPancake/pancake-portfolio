@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="{{root}}assets/site.css?v=pipeline" />
+  <link rel="stylesheet" href="{{root}}assets/site.css?v=pipeline-review" />
 </head>
 <body id="stage-origin">
 
@@ -77,7 +77,10 @@
           },
           { threshold: 0.12 }
         );
-        revealEls.forEach((el) => revealObserver.observe(el));
+        revealEls.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible');
+          else revealObserver.observe(el);
+        });
         document.documentElement.classList.add('motion-ready');
       } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -112,6 +115,8 @@
             currentStage = stageIds[i];
           }
         }
+
+        if (maxScroll > 0 && progress >= 0.999) currentStage = 'stage-serve';
 
         railNodes.forEach((node) => {
           node.classList.toggle('is-active', node.getAttribute('data-stage') === currentStage);
