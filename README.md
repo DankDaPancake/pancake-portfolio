@@ -1,18 +1,24 @@
 # AleksanBrew portfolio
 
-The site uses static HTML and CSS. Run `npm ci` and then `npm run build` with Node.js to generate the page. Open the generated `index.html` to view the site locally. The root is English and `vi/index.html` is Vietnamese. Publish both HTML files and `assets/site.css`. Edit bilingual copy in `src/translations.json`.
+The portfolio is a bilingual static site built with Astro. Install dependencies with `npm ci` using Node.js 24.
+
+- `npm run dev` starts the development server.
+- `npm run build` generates the production site in `dist/`.
+- `npm run preview` serves the production build locally.
+
+Open `/pancake-portfolio/` for English and `/pancake-portfolio/vi/` for Vietnamese on either local server.
 
 ## Edit the site
 
-- `src/page.html` contains the document metadata and section order.
-- `src/sections/` holds the masthead, introduction, selected work, skills, background, and contact markup.
-- `assets/site.css` contains the shared styles, including typography, print, and reduced-motion rules.
-- `scripts/build.mjs` combines the layout and sections into the static entry point.
+- `src/components/Portfolio.astro` sets the section order, and `src/layouts/BaseLayout.astro` provides the document metadata and scroll behavior.
+- `src/components/` holds the masthead, five stages, and footer.
+- `src/data/translations.json` holds the English and Vietnamese copy.
+- `src/styles/` contains the design tokens, layouts, scene animations, and responsive, print, and reduced-motion rules.
 
 Add future animation by section ID. Keep the content visible without JavaScript and use `prefers-reduced-motion` to provide a static experience for visitors who request it.
 
 ## Release
 
-Open a pull request into `master` for each change. Merging into `master` triggers the GitHub Pages workflow.
+Open a pull request into `master` for each change. GitHub Actions checks that both localized pages build, and merging into `master` publishes `dist/` to GitHub Pages.
 
-Illustration outlines marked with `data-rough` in the section templates are generated at build time by Rough.js.
+`RoughShape.astro` uses Rough.js to generate illustration outlines at build time.

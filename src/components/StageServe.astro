@@ -1,17 +1,25 @@
+---
+import RoughShape from './RoughShape.astro';
+import type { Translation } from '../data/i18n';
+
+interface Props { t: Translation }
+const { t } = Astro.props;
+---
+
 <section id="stage-serve" class="pipeline-section" style="border-bottom: none;"><span class="legacy-anchor" id="serve" aria-hidden="true"></span><span class="legacy-anchor" id="grab-a-coffee" aria-hidden="true"></span>
       <div class="cupping-grid serve-scene">
 
 
         <div class="cupping-svg-wrap">
-          <svg viewBox="0 0 280 210" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="{{review9}}">
+          <svg viewBox="0 0 280 210" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label={t.review9}>
 
             <g transform="translate(26, 22)">
-              <path d="M16 14 L98 14 L106 154 L8 154 Z" fill="#E5D5C0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="hatch" />
+              <RoughShape seed={741} source={`<path d="M16 14 L98 14 L106 154 L8 154 Z" fill="#E5D5C0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="hatch" />`} />
               <line x1="15" y1="30" x2="99" y2="30" stroke="#261B14" stroke-width="1.6" />
 
-              <rect x="24" y="54" width="66" height="68" rx="6" fill="#FAF6F0" stroke="#C47335" stroke-width="1.4" data-rough="outline" />
+              <RoughShape seed={742} source={`<rect x="24" y="54" width="66" height="68" rx="6" fill="#FAF6F0" stroke="#C47335" stroke-width="1.4" data-rough="outline" />`} />
               <circle cx="57" cy="76" r="10" fill="#637A5B" opacity="0.22" stroke="#637A5B" stroke-width="1.4" />
-              <text x="57" y="102" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8" font-weight="500">{{review10}}</text>
+              <text x="57" y="102" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8" font-weight="500">{t.review10}</text>
               <text x="57" y="113" text-anchor="middle" fill="#C47335" font-family="JetBrains Mono, monospace" font-size="8">#2026</text>
             </g>
 
@@ -25,10 +33,10 @@
               <path d="M60 34 Q54 22 62 12" stroke="#C47335" stroke-width="1.8" stroke-linecap="round" class="serve-steam" />
 
 
-              <path d="M12 52 L78 52 L72 110 C71 120 63 126 53 126 L37 126 C27 126 19 120 18 110 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="outline" />
+              <RoughShape seed={743} source={`<path d="M12 52 L78 52 L72 110 C71 120 63 126 53 126 L37 126 C27 126 19 120 18 110 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="outline" />`} />
 
               <g clip-path="url(#serve-cup-interior)"><rect class="serve-liquid" x="12" y="65" width="66" height="59" fill="#75472F" /></g>
-              <path d="M77 66 C94 66, 94 98, 74 100" stroke="#261B14" stroke-width="2" stroke-linecap="round" data-rough="outline" />
+              <RoughShape seed={744} source={`<path d="M77 66 C94 66, 94 98, 74 100" stroke="#261B14" stroke-width="2" stroke-linecap="round" data-rough="outline" />`} />
 
               <line x1="4" y1="129" x2="86" y2="129" stroke="#261B14" stroke-width="2.2" stroke-linecap="round" />
             </g>
@@ -37,11 +45,11 @@
 
 
         <div>
-          <span class="section-eyebrow">{{t12}}</span>
-          <h2 class="cupping-title">{{t17}}</h2>
-          <p class="cupping-copy">{{t38}}</p>
+          <span class="section-eyebrow">{t.t12}</span>
+          <h2 class="cupping-title">{t.t17}</h2>
+          <p class="cupping-copy">{t.t38}</p>
 
-          <div class="cta-row"><a href="https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/" class="btn-primary">{{t39}}</a><a href="https://github.com/DankDaPancake" class="btn-secondary">GitHub</a></div>
+          <div class="cta-row"><a href="https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/" class="btn-primary">{t.t39}</a><a href="https://github.com/DankDaPancake" class="btn-secondary">GitHub</a></div>
         </div>
 
       </div>

@@ -1,0 +1,107 @@
+    /* =====================================================================
+       10. LIGHT & TASTEFUL CSS KEYFRAME ANIMATIONS
+       ===================================================================== */
+    /* Conveyor belt dash movement */
+    .belt-track {
+      stroke-dasharray: 10 10;
+      animation: beltMove 1.8s linear infinite;
+    }
+
+    @keyframes beltMove {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -20; }
+    }
+
+    /* Mini hero conveyor beans */
+    .mini-bean {
+      transform: translateX(calc(25px + var(--origin-travel, 0px)));
+    }
+
+    .mini-bean.m2 {
+      transform: translateX(calc(125px + var(--origin-travel, 0px)));
+    }
+
+    .mini-bean.m3 {
+      transform: translateX(calc(225px + var(--origin-travel, 0px)));
+    }
+
+    /* Rotating roaster drum & burr gears */
+    .spin-slow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinClockwise 14s linear infinite;
+    }
+
+    .spin-reverse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinCounter 10s linear infinite;
+    }
+
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinCounter {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Subtle flickering roaster flame */
+    .flame-flicker {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: flamePulse 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes flamePulse {
+      0% { transform: scaleY(0.92) scaleX(0.98); opacity: 0.85; }
+      100% { transform: scaleY(1.08) scaleX(1.03); opacity: 1; }
+    }
+
+    /* Roast curve animated trace */
+    .roast-curve-line {
+      stroke-dasharray: none;
+    }
+
+    @keyframes drawCurve {
+      0% { stroke-dashoffset: 420; }
+      65%, 100% { stroke-dashoffset: 0; }
+    }
+
+    /* V60 coffee pour stream */
+    .pour-stream {
+      stroke-dasharray: 6 6;
+      animation: pourFlow 0.9s linear infinite;
+    }
+
+    @keyframes pourFlow {
+      from { stroke-dashoffset: 12; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Rising steam curls */
+    .steam-curl {
+      animation: steamRise 3.2s ease-in-out infinite;
+    }
+    .steam-curl.s2 { animation-delay: 1s; }
+    .steam-curl.s3 { animation-delay: 2s; }
+
+    @keyframes steamRise {
+      0% { transform: translateY(8px); opacity: 0; }
+      35% { opacity: 0.75; }
+      100% { transform: translateY(-14px); opacity: 0; }
+    }
+
+    /* Scroll-Reveal Fade-Up */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }

@@ -32,23 +32,23 @@
     "vi": "Tiến trình đọc"
   },
   "t8": {
-    "en": "STAGE 00 &mdash; ORIGIN &amp; HEAD ROASTER",
+    "en": "STAGE 00 — ORIGIN & HEAD ROASTER",
     "vi": "CHẶNG 00 — GIỚI THIỆU"
   },
   "t9": {
-    "en": "STAGE 01 &mdash; HARVEST &amp; SORTING",
+    "en": "STAGE 01 — HARVEST & SORTING",
     "vi": "CHẶNG 01 — KỸ NĂNG"
   },
   "t10": {
-    "en": "STAGE 02 &mdash; THE ROASTING DRUM",
+    "en": "STAGE 02 — THE ROASTING DRUM",
     "vi": "CHẶNG 02 — KINH NGHIỆM"
   },
   "t11": {
-    "en": "STAGE 03 &mdash; GRIND &amp; EXTRACTION LINE",
+    "en": "STAGE 03 — GRIND & EXTRACTION LINE",
     "vi": "CHẶNG 03 — DỰ ÁN"
   },
   "t12": {
-    "en": "STAGE 04 &mdash; PACKAGING &amp; CUPPING ROOM",
+    "en": "STAGE 04 — PACKAGING & CUPPING ROOM",
     "vi": "CHẶNG 04 — LIÊN HỆ"
   },
   "t13": {
@@ -56,11 +56,11 @@
     "vi": "Mình xây dựng công cụ web cho việc học và vận hành."
   },
   "t14": {
-    "en": "Green Bean Lots &amp; Foundations",
+    "en": "Green Bean Lots & Foundations",
     "vi": "Nền tảng kỹ thuật"
   },
   "t15": {
-    "en": "Roast Profile &amp; Experience Log",
+    "en": "Roast Profile & Experience Log",
     "vi": "Kinh nghiệm và học vấn"
   },
   "t16": {
@@ -72,19 +72,19 @@
     "vi": "Hẹn một buổi cà phê"
   },
   "t18": {
-    "en": "Production Flow: Green Bean &rarr; Final Pour",
+    "en": "Production Flow: Green Bean → Final Pour",
     "vi": "Quy trình: Từ hạt xanh đến ly cà phê"
   },
   "t19": {
-    "en": "FIG. 01 &mdash; GREEN BEAN OPTICAL SORTING LINE",
+    "en": "FIG. 01 — GREEN BEAN OPTICAL SORTING LINE",
     "vi": "Dây chuyền phân loại hạt cà phê"
   },
   "t20": {
-    "en": "FIG. 02 &mdash; CRAFT DRUM ROASTER &amp; TEMPERATURE TELEMETRY",
+    "en": "FIG. 02 — CRAFT DRUM ROASTER & TEMPERATURE TELEMETRY",
     "vi": "Máy rang và biểu đồ nhiệt độ"
   },
   "t21": {
-    "en": "FIG. 03 &mdash; BURR GRINDING &amp; V60 EXTRACTION",
+    "en": "FIG. 03 — BURR GRINDING & V60 EXTRACTION",
     "vi": "Xay hạt và chiết xuất V60"
   },
   "t22": {
@@ -108,11 +108,11 @@
     "vi": "Ngôn ngữ"
   },
   "t27": {
-    "en": "Web &amp; APIs",
+    "en": "Web & APIs",
     "vi": "Web và API"
   },
   "t28": {
-    "en": "Data &amp; testing",
+    "en": "Data & testing",
     "vi": "Dữ liệu và kiểm thử"
   },
   "t29": {
@@ -168,7 +168,7 @@
     "vi": "Rang sáng vừa"
   },
   "t42": {
-    "en": "TDS: 1.38% &middot; BALANCED",
+    "en": "TDS: 1.38% · BALANCED",
     "vi": "Chiết xuất cân bằng"
   },
   "t43": {
@@ -212,8 +212,8 @@
     "vi": "Máy xay và phễu pha V60"
   },
   "review8": {
-    "en": "BURR GRINDER // 600&mu;m",
-    "vi": "MÁY XAY // 600&mu;m"
+    "en": "BURR GRINDER // 600μm",
+    "vi": "MÁY XAY // 600μm"
   },
   "review9": {
     "en": "Steaming ceramic cup next to a kraft coffee bag",

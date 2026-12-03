@@ -1,34 +1,42 @@
+---
+import RoughShape from './RoughShape.astro';
+import type { Translation } from '../data/i18n';
+
+interface Props { t: Translation }
+const { t } = Astro.props;
+---
+
 <section id="stage-sort" class="pipeline-section"><span class="legacy-anchor" id="grind" aria-hidden="true"></span><span class="legacy-anchor" id="house-blend" aria-hidden="true"></span>
       <div class="section-head-row reveal">
         <div>
-          <span class="section-eyebrow sage">{{t9}}</span>
-          <h2 class="section-title">{{t14}}</h2>
-          <p class="section-lead">{{t23}}</p>
+          <span class="section-eyebrow sage">{t.t9}</span>
+          <h2 class="section-title">{t.t14}</h2>
+          <p class="section-lead">{t.t23}</p>
         </div>
 
       </div>
 
 
       <div class="illustration-stage">
-        <svg viewBox="0 0 680 170" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="{{review3}}">
+        <svg viewBox="0 0 680 170" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label={t.review3}>
 
-          <path d="M24 22 L94 22 L76 82 L42 82 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="1.8" stroke-linejoin="round" data-rough="hatch" />
+          <RoughShape seed={741} source={`<path d="M24 22 L94 22 L76 82 L42 82 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="1.8" stroke-linejoin="round" data-rough="hatch" />`} />
           <path d="M36 42 L82 42 L74 72 L44 72 Z" fill="#637A5B" opacity="0.35" />
 
 
           <rect x="290" y="18" width="100" height="24" rx="6" fill="#261B14" />
           <circle cx="308" cy="30" r="3" fill="#637A5B" />
           <circle cx="322" cy="30" r="3" fill="#C47335" />
-          <text x="336" y="33" fill="#FAF6F0" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">{{review4}}</text>
+          <text x="336" y="33" fill="#FAF6F0" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">{t.review4}</text>
 
           <polygon points="306,42 374,42 396,118 284,118" fill="#637A5B" class="scanner-beam" />
 
 
-          <rect x="34" y="118" width="612" height="22" rx="11" fill="#FAF6F0" stroke="#261B14" stroke-width="1.8" data-rough="outline" />
+          <RoughShape seed={742} source={`<rect x="34" y="118" width="612" height="22" rx="11" fill="#FAF6F0" stroke="#261B14" stroke-width="1.8" data-rough="outline" />`} />
           <line x1="48" y1="129" x2="632" y2="129" stroke="#637A5B" stroke-width="2" class="belt-track" />
-          <circle cx="48" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" data-rough="outline" />
+          <RoughShape seed={743} source={`<circle cx="48" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" data-rough="outline" />`} />
           <circle cx="340" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" />
-          <circle cx="632" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" data-rough="outline" />
+          <RoughShape seed={744} source={`<circle cx="632" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" data-rough="outline" />`} />
 
 
           <g clip-path="url(#belt-clip)">
@@ -60,13 +68,13 @@
           </g>
         </svg>
         <div class="illustration-caption">
-          <span>{{t19}}</span>
-          <span>{{t40}}</span>
+          <span>{t.t19}</span>
+          <span>{t.t40}</span>
         </div>
       </div>
 
 
-      <div class="lot-grid"><article class="lot-card reveal"><h3>{{t26}}</h3><p>TypeScript · JavaScript · Python · C# · C++</p></article>
-<article class="lot-card reveal"><h3>{{t27}}</h3><p>React · Next.js · Vue · NestJS · tRPC</p></article>
-<article class="lot-card reveal"><h3>{{t28}}</h3><p>PostgreSQL · Prisma · Drizzle · Playwright · xUnit</p></article></div>
+      <div class="lot-grid"><article class="lot-card reveal"><h3>{t.t26}</h3><p>TypeScript · JavaScript · Python · C# · C++</p></article>
+<article class="lot-card reveal"><h3>{t.t27}</h3><p>React · Next.js · Vue · NestJS · tRPC</p></article>
+<article class="lot-card reveal"><h3>{t.t28}</h3><p>PostgreSQL · Prisma · Drizzle · Playwright · xUnit</p></article></div>
     </section>

@@ -2,9 +2,12 @@
   "name": "pancake-portfolio",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "devDependencies": {
+    "astro": "7.4.14",
     "roughjs": "4.6.6"
   }
 }

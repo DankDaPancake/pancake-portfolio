@@ -1,14 +1,22 @@
+---
+import RoughShape from './RoughShape.astro';
+import type { Translation } from '../data/i18n';
+
+interface Props { t: Translation }
+const { t } = Astro.props;
+---
+
 <section id="about-barista" class="hero-grid">
       <div class="hero-profile reveal">
-        <span class="section-eyebrow">{{t8}}</span>
+        <span class="section-eyebrow">{t.t8}</span>
         <h1 class="hero-headline">
-          {{profileName}}
+          {t.profileName}
         </h1>
-        <p class="hero-role">{{profileRole}}</p>
-        <p class="hero-copy">{{profileIntro}}</p>
+        <p class="hero-role">{t.profileRole}</p>
+        <p class="hero-copy">{t.profileIntro}</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#stage-brew">{{profileProjects}}</a>
-          <a class="btn-secondary" href="#stage-serve">{{profileContact}}</a>
+          <a class="btn-primary" href="#stage-brew">{t.profileProjects}</a>
+          <a class="btn-secondary" href="#stage-serve">{t.profileContact}</a>
         </div>
 
 
@@ -22,13 +30,13 @@
           <div class="portrait-hairline-outer">
             <div class="portrait-viewport">
 
-              <svg viewBox="0 0 240 320" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{{review2}}">
+              <svg viewBox="0 0 240 320" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={t.review2}>
                 <rect width="240" height="320" fill="#EBE0D2" />
                 <circle cx="120" cy="118" r="58" fill="#E0D1BE" />
                 <circle cx="120" cy="118" r="74" stroke="#DFD3C3" stroke-width="1.2" stroke-dasharray="4 4" />
                 <circle cx="120" cy="114" r="34" fill="#665448" opacity="0.88" />
                 <path d="M46 276 C46 212, 80 182, 120 182 C160 182, 194 212, 194 276 Z" fill="#261B14" opacity="0.86" />
-                <path d="M100 184 L120 206 L140 184" stroke="#C47335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-rough="outline" />
+                <RoughShape seed={741} source={`<path d="M100 184 L120 206 L140 184" stroke="#C47335" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-rough="outline" />`} />
               </svg>
             </div>
           </div>
@@ -37,12 +45,12 @@
       </div>
     <div class="mini-pipeline-box">
           <div class="mini-pipeline-label">
-            <span>{{t18}}</span>
+            <span>{t.t18}</span>
 
           </div>
-          <svg viewBox="0 0 380 46" width="100%" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="{{review1}}">
+          <svg viewBox="0 0 380 46" width="100%" height="46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label={t.review1}>
 
-            <line x1="14" y1="30" x2="366" y2="30" stroke="#DFD3C3" stroke-width="4" stroke-linecap="round" data-rough="outline" />
+            <RoughShape seed={742} source={`<line x1="14" y1="30" x2="366" y2="30" stroke="#DFD3C3" stroke-width="4" stroke-linecap="round" data-rough="outline" />`} />
             <line x1="14" y1="30" x2="366" y2="30" stroke="#C47335" stroke-width="1.5" class="belt-track" />
 
             <circle cx="18" cy="30" r="4" fill="#FAF6F0" stroke="#261B14" stroke-width="1.5" />
