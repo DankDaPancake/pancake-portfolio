@@ -89,7 +89,7 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
 }
 
 :root[data-force-motion="false"] .reveal { opacity: 1; }
-:root[data-force-motion="false"] :is(.reveal, .lot-card, .roast-batch-card, .project-card, .btn-primary, .btn-secondary, .rail-tooltip) {
+:root[data-force-motion="false"] :is(.reveal, .lot-card, .roast-batch-card, .project-card, .btn-primary, .btn-secondary, .rail-node, .rail-tooltip) {
   transform: none;
   transition: none;
 }
