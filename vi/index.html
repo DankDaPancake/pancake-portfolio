@@ -14,7 +14,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="../assets/site.css?v=sort-scanner" />
+  <link rel="stylesheet" href="../assets/site.css?v=roast-milestones" />
 </head>
 <body id="stage-origin">
 
@@ -241,14 +241,14 @@
       </div>
 
 
-      <div class="illustration-stage reveal">
+      <div class="illustration-stage roast-scene">
         <svg viewBox="0 0 680 210" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Máy rang cà phê và biểu đồ nhiệt độ">
 
           <g transform="translate(20, 14)">
 
             <rect x="26" y="148" width="168" height="22" rx="6" fill="#261B14" />
 
-            <g class="flame-flicker">
+            <g class="roast-flame">
               <path d="M84 148 Q92 126 100 148 Z" fill="#C47335" />
               <path d="M102 148 Q110 120 118 148 Z" fill="#E08E45" />
               <path d="M120 148 Q128 128 136 148 Z" fill="#C47335" />
@@ -257,7 +257,7 @@
             <circle cx="110" cy="82" r="54" fill="#FAF6F0" stroke="#261B14" stroke-width="2.2" />
             <circle cx="110" cy="82" r="44" fill="#EBE0D2" stroke="#DFD3C3" stroke-width="1.5" />
 
-            <g class="spin-slow">
+            <g class="roast-drum">
               <line x1="110" y1="42" x2="110" y2="122" stroke="#C47335" stroke-width="1.6" stroke-dasharray="4 4" />
               <line x1="70" y1="82" x2="150" y2="82" stroke="#C47335" stroke-width="1.6" stroke-dasharray="4 4" />
               <ellipse cx="92" cy="66" rx="7" ry="4.5" fill="#4A2E1F" transform="rotate(-25 92 66)" />
@@ -293,20 +293,20 @@
               stroke="#C47335"
               stroke-width="2.6"
               stroke-linecap="round"
-              class="roast-curve-line"
+              class="roast-curve-line" pathLength="1"
             />
 
 
-            <circle cx="115" cy="118" r="4" fill="#637A5B" />
+            <circle cx="115" cy="118" class="roast-mark" r="4" fill="#637A5B" />
             <text x="115" y="135" text-anchor="middle" fill="#637A5B" font-family="JetBrains Mono, monospace" font-size="8">Sấy</text>
 
-            <circle cx="200" cy="78" r="4" fill="#C47335" />
+            <circle cx="200" cy="78" class="roast-mark" r="4" fill="#C47335" />
             <text x="200" y="68" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8">Maillard</text>
 
-            <circle cx="292" cy="48" r="4.5" fill="#261B14" />
+            <circle cx="292" cy="48" class="roast-mark" r="4.5" fill="#261B14" />
             <text x="292" y="38" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8">Nổ lần đầu</text>
 
-            <circle cx="378" cy="33" r="4.5" fill="#C47335" />
+            <circle cx="378" cy="33" class="roast-mark" r="4.5" fill="#C47335" />
             <text x="362" y="54" text-anchor="middle" fill="#C47335" font-family="JetBrains Mono, monospace" font-size="8">Phát triển</text>
           </g>
         </svg>
@@ -627,6 +627,33 @@
           bean.style.removeProperty('opacity');
         });
         sorter.style.removeProperty('--scanner-opacity');
+      });
+
+      const roast = document.querySelector('.roast-scene');
+      const marks = [...roast.querySelectorAll('.roast-mark')];
+      const roastStages = [
+        { start: 0, turn: 0, speed: 260, color: '#637A5B', heat: 0.55 },
+        { start: 0.25, turn: 65, speed: 400, color: '#A36837', heat: 0.75 },
+        { start: 0.5, turn: 165, speed: 620, color: '#784226', heat: 1 },
+        { start: 0.75, turn: 320, speed: 200, color: '#4A2E1F', heat: 0.62 },
+      ];
+
+      observeScroll(roast, () => {
+        const top = roast.getBoundingClientRect().top;
+        const progress = clamp((window.innerHeight * 0.55 - top) / (window.innerHeight * 0.67));
+        const index = Math.min(Math.floor(progress * roastStages.length), roastStages.length - 1);
+        const phase = roastStages[index];
+        const turn = phase.turn + (progress - phase.start) * phase.speed;
+        roast.dataset.roastStage = String(index);
+        roast.style.setProperty('--roast-turn', turn.toFixed(2) + 'deg');
+        roast.style.setProperty('--roast-color', phase.color);
+        roast.style.setProperty('--roast-heat', String(phase.heat));
+        roast.style.setProperty('--roast-remaining', String(1 - progress));
+        marks.forEach((mark, i) => mark.toggleAttribute('data-active', i === index));
+      }, () => {
+        delete roast.dataset.roastStage;
+        marks.forEach((mark) => mark.removeAttribute('data-active'));
+        ['turn', 'color', 'heat', 'remaining'].forEach((name) => roast.style.removeProperty('--roast-' + name));
       });
     })();
   </script>

@@ -884,9 +884,7 @@
 
     /* Roast curve animated trace */
     .roast-curve-line {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: drawCurve 4.5s ease-out forwards infinite;
+      stroke-dasharray: none;
     }
 
     @keyframes drawCurve {
@@ -1032,3 +1030,18 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
 .conveyor-bean[data-sort-position] { transform: translateX(var(--sort-x)); }
 .conveyor-bean[data-sort-result="accepted"] ellipse { stroke: #41633B; stroke-width: 2.4; }
 .conveyor-bean[data-sort-result="review"] ellipse { stroke: #A85A29; stroke-width: 2.4; }
+
+.roast-drum { transform-origin: 110px 82px; }
+.roast-scene[data-roast-stage] .roast-drum {
+  transform: rotate(var(--roast-turn));
+}
+.roast-scene[data-roast-stage] .roast-drum ellipse { fill: var(--roast-color); }
+.roast-scene[data-roast-stage] .roast-flame { opacity: var(--roast-heat); }
+.roast-scene[data-roast-stage] .roast-curve-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--roast-remaining);
+}
+.roast-scene .roast-mark[data-active] { stroke: #261B14; stroke-width: 2; }
+@media print {
+  .roast-scene[data-roast-stage] .roast-curve-line { stroke-dasharray: none; }
+}
