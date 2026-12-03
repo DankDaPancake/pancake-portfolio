@@ -1070,3 +1070,58 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
   .serve-steam { opacity: 1; }
   .serve-liquid { transform: none; }
 }
+
+/* Profile and page layout */
+.page-container,
+.top-bar-inner {
+  max-width: none;
+}
+
+.hero-grid {
+  grid-template-areas: "profile portrait" "diagram portrait";
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.75fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  row-gap: 32px;
+}
+
+.hero-profile { grid-area: profile; }
+.hero-grid .portrait-column { grid-area: portrait; }
+.hero-grid .mini-pipeline-box { grid-area: diagram; }
+.hero-headline {
+  font-size: clamp(42px, 5.8vw, 86px);
+  margin: 10px 0 12px;
+  text-wrap: balance;
+}
+.hero-role {
+  color: var(--ink-roast);
+  font-size: clamp(17px, 2vw, 22px);
+  margin-bottom: 12px;
+}
+.hero-copy { max-width: 62ch; margin-bottom: 22px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.hero-actions a { min-height: 44px; justify-content: center; }
+.hero-actions a:focus-visible { outline: 2px solid var(--ink-espresso); outline-offset: 4px; }
+.hero-grid .portrait-card { max-width: 340px; }
+
+@media (min-width: 901px) {
+  .top-bar-inner, .page-container { padding-inline: clamp(32px, 4vw, 88px); }
+}
+
+@media (min-width: 1241px) {
+  .page-container { padding-inline-end: max(92px, 4vw); }
+}
+
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-areas: "profile" "portrait" "diagram";
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 40px 0 52px;
+  }
+  .hero-headline { font-size: clamp(36px, 8vw, 60px); }
+  .hero-grid .portrait-card { max-width: 240px; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions a { flex: 1 1 124px; }
+}
