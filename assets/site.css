@@ -1059,3 +1059,14 @@ html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
   .brew-scene .brew-beans, .brew-scene .brew-grounds, .brew-scene .brew-water,
   .brew-scene .brew-stream, .brew-scene .brew-liquid { transform: none; opacity: 1; }
 }
+
+.serve-stream { opacity: var(--serve-stream, 0); }
+.serve-steam { opacity: var(--serve-steam, 1); }
+.serve-liquid { transform-origin: 45px 124px; transform: scaleY(var(--serve-fill, 1)); }
+.serve-scene[data-cup-full] .btn-primary { outline: 2px solid #8A451D; outline-offset: 4px; }
+.serve-scene .btn-primary:focus-visible { outline: 2px solid #637A5B; outline-offset: 6px; }
+@media print {
+  .serve-stream { opacity: 0; }
+  .serve-steam { opacity: 1; }
+  .serve-liquid { transform: none; }
+}
