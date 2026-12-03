@@ -1,0 +1,136 @@
+---
+import type { Translation } from '../data/i18n';
+
+interface Props { t: Translation }
+const { t } = Astro.props;
+---
+
+<dialog class="onboarding-intro" data-onboarding aria-labelledby="intro-title" aria-describedby="intro-hint">
+  <div class="intro-content">
+    <svg class="intro-art" viewBox="0 0 368 282" fill="none" aria-hidden="true">
+      <defs>
+        <clipPath id="intro-cup-interior">
+          <path d="M107 149h138l-7 52a30 30 0 0 1-30 26h-64a30 30 0 0 1-30-26z" />
+        </clipPath>
+      </defs>
+      <g class="intro-cup">
+        <ellipse cx="174" cy="249" rx="127" ry="13" fill="#DFD3C3" />
+        <ellipse cx="174" cy="240" rx="119" ry="13" fill="#F2EAE0" stroke="#665448" stroke-width="2" />
+        <path d="M248 150h17a26 26 0 0 1 0 52h-23v-12h23a14 14 0 0 0 0-28h-17z" fill="#FAF6F0" stroke="#665448" stroke-width="2" />
+        <path d="M99 140h154l-8 62a40 40 0 0 1-40 35h-58a40 40 0 0 1-40-35z" fill="#FAF6F0" stroke="#261B14" stroke-width="2" />
+        <path d="M107 149h138l-7 52a30 30 0 0 1-30 26h-64a30 30 0 0 1-30-26z" fill="#EBE0D2" />
+        <g clip-path="url(#intro-cup-interior)">
+          <g class="intro-liquid">
+            <path d="M104 176c17-7 31-7 50 0 15 6 30 6 45 0 15-6 32-7 48 0v56H104z" fill="#75472F" />
+            <path d="M104 176c17-7 31-7 50 0 15 6 30 6 45 0 15-6 32-7 48 0" stroke="#C47335" stroke-width="3" />
+          </g>
+        </g>
+        <ellipse cx="176" cy="140" rx="77" ry="13" fill="#FAF6F0" stroke="#261B14" stroke-width="2" />
+        <ellipse cx="176" cy="140" rx="65" ry="7" fill="#DFD3C3" />
+      </g>
+      <path class="intro-stream" d="M177 36c-5 18 5 38 1 56-2 13-4 32-2 49" stroke="#8A451D" stroke-width="6" stroke-linecap="round" />
+      <g class="intro-steam" stroke="#9B745B" stroke-width="2" stroke-linecap="round">
+        <path d="M148 116c-2-14 13-18 10-30-2-7-9-11-10-19" />
+        <path d="M179 115c-5-15 13-21 10-34-2-8-12-12-10-22" />
+        <path d="M208 115c0-11 11-14 10-25-1-7-6-10-5-18" />
+      </g>
+    </svg>
+    <h2 id="intro-title">{t.introWelcome}</h2>
+    <button type="button" class="btn-primary" data-intro-continue autofocus>{t.introContinue}</button>
+    <p id="intro-hint">{t.introHint}</p>
+  </div>
+</dialog>
+
+<style>
+  @media screen {
+    :global(html:has(dialog[data-onboarding])) { scrollbar-gutter: stable; }
+    :global(html:has(dialog[data-onboarding][open])) { overflow: hidden; }
+  }
+
+  .onboarding-intro {
+    --intro-fade: 160ms;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    background: var(--bg-cream);
+    color: var(--ink-espresso);
+    opacity: 0;
+    overscroll-behavior: contain;
+    transition: opacity var(--intro-fade) ease, display var(--intro-fade) allow-discrete,
+      overlay var(--intro-fade) allow-discrete;
+  }
+
+  .onboarding-intro[open] { opacity: 1; }
+  .onboarding-intro:not([open]) { pointer-events: none; }
+
+  @starting-style {
+    .onboarding-intro[open] { opacity: 0; }
+  }
+
+  :global(:root[data-force-motion="false"]) .onboarding-intro { --intro-fade: 0ms; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(:root:not([data-force-motion="true"])) .onboarding-intro { --intro-fade: 0ms; }
+  }
+
+  .intro-content {
+    display: grid;
+    min-height: 100%;
+    align-content: center;
+    justify-items: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .intro-art { display: block; width: min(76vw, 46vh, 340px); height: auto; }
+
+  h2 {
+    max-width: 25ch;
+    font: 500 clamp(1.65rem, 5vw, 3.1rem) / 1.18 var(--font-serif);
+  }
+
+  button { border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent-sage); outline-offset: 4px; }
+  p { color: var(--ink-roast); font-size: 0.875rem; }
+
+  .intro-liquid, .intro-stream { transform-box: fill-box; }
+  .intro-liquid { transform-origin: bottom; }
+  .intro-stream { opacity: 0; transform-origin: top; transform: scaleY(0); }
+  .intro-steam { opacity: 0.65; }
+
+  [open] .intro-cup { animation: var(--ambient-motion, intro-arrive 620ms ease-out both); }
+  [open] .intro-stream { animation: var(--ambient-motion, intro-pour 960ms 600ms ease-in-out both); }
+  [open] .intro-liquid { animation: var(--ambient-motion, intro-fill 720ms 780ms ease-out both); }
+  [open] .intro-steam { animation: var(--ambient-motion, intro-rise 1100ms 1480ms ease-out both); }
+
+  @keyframes intro-arrive {
+    from { opacity: 0; transform: translateX(-46px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes intro-pour {
+    0%, 100% { opacity: 0; transform: scaleY(0); }
+    20%, 76% { opacity: 1; transform: scaleY(1); }
+    92% { opacity: 0; transform: scaleY(1); }
+  }
+
+  @keyframes intro-fill {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  @keyframes intro-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 0.65; transform: translateY(0); }
+  }
+
+  @media print {
+    .onboarding-intro { display: none !important; }
+  }
+</style>

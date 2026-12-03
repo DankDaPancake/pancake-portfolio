@@ -37,6 +37,7 @@ const { locale } = Astro.props;
   <slot />
 
   <script>
+    import { initIntro } from '../scripts/intro-controller';
     import { initMotion } from '../scripts/motion-controller';
     import { initPipelineScroll } from '../scripts/pipeline-scroll';
     import { initScrollScenes } from '../scripts/scroll-scenes';
@@ -44,6 +45,7 @@ const { locale } = Astro.props;
     const motion = initMotion();
     initPipelineScroll();
     initScrollScenes(motion);
+    initIntro();
   </script>
 </body>
 </html>

@@ -23,7 +23,8 @@ const base = import.meta.env.BASE_URL;
           <a href={base} hreflang="en" lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
           <a href={base + "vi/"} hreflang="vi" lang="vi" aria-current={locale === "vi" ? "page" : undefined}>VI</a>
         </nav>
-        <button type="button" class="motion-toggle" data-motion-toggle aria-label={t.motionFull} aria-pressed="false" hidden>{t.motionToggle}</button>
+        <button type="button" class="header-action" data-motion-toggle aria-label={t.motionFull} aria-pressed="false" hidden>{t.motionToggle}</button>
+        <button type="button" class="header-action" data-intro-replay aria-haspopup="dialog" hidden><span aria-hidden="true">↺</span> {t.introReplay}</button>
       </div>
     </div>
   </header>
