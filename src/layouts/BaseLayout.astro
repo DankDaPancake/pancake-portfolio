@@ -6,6 +6,7 @@ import '../styles/responsive.css';
 import '../styles/rough-paper.css';
 import SketchPaperBackground from '../components/SketchPaperBackground.astro';
 import type { Locale } from '../data/i18n';
+import { INTRO_SEEN } from '../scripts/intro-controller';
 import { MOTION_STORAGE_KEY } from '../scripts/motion-controller';
 
 interface Props { locale: Locale }
@@ -30,10 +31,28 @@ const { locale } = Astro.props;
     rel="stylesheet"
   />
 
-  <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY }}>
+  <style is:inline>
+    html[data-intro-pending] { background: #F6F1E7; }
+    html[data-intro-pending] body > :not([data-onboarding]) { visibility: hidden; }
+  </style>
+  <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, introStorageKey: INTRO_SEEN }}>
+    const root = document.documentElement;
+    try {
+      if (typeof HTMLDialogElement !== 'undefined' &&
+          typeof HTMLDialogElement.prototype.showModal === 'function' &&
+          sessionStorage.getItem(introStorageKey) !== 'true') {
+        root.dataset.introPending = '';
+        window.addEventListener('load', () => {
+          // Restore access if the bundled intro never opened.
+          if (!document.querySelector('[data-onboarding][open]')) delete root.dataset.introPending;
+        }, { once: true });
+      }
+    } catch {
+      // When session storage is blocked, keep the intro available on demand.
+    }
     try {
       const choice = localStorage.getItem(motionStorageKey);
-      if (choice === 'true' || choice === 'false') document.documentElement.dataset.forceMotion = choice;
+      if (choice === 'true' || choice === 'false') root.dataset.forceMotion = choice;
     } catch {
       // Use the system preference when storage is blocked.
     }
@@ -49,10 +68,10 @@ const { locale } = Astro.props;
     import { initPipelineScroll } from '../scripts/pipeline-scroll';
     import { initScrollScenes } from '../scripts/scroll-scenes';
 
+    initIntro();
     const motion = initMotion();
     initPipelineScroll();
     initScrollScenes(motion);
-    initIntro();
     requestAnimationFrame(() => {
       void import('../scripts/rough-frames').then(({ initRoughFrames }) => initRoughFrames()).catch(() => {});
       const paper = document.querySelector<HTMLCanvasElement>('#sketch-paper-bg');
