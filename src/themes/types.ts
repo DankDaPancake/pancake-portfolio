@@ -7,7 +7,7 @@ export interface SiteSettings {
   defaultLocale: Locale;
   siteTitle: string;
   favicon: string;
-  metaDescription?: LocalizedText;
+  metaDescription?: Partial<LocalizedText>;
 }
 
 export interface ProfileData {
@@ -16,8 +16,8 @@ export interface ProfileData {
     role: LocalizedText;
     bio: LocalizedText;
     portraitAlt: LocalizedText;
-    portrait: string | null;
-    links: { linkedin: string; github: string; cv: string | null };
+    portrait?: string | null;
+    links: { linkedin: string; github: string; cv?: string | null };
   };
   highlights: LocalizedText[];
   skills: { id: string; label: LocalizedText; items: string[] }[];
@@ -27,17 +27,17 @@ export interface ProfileData {
     name: string;
     description: LocalizedText;
     technologies: string[];
-    url: string | null;
-    linkLabel: LocalizedText | null;
-    image: string | null;
+    url?: string | null;
+    linkLabel?: Partial<LocalizedText> | null;
+    image?: string | null;
   }[];
 }
 
 export interface BaseThemeConfig {
   colors: Record<string, string>;
-  typography: { display: string; body: string; mono: string; googleFontsUrl: string };
-  media: Record<string, string>;
-  features: Record<string, boolean>;
+  typography: { display: string; body: string; mono: string; googleFontsUrl?: string };
+  media?: Record<string, string | null>;
+  features?: Record<string, boolean>;
   rough?: { roughness: number; bowing: number };
 }
 

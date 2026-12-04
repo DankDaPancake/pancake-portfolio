@@ -2,6 +2,7 @@
 import RoughShape from './RoughShape.astro';
 import PancakeGreeting from './PancakeGreeting.astro';
 import coffee from '../config.json';
+import { resolveMediaUrl } from '../../../data/media';
 import type { ProfileData } from '../../types';
 import type { Translation } from '../../../data/i18n';
 
@@ -57,7 +58,9 @@ const { t, links, showMascot } = Astro.props;
           <h2 class="cupping-title">{t.t17}</h2>
           <p class="cupping-copy">{t.t38}</p>
 
-          <div class="cta-row"><a href={links.linkedin} class="btn-primary">{t.t39}</a><a href={links.github} class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a></div>
+          <div class="cta-row">
+            <a href={links.linkedin} class="btn-primary">{t.t39}</a><a href={links.github} class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a>{links.cv && <a class="btn-secondary" href={resolveMediaUrl(links.cv)}>CV</a>}
+          </div>
           {showMascot && <PancakeGreeting t={t} />}
         </div>
 

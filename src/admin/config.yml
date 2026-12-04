@@ -1,0 +1,441 @@
+# Local editor schema. Admin routes are served only by Astro dev.
+backend:
+  name: github
+  repo: DankDaPancake/pancake-portfolio
+  branch: feat/multi-theme-sveltia-cms
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+- name: settings
+  label: Site settings
+  format: json
+  files:
+  - name: general
+    label: Site settings
+    file: src/data/site-settings.json
+    fields:
+    - {name: activeTheme, label: Active theme, widget: select, options: [coffee, chess]}
+    - {name: defaultLocale, label: Default locale, widget: hidden, default: en}
+    - {name: siteTitle, label: Site title, widget: string}
+    - {name: favicon, label: Favicon, widget: image}
+    - name: metaDescription
+      label: Search description
+      widget: object
+      fields: &localized-optional
+      - {name: en, label: English, widget: string, required: false}
+      - {name: vi, label: Vietnamese, widget: string, required: false}
+      required: false
+- name: profile
+  label: Profile
+  format: json
+  files:
+  - name: portfolio
+    label: Shared profile
+    file: src/data/profile.json
+    fields:
+    - name: identity
+      label: Identity
+      widget: object
+      fields:
+      - name: name
+        label: Name
+        widget: object
+        fields: &localized-short
+        - {name: en, label: English, widget: string}
+        - {name: vi, label: Vietnamese, widget: string}
+      - name: role
+        label: Role
+        widget: object
+        fields: *localized-short
+      - name: bio
+        label: Biography
+        widget: object
+        fields: &localized-long
+        - {name: en, label: English, widget: text}
+        - {name: vi, label: Vietnamese, widget: text}
+      - {name: portrait, label: Portrait, widget: image, required: false}
+      - name: portraitAlt
+        label: Portrait alternative text
+        widget: object
+        fields: *localized-short
+      - name: links
+        label: Links
+        widget: object
+        fields:
+        - {name: linkedin, label: LinkedIn URL, widget: string}
+        - {name: github, label: GitHub URL, widget: string}
+        - {name: cv, label: CV file, widget: file, required: false}
+    - name: highlights
+      label: Profile highlights
+      widget: list
+      fields: *localized-short
+    - name: skills
+      label: Skill groups
+      widget: list
+      fields:
+      - {name: id, label: Stable ID, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens.']}
+      - name: label
+        label: Group label
+        widget: object
+        fields: *localized-short
+      - name: items
+        label: Skills
+        widget: list
+        field: {name: value, label: Skill, widget: string}
+    - name: experience
+      label: Experience
+      widget: list
+      fields:
+      - {name: id, label: Stable ID, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens.']}
+      - {name: name, label: Name, widget: string}
+      - name: period
+        label: Period
+        widget: object
+        fields: *localized-short
+      - name: description
+        label: Description
+        widget: object
+        fields: *localized-long
+    - name: projects
+      label: Projects
+      widget: list
+      fields:
+      - {name: id, label: Stable ID, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens.']}
+      - {name: name, label: Name, widget: string}
+      - name: description
+        label: Description
+        widget: object
+        fields: *localized-long
+      - name: technologies
+        label: Technologies
+        widget: list
+        field: {name: value, label: Technology, widget: string}
+      - {name: url, label: Project URL, widget: string, required: false}
+      - name: linkLabel
+        label: Link label
+        widget: object
+        fields: *localized-optional
+        required: false
+      - {name: image, label: Project image, widget: image, required: false}
+- name: themes
+  label: Themes
+  format: json
+  files:
+  - name: coffee
+    label: Coffee
+    file: src/themes/coffee/config.json
+    fields:
+    - name: colors
+      label: Palette
+      widget: object
+      fields:
+      - {name: bg, label: Background, widget: color, allowInput: true}
+      - {name: surface, label: Surface, widget: color, allowInput: true}
+      - {name: surface-deep, label: Illuminated panels, widget: color, allowInput: true}
+      - {name: ink, label: Primary text, widget: color, allowInput: true}
+      - {name: muted, label: Secondary text, widget: color, allowInput: true}
+      - {name: accent, label: Accent, widget: color, allowInput: true}
+      - {name: accent-dark, label: Dark accent, widget: color, allowInput: true}
+      - {name: sage, label: Sage, widget: color, allowInput: true}
+      - {name: sage-soft, label: Soft sage (CSS color), widget: string}
+      - {name: border, label: Borders, widget: color, allowInput: true}
+      - {name: browser, label: Browser and intro background, widget: color, allowInput: true}
+    - &typography
+      name: typography
+      label: Typography
+      widget: object
+      fields:
+      - {name: display, label: Display font stack, widget: string}
+      - {name: body, label: Body font stack, widget: string}
+      - {name: mono, label: Monospace font stack, widget: string}
+      - {name: googleFontsUrl, label: Google Fonts stylesheet URL, widget: string, required: false}
+    - &theme-media
+      name: media
+      label: Theme media overrides
+      widget: object
+      required: false
+      fields:
+      - {name: portrait, label: Portrait override, widget: image, required: false}
+      - {name: favicon, label: Favicon override, widget: image, required: false}
+    - name: features
+      label: Features
+      widget: object
+      fields:
+      - {name: rough, label: Hand-drawn frames, widget: boolean, default: true}
+      - {name: paper, label: Sketch paper, widget: boolean, default: true}
+      - {name: intro, label: Onboarding intro, widget: boolean, default: true}
+      - {name: mascot, label: Pancake mascot, widget: boolean, default: true}
+    - name: rough
+      label: Rough.js frames
+      widget: object
+      fields:
+      - {name: roughness, label: Roughness, widget: number, value_type: float, min: 0, max: 3, step: 0.05}
+      - {name: bowing, label: Bowing, widget: number, value_type: float, min: 0, max: 3, step: 0.05}
+    - {name: batchNumber, label: Batch number, widget: string}
+    - name: copy
+      label: Coffee copy
+      widget: object
+      fields:
+      - name: mascotGreetingLabel
+        label: Say hello to Pancake
+        widget: object
+        fields: *localized-short
+      - name: mascotGreetingMessage
+        label: Thanks for stopping by!
+        widget: object
+        fields: *localized-short
+      - name: tastingNotesTitle
+        label: Tasting notes
+        widget: object
+        fields: *localized-short
+      - name: introWelcome
+        label: Welcome to my portfolio. Let me pour you a cup of co…
+        widget: object
+        fields: *localized-short
+      - name: introContinue
+        label: Enter portfolio
+        widget: object
+        fields: *localized-short
+      - name: introHint
+        label: Click anywhere or press Space or Enter to continue.
+        widget: object
+        fields: *localized-short
+      - name: introReplay
+        label: Replay intro
+        widget: object
+        fields: *localized-short
+      - name: motionToggle
+        label: Motion
+        widget: object
+        fields: *localized-short
+      - name: motionFull
+        label: Full motion
+        widget: object
+        fields: *localized-short
+      - name: t0
+        label: Language
+        widget: object
+        fields: *localized-short
+      - name: t1
+        label: 00 Origin
+        widget: object
+        fields: *localized-short
+      - name: t2
+        label: 01 Sort
+        widget: object
+        fields: *localized-short
+      - name: t3
+        label: 02 Roast
+        widget: object
+        fields: *localized-short
+      - name: t4
+        label: 03 Brew
+        widget: object
+        fields: *localized-short
+      - name: t5
+        label: 04 Serve
+        widget: object
+        fields: *localized-short
+      - name: t6
+        label: Production Pipeline Stages
+        widget: object
+        fields: *localized-short
+      - name: t7
+        label: Scroll Progress Pipeline
+        widget: object
+        fields: *localized-short
+      - name: t8
+        label: STAGE 00 — ORIGIN & HEAD ROASTER
+        widget: object
+        fields: *localized-short
+      - name: t9
+        label: STAGE 01 — HARVEST & SORTING
+        widget: object
+        fields: *localized-short
+      - name: t10
+        label: STAGE 02 — THE ROASTING DRUM
+        widget: object
+        fields: *localized-short
+      - name: t11
+        label: STAGE 03 — GRIND & EXTRACTION LINE
+        widget: object
+        fields: *localized-short
+      - name: t12
+        label: STAGE 04 — PACKAGING & CUPPING ROOM
+        widget: object
+        fields: *localized-short
+      - name: t14
+        label: Green Bean Lots & Foundations
+        widget: object
+        fields: *localized-short
+      - name: t15
+        label: Roast Profile & Experience Log
+        widget: object
+        fields: *localized-short
+      - name: t16
+        label: Signature Extractions
+        widget: object
+        fields: *localized-short
+      - name: t17
+        label: Grab a Cup / Start a Conversation
+        widget: object
+        fields: *localized-short
+      - name: t18
+        label: 'Production Flow: Green Bean → Final Pour'
+        widget: object
+        fields: *localized-short
+      - name: t19
+        label: FIG. 01 — GREEN BEAN OPTICAL SORTING LINE
+        widget: object
+        fields: *localized-short
+      - name: t20
+        label: FIG. 02 — CRAFT DRUM ROASTER & TEMPERATURE TELEMETRY
+        widget: object
+        fields: *localized-short
+      - name: t21
+        label: FIG. 03 — BURR GRINDING & V60 EXTRACTION
+        widget: object
+        fields: *localized-short
+      - name: t23
+        label: Languages, frameworks, and tools I use in team proje…
+        widget: object
+        fields: *localized-short
+      - name: t24
+        label: Student development, education, and competitive prog…
+        widget: object
+        fields: *localized-short
+      - name: t25
+        label: Selected projects in education and delivery coordina…
+        widget: object
+        fields: *localized-short
+      - name: t38
+        label: Have a role or a project in mind? I’d love to hear w…
+        widget: object
+        fields: *localized-long
+      - name: t39
+        label: Connect on LinkedIn
+        widget: object
+        fields: *localized-short
+      - name: t40
+        label: 'GRADE: SPECIALTY 88+'
+        widget: object
+        fields: *localized-short
+      - name: t41
+        label: 'ROAST CURVE: MEDIUM-LIGHT'
+        widget: object
+        fields: *localized-short
+      - name: t42
+        label: 'TDS: 1.38% · BALANCED'
+        widget: object
+        fields: *localized-short
+      - name: t43
+        label: Drying
+        widget: object
+        fields: *localized-short
+      - name: t44
+        label: First Crack
+        widget: object
+        fields: *localized-short
+      - name: t45
+        label: Development
+        widget: object
+        fields: *localized-short
+      - name: review1
+        label: Mini animated coffee conveyor schematic
+        widget: object
+        fields: *localized-short
+      - name: review2
+        label: Head Roaster portrait placeholder
+        widget: object
+        fields: *localized-short
+      - name: review3
+        label: Animated coffee sorting conveyor belt
+        widget: object
+        fields: *localized-short
+      - name: review4
+        label: QC-SCAN
+        widget: object
+        fields: *localized-short
+      - name: review5
+        label: Craft coffee roaster drum and roast temperature curv…
+        widget: object
+        fields: *localized-short
+      - name: review6
+        label: DRUM ROASTER // 60 RPM
+        widget: object
+        fields: *localized-short
+      - name: review7
+        label: Burr grinder gears and V60 pour-over extraction
+        widget: object
+        fields: *localized-short
+      - name: review8
+        label: BURR GRINDER // 600μm
+        widget: object
+        fields: *localized-short
+      - name: review9
+        label: Steaming ceramic cup next to a kraft coffee bag
+        widget: object
+        fields: *localized-short
+      - name: review10
+        label: BATCH
+        widget: object
+        fields: *localized-short
+      - name: brewGrind
+        label: Grind the beans
+        widget: object
+        fields: *localized-short
+      - name: brewTransfer
+        label: Transfer the grounds
+        widget: object
+        fields: *localized-short
+      - name: brewExtract
+        label: Extract into the carafe
+        widget: object
+        fields: *localized-short
+      - name: profileProjects
+        label: View projects
+        widget: object
+        fields: *localized-short
+      - name: profileContact
+        label: Get in touch
+        widget: object
+        fields: *localized-short
+  - name: chess
+    label: Chess
+    file: src/themes/chess/config.json
+    fields:
+    - name: colors
+      label: Palette
+      widget: object
+      fields:
+      - {name: bg, label: Background, widget: color, allowInput: true}
+      - {name: surface, label: Surface, widget: color, allowInput: true}
+      - {name: ink, label: Primary text, widget: color, allowInput: true}
+      - {name: muted, label: Secondary text, widget: color, allowInput: true}
+      - {name: accent, label: Accent, widget: color, allowInput: true}
+    - *typography
+    - *theme-media
+    - name: stages
+      label: Stage labels
+      widget: object
+      fields:
+      - name: opening
+        label: Opening
+        widget: object
+        fields: *localized-short
+      - name: development
+        label: Development
+        widget: object
+        fields: *localized-short
+      - name: middlegame
+        label: Middlegame
+        widget: object
+        fields: *localized-short
+      - name: endgame
+        label: Endgame
+        widget: object
+        fields: *localized-short
+      - name: checkmate
+        label: Checkmate
+        widget: object
+        fields: *localized-short

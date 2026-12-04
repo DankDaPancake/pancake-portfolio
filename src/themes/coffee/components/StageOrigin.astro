@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import RoughShape from './RoughShape.astro';
 import TastingNotes from './TastingNotes.astro';
+import { resolveMediaUrl } from '../../../data/media';
 import type { Translation } from '../../../data/i18n';
 import type { Locale, ProfileData } from '../../types';
 
@@ -38,7 +39,7 @@ const portrait = portraits['../../../assets/portrait.jpg'];
             <div class="portrait-viewport">
 
               {identity.portrait ? (
-                <img src={import.meta.env.BASE_URL + identity.portrait.replace(/^\//, '')} alt={identity.portraitAlt[locale]} class="profile-photo" loading="eager" decoding="async" />
+                <img src={resolveMediaUrl(identity.portrait)} alt={identity.portraitAlt[locale]} class="profile-photo" loading="eager" decoding="async" />
               ) : portrait ? (
                 <Image src={portrait} alt={identity.portraitAlt[locale]} class="profile-photo" loading="eager" decoding="async" />
               ) : (

@@ -23,6 +23,14 @@ The Motion button saves the visitor's choice across both languages. With the sys
 
 To use a profile photo, add `src/assets/portrait.jpg`. Astro displays it in the existing 3:4 arch. The illustration appears when the file is absent.
 
+### Edit content with Sveltia CMS
+
+1. Run `npm run dev` and open `http://localhost:4321/admin/` in Chrome or Edge.
+2. Choose **Work with Local Repository** and select the repository root, which contains `package.json` and `.git`. Grant access so the editor can save changes to your working copy.
+3. Open **Site settings**, **Profile**, or **Themes**. Save your edits and check the result in the relevant theme preview. New uploads are stored in `public/uploads/`.
+
+The local editor uses a versioned Sveltia script from jsDelivr and needs internet access to load it. It saves directly to the working copy without a GitHub sign-in. The `/admin/` routes are excluded from the production build.
+
 ## Release
 
 Before opening a pull request into `master`, run `npm run build` and verify both languages in `npm run preview`. GitHub Actions checks for `dist/index.html` and `dist/vi/index.html`. Merging into `master` publishes the generated `dist/` directory to GitHub Pages.

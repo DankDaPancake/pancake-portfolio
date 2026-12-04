@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { resolveMediaUrl } from '../../data/media';
 import type { ThemeProps } from '../types';
 import chess from './config.json';
 
 type Props = ThemeProps;
 const { profile, config, locale } = Astro.props;
 const { identity, highlights, skills, experience, projects } = profile;
-const portrait = config.media.portrait || identity.portrait;
+const portrait = config.media?.portrait || identity.portrait;
 const stages = chess.stages;
 const base = import.meta.env.BASE_URL;
 ---
@@ -28,7 +29,7 @@ const base = import.meta.env.BASE_URL;
       <h1>{identity.name[locale]}</h1>
       <p>{identity.role[locale]}</p>
       <p>{identity.bio[locale]}</p>
-      {portrait && <img class="portrait" src={base + portrait.replace(/^\//, '')} alt={identity.portraitAlt[locale]} />}
+      {portrait && <img class="portrait" src={resolveMediaUrl(portrait)} alt={identity.portraitAlt[locale]} />}
       <ul class="highlights">{highlights.map(label => <li>{label[locale]}</li>)}</ul>
     </section>
 
@@ -47,10 +48,10 @@ const base = import.meta.env.BASE_URL;
       {projects.map(project => (
         <article>
           <h3>{project.name}</h3>
-          {project.image && <img src={base + project.image.replace(/^\//, '')} alt="" loading="lazy" />}
+          {project.image && <img src={resolveMediaUrl(project.image)} alt="" loading="lazy" />}
           <p>{project.description[locale]}</p>
           <p class="stage-label">{project.technologies.join(' · ')}</p>
-          {project.url && <a href={project.url}>{project.linkLabel?.[locale] ?? project.name}</a>}
+          {project.url && <a href={project.url}>{project.linkLabel?.[locale]?.trim() || project.name}</a>}
         </article>
       ))}
     </section>
@@ -60,7 +61,7 @@ const base = import.meta.env.BASE_URL;
       <div class="stages">
         <a href={identity.links.linkedin}>LinkedIn</a>
         <a href={identity.links.github}>GitHub</a>
-        {identity.links.cv && <a href={identity.links.cv}>CV</a>}
+        {identity.links.cv && <a href={resolveMediaUrl(identity.links.cv)}>CV</a>}
       </div>
     </section>
   </main>

@@ -22,8 +22,9 @@ import paperStyles from './styles/rough-paper.css?url';
 
 type Props = ThemeProps;
 const { locale, profile, config } = Astro.props;
-const rough = config.features.rough ? config.rough : undefined;
-const identity = { ...profile.identity, portrait: config.media.portrait || profile.identity.portrait };
+const { intro = true, mascot = true, paper = true, rough: roughEnabled = true } = config.features ?? {};
+const rough = roughEnabled ? config.rough : undefined;
+const identity = { ...profile.identity, portrait: config.media?.portrait || profile.identity.portrait };
 const t = getTranslation(locale);
 ---
 
@@ -34,7 +35,7 @@ const t = getTranslation(locale);
     html[data-intro-pending] { background: var(--theme-browser); }
     html[data-intro-pending] body > :not([data-onboarding]) { visibility: hidden; }
   </style>
-  <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, introStorageKey: INTRO_SEEN, introEnabled: config.features.intro }}>
+  <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, introStorageKey: INTRO_SEEN, introEnabled: intro }}>
     const root = document.documentElement;
     try {
       if (introEnabled && typeof HTMLDialogElement !== 'undefined' &&
@@ -57,15 +58,15 @@ const t = getTranslation(locale);
     }
   </script>
   </Fragment>
-  {config.features.paper && <SketchPaperBackground />}
+  {paper && <SketchPaperBackground />}
   <Masthead t={t} locale={locale} />
-  {config.features.intro && <OnboardingIntro t={t} showMascot={config.features.mascot} />}
+  {intro && <OnboardingIntro t={t} showMascot={mascot} />}
   <main class="page-container" tabindex="-1">
     <StageOrigin t={t} locale={locale} identity={identity} highlights={profile.highlights} />
     <StageSort t={t} locale={locale} skills={profile.skills} />
     <StageRoast t={t} locale={locale} experience={profile.experience} />
     <StageBrew t={t} locale={locale} projects={profile.projects} />
-    <StageServe t={t} links={profile.identity.links} showMascot={config.features.mascot} />
+    <StageServe t={t} links={profile.identity.links} showMascot={mascot} />
     <Footer name={profile.identity.name.en} />
   </main>
   <script>
