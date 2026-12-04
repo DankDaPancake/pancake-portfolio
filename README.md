@@ -6,9 +6,9 @@ The portfolio is a bilingual static site built with Astro. Install dependencies 
 - `npm run build` generates the production site in `dist/`.
 - `npm run preview` serves the production build locally after `npm run build`.
 
-Open `/pancake-portfolio/` for English and `/pancake-portfolio/vi/` for Vietnamese on either local server.
+Open `/` for English and `/vi/` for Vietnamese on either local server.
 
-Production builds use the origin and base path configured in GitHub Pages. To preview a root-domain build locally, set `PAGES_ORIGIN` to the custom HTTPS origin and `PAGES_BASE_PATH` to `/` for both the build and preview commands.
+Local builds default to `https://dankdapancake.me` and base path `/`. Production builds use the origin and base path configured in GitHub Pages.
 
 ## Edit the site
 

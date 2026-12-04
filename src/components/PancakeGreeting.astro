@@ -1,0 +1,51 @@
+---
+import PancakeMascot from './PancakeMascot.astro';
+import type { Translation } from '../data/i18n';
+
+interface Props { t: Translation }
+const { t } = Astro.props;
+---
+
+<div class="pancake-greeting">
+  <button type="button" data-mascot-greeting={t.mascotGreetingMessage} aria-label={t.mascotGreetingLabel} disabled>
+    <PancakeMascot mood="cheers" />
+  </button>
+  <span class="mascot-bubble" data-mascot-message role="status" aria-atomic="true"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-mascot-greeting]').forEach(button => {
+    const message = button.parentElement?.querySelector('[data-mascot-message]');
+    if (!message) return;
+    let timeout = 0;
+    button.disabled = false;
+    button.addEventListener('click', () => {
+      message.textContent = button.dataset.mascotGreeting ?? '';
+      window.clearTimeout(timeout);
+      timeout = window.setTimeout(() => { message.textContent = ''; }, 2500);
+    });
+  });
+</script>
+
+<style>
+  .pancake-greeting { position: relative; width: fit-content; }
+  button { display: block; background: transparent; border: 0; cursor: pointer; }
+  button:disabled { cursor: default; }
+  button:focus-visible { outline: 2px solid var(--accent-sage); outline-offset: 3px; border-radius: 8px; }
+  .mascot-bubble:not(:empty) {
+    position: absolute;
+    z-index: 2;
+    bottom: 100%;
+    left: 0;
+    width: max-content;
+    max-width: min(230px, 66vw);
+    padding: 7px 11px;
+    border: 1px solid var(--border-umber);
+    border-radius: var(--radius-sm);
+    background: var(--bg-cream);
+    color: var(--ink-espresso);
+    font-size: 0.875rem;
+    box-shadow: var(--shadow-soft);
+    pointer-events: none;
+  }
+</style>

@@ -673,7 +673,7 @@
     }
 
     .tasting-tag {
-      padding: 3px 9px;
+      padding: 3px 15px;
       border-radius: var(--radius-pill);
       background-color: var(--bg-cream);
       border: 1px solid var(--border-umber);

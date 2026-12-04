@@ -3,6 +3,7 @@ export const INTRO_SEEN = 'pancake_intro_seen';
 function dismissalKey(event: KeyboardEvent) {
   if (event.key === ' ' || event.code === 'Space') return 'Space';
   if (event.key === 'Enter') return 'Enter';
+  if (event.key === 'Escape') return 'Escape';
 }
 
 export function initIntro() {
@@ -13,7 +14,7 @@ export function initIntro() {
   if (!dialog || typeof dialog.showModal !== 'function' || !replay || !main) return;
 
   let returnFocus: HTMLElement = main;
-  let dismissKey: ReturnType<typeof dismissalKey>;
+  const consumedKeys = new Set<NonNullable<ReturnType<typeof dismissalKey>>>();
 
   const show = () => {
     dialog.showModal();
@@ -22,7 +23,6 @@ export function initIntro() {
 
   const dismiss = () => {
     if (!dialog.open) return;
-    dismissKey = undefined;
     try {
       sessionStorage.setItem(INTRO_SEEN, 'true');
     } catch {
@@ -38,18 +38,21 @@ export function initIntro() {
     event.preventDefault();
     dismiss();
   });
-  window.addEventListener('keydown', event => {
+  const onIntroKeydown = (event: KeyboardEvent) => {
     const key = dismissalKey(event);
-    if (!dialog.open || !key || event.isComposing) return;
+    if (!key || event.isComposing) return;
+    if (!dialog.open && !consumedKeys.has(key)) return;
     event.preventDefault();
-    if (!event.repeat) dismissKey = key;
-  });
+    if (event.repeat || consumedKeys.has(key)) return;
+    consumedKeys.add(key);
+    dismiss();
+  };
+  window.addEventListener('keydown', onIntroKeydown);
   window.addEventListener('keyup', event => {
     const key = dismissalKey(event);
-    if (!dialog.open || !key || key !== dismissKey) return;
-    event.preventDefault();
-    dismiss();
+    if (key && consumedKeys.delete(key)) event.preventDefault();
   });
+  window.addEventListener('blur', () => consumedKeys.clear());
   window.addEventListener('pageshow', () => {
     if (dialog.open && !dialog.contains(document.activeElement)) {
       enter?.focus({ preventScroll: true });
