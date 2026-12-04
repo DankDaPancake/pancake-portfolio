@@ -1,0 +1,31 @@
+---
+import type { Translation } from '../data/i18n';
+
+interface Props { t: Translation }
+const { t } = Astro.props;
+---
+
+<aside class="profile-tasting-notes" aria-labelledby="tasting-notes-title" data-rough-frame="card" data-rough-seed="103">
+  <h2 id="tasting-notes-title">{t.tastingNotesTitle}</h2>
+  <ul>
+    <li>{t.tastingNotesAlgorithms}</li>
+    <li>{t.tastingNotesWeb}</li>
+    <li>{t.tastingNotesMotion}</li>
+  </ul>
+</aside>
+
+<style>
+  .profile-tasting-notes {
+    display: grid;
+    width: fit-content;
+    max-width: 100%;
+    gap: 6px;
+    margin: 0 0 22px;
+    padding: 11px 15px;
+    border: 1px solid var(--border-umber);
+    border-radius: var(--radius-sm);
+    background: var(--bg-parchment);
+  }
+  h2 { color: var(--ink-roast); font: 500 12px var(--font-mono); }
+  ul { display: flex; flex-wrap: wrap; gap: 6px 15px; font-size: 13px; }
+</style>

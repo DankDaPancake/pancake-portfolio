@@ -1,4 +1,20 @@
 {
+  "tastingNotesTitle": {
+    "en": "Tasting notes",
+    "vi": "Ghi chú hương vị"
+  },
+  "tastingNotesAlgorithms": {
+    "en": "Algorithms",
+    "vi": "Thuật toán"
+  },
+  "tastingNotesWeb": {
+    "en": "Web tools",
+    "vi": "Công cụ web"
+  },
+  "tastingNotesMotion": {
+    "en": "Interface motion",
+    "vi": "Chuyển động giao diện"
+  },
   "introWelcome": {
     "en": "Welcome to my portfolio. Let me pour you a cup of coffee.",
     "vi": "Chào mừng đến với portfolio của tôi, để tôi mời bạn một ly cà phê nhé"

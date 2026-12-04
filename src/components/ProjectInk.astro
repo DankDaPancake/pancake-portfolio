@@ -1,0 +1,19 @@
+---
+import RoughShape from './RoughShape.astro';
+
+interface Props { seed: number }
+const { seed } = Astro.props;
+---
+
+<span class="project-ink">
+  <slot />
+  <svg viewBox="0 0 100 8" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <RoughShape seed={seed} source={`<path d="M2 6C27 2 63 7 98 2" fill="none" stroke="#A8582A" stroke-width="1.4" data-rough="outline" />`} />
+  </svg>
+</span>
+
+<style>
+  .project-ink { display: inline-block; }
+  svg { display: block; width: 100%; height: 7px; pointer-events: none; }
+  @media print, (forced-colors: active) { svg { display: none; } }
+</style>
