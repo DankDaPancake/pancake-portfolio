@@ -3,6 +3,8 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/pipeline-scenes.css';
 import '../styles/responsive.css';
+import '../styles/rough-paper.css';
+import SketchPaperBackground from '../components/SketchPaperBackground.astro';
 import type { Locale } from '../data/i18n';
 import { MOTION_STORAGE_KEY } from '../scripts/motion-controller';
 
@@ -38,6 +40,7 @@ const { locale } = Astro.props;
   </script>
 </head>
 <body id="stage-origin">
+  <SketchPaperBackground />
   <slot />
 
   <script>
@@ -50,6 +53,13 @@ const { locale } = Astro.props;
     initPipelineScroll();
     initScrollScenes(motion);
     initIntro();
+    requestAnimationFrame(() => {
+      void import('../scripts/rough-frames').then(({ initRoughFrames }) => initRoughFrames()).catch(() => {});
+      const paper = document.querySelector<HTMLCanvasElement>('#sketch-paper-bg');
+      if (paper && getComputedStyle(paper).display !== 'none') {
+        void import('../scripts/sketch-paper').then(({ initSketchPaper }) => initSketchPaper(paper)).catch(() => {});
+      }
+    });
     if ('IntersectionObserver' in window) {
       const mascots = new IntersectionObserver(entries => {
         for (const entry of entries) entry.target.toggleAttribute('data-mascot-visible', entry.isIntersecting);
