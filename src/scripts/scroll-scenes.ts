@@ -1,3 +1,5 @@
+import { watchLazyAsset } from './lazy-assets';
+
 export function initScrollScenes(motion: EventTarget) {
   if (!('IntersectionObserver' in window)) return;
   const motionEnabled = () => document.documentElement.dataset.forceMotion !== 'false';
@@ -40,7 +42,7 @@ export function initScrollScenes(motion: EventTarget) {
       nearViewport = entry.isIntersecting;
       updateListeners();
       if (wasListening && !listening && motionEnabled()) draw();
-    }, { rootMargin: '200px' });
+    }, { rootMargin: '250px' });
 
     observer.observe(target);
     motion.addEventListener('change', updateListeners);
@@ -69,6 +71,12 @@ export function initScrollScenes(motion: EventTarget) {
   }, () => diagram.style.removeProperty('--origin-travel'));
 
   const sorter = document.querySelector<HTMLElement>('#stage-sort .illustration-stage')!;
+  const loops = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.toggleAttribute('data-scene-visible', entry.isIntersecting);
+  });
+  loops.observe(diagram);
+  loops.observe(sorter);
+
   const beans = [...sorter.querySelectorAll<SVGElement>('.conveyor-bean')];
   // Spend half of each bean's trip crossing the scanner (x=284 to x=396).
   function beanX(t: number) {
@@ -90,6 +98,7 @@ export function initScrollScenes(motion: EventTarget) {
       bean.style.opacity = t < 0 || t > 1 ? '0' : '1';
     });
     sorter.style.setProperty('--scanner-opacity', scanning ? '0.58' : '0.22');
+    sorter.toggleAttribute('data-scanning', scanning);
   }, () => {
     beans.forEach((bean) => {
       delete bean.dataset.sortPosition;
@@ -98,9 +107,14 @@ export function initScrollScenes(motion: EventTarget) {
       bean.style.removeProperty('opacity');
     });
     sorter.style.removeProperty('--scanner-opacity');
+    sorter.removeAttribute('data-scanning');
   });
 
   const roast = document.querySelector<HTMLElement>('.roast-scene')!;
+  const drawTrace = watchLazyAsset(roast, motion, async () => {
+    const { createRoastTrace } = await import('./roast-trace');
+    return createRoastTrace(roast);
+  });
   const marks = [...roast.querySelectorAll('.roast-mark')];
   const roastStages = [
     { start: 0, turn: 0, speed: 260, color: '#637A5B', heat: 0.55 },
@@ -120,6 +134,7 @@ export function initScrollScenes(motion: EventTarget) {
     roast.style.setProperty('--roast-heat', String(phase.heat));
     roast.style.setProperty('--roast-remaining', String(1 - progress));
     marks.forEach((mark, i) => mark.toggleAttribute('data-active', i === index));
+    drawTrace(progress);
   }, () => {
     delete roast.dataset.roastStage;
     marks.forEach((mark) => mark.removeAttribute('data-active'));
@@ -128,20 +143,22 @@ export function initScrollScenes(motion: EventTarget) {
 
   const brew = document.querySelector<HTMLElement>('.brew-scene')!;
   const brewSteps = [...brew.querySelectorAll('.brew-steps li')];
-  const brewProperties = ['turn', 'drop', 'beans', 'grounds-x', 'grounds-y', 'powder', 'flow', 'swirl', 'fill'];
+  const brewProperties = ['turn', 'drop', 'beans', 'grounds-x', 'grounds-y', 'powder', 'bed', 'flow', 'swirl', 'fill'];
 
   observeScroll(brew, () => {
     const progress = sceneProgress(brew);
     const grind = clamp(progress / 0.34);
     const transfer = clamp((progress - 0.34) / 0.28);
     const extract = clamp((progress - 0.62) / 0.38);
+    const settled = clamp((transfer - 0.8) / 0.2);
     const values = [
       grind * 420 + 'deg',
       grind * 64 + 'px',
       1 - clamp((grind - 0.75) / 0.25),
       transfer * 242 + 'px',
       (transfer * -52) + 'px',
-      progress >= 0.34 && progress < 0.62 ? 1 : 0,
+      progress >= 0.34 ? 1 - settled : 0,
+      settled,
       Math.min(extract * 5, (1 - extract) * 6, 1),
       -extract * 34,
       clamp((extract - 0.1) / 0.9),
@@ -155,6 +172,11 @@ export function initScrollScenes(motion: EventTarget) {
   });
 
   const serve = document.querySelector<HTMLElement>('.serve-scene')!;
+  const cup = serve.querySelector<SVGSVGElement>('[data-serve-cup]')!;
+  const drawCup = watchLazyAsset(serve.querySelector('.cupping-svg-wrap')!, motion, async () => {
+    const { createServeCup } = await import('./serve-cup');
+    return createServeCup(serve, cup);
+  });
   const serveProperties = ['fill', 'stream', 'steam'];
 
   observeScroll(serve, () => {
@@ -166,6 +188,7 @@ export function initScrollScenes(motion: EventTarget) {
     ];
     serveProperties.forEach((name, index) => serve.style.setProperty('--serve-' + name, String(values[index])));
     serve.toggleAttribute('data-cup-full', progress >= 0.86);
+    drawCup(progress);
   }, () => {
     serveProperties.forEach((name) => serve.style.removeProperty('--serve-' + name));
     serve.removeAttribute('data-cup-full');

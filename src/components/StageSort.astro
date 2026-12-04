@@ -1,4 +1,8 @@
 ---
+import browserIcon from '@phosphor-icons/core/duotone/browser-duotone.svg?raw';
+import codeIcon from '@phosphor-icons/core/duotone/code-duotone.svg?raw';
+import databaseIcon from '@phosphor-icons/core/duotone/database-duotone.svg?raw';
+import DuotoneIcon from './DuotoneIcon.astro';
 import RoughShape from './RoughShape.astro';
 import type { Translation } from '../data/i18n';
 
@@ -25,15 +29,23 @@ const { t } = Astro.props;
 
 
           <rect x="290" y="18" width="100" height="24" rx="6" fill="#261B14" />
-          <circle cx="308" cy="30" r="3" fill="#637A5B" />
+          <circle cx="308" cy="30" r="3" fill="#637A5B" class="scanner-indicator" />
           <circle cx="322" cy="30" r="3" fill="#C47335" />
           <text x="336" y="33" fill="#FAF6F0" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">{t.review4}</text>
 
-          <polygon points="306,42 374,42 396,118 284,118" fill="#637A5B" class="scanner-beam" />
+          <defs>
+            <linearGradient id="sort-scanner-beam" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#637A5B" stop-opacity="0.24" />
+              <stop offset="1" stop-color="#637A5B" />
+            </linearGradient>
+          </defs>
+          <polygon points="306,42 374,42 396,118 284,118" fill="url(#sort-scanner-beam)" class="scanner-beam" />
+          <path d="M285 115h110" stroke="#41633B" stroke-width="2" class="scanner-scanline" />
 
 
           <RoughShape seed={742} source={`<rect x="34" y="118" width="612" height="22" rx="11" fill="#FAF6F0" stroke="#261B14" stroke-width="1.8" data-rough="outline" />`} />
           <line x1="48" y1="129" x2="632" y2="129" stroke="#637A5B" stroke-width="2" class="belt-track" />
+          <path d="M56 139h568l-8 7H64z" fill="#EBE0D2" stroke="#DFD3C3" stroke-width="1.2" />
           <RoughShape seed={743} source={`<circle cx="48" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" data-rough="outline" />`} />
           <circle cx="340" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" />
           <RoughShape seed={744} source={`<circle cx="632" cy="129" r="6" fill="#EBE0D2" stroke="#261B14" stroke-width="1.6" data-rough="outline" />`} />
@@ -74,7 +86,9 @@ const { t } = Astro.props;
       </div>
 
 
-      <div class="lot-grid"><article class="lot-card reveal"><h3>{t.t26}</h3><p>TypeScript · JavaScript · Python · C# · C++</p></article>
-<article class="lot-card reveal"><h3>{t.t27}</h3><p>React · Next.js · Vue · NestJS · tRPC</p></article>
-<article class="lot-card reveal"><h3>{t.t28}</h3><p>PostgreSQL · Prisma · Drizzle · Playwright · xUnit</p></article></div>
+      <div class="lot-grid">
+        <article class="lot-card reveal"><h3><DuotoneIcon source={codeIcon} />{t.t26}</h3><p>TypeScript · JavaScript · Python · C# · C++</p></article>
+        <article class="lot-card reveal"><h3><DuotoneIcon source={browserIcon} />{t.t27}</h3><p>React · Next.js · Vue · NestJS · tRPC</p></article>
+        <article class="lot-card reveal"><h3><DuotoneIcon source={databaseIcon} />{t.t28}</h3><p>PostgreSQL · Prisma · Drizzle · Playwright · xUnit</p></article>
+      </div>
     </section>

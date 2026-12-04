@@ -1,0 +1,6 @@
+---
+interface Props { source: string }
+const { source } = Astro.props;
+---
+
+<span class="asset-icon" aria-hidden="true" set:html={source} />

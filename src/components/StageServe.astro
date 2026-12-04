@@ -16,6 +16,8 @@ const { t } = Astro.props;
             <g transform="translate(26, 22)">
               <RoughShape seed={741} source={`<path d="M16 14 L98 14 L106 154 L8 154 Z" fill="#E5D5C0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="hatch" />`} />
               <line x1="15" y1="30" x2="99" y2="30" stroke="#261B14" stroke-width="1.6" />
+              <path d="M16 34 29 48 24 142 9 154M98 34 85 48 90 142 106 154" stroke="#A68C75" stroke-width="1.4" />
+              <path d="M24 142h66" stroke="#A68C75" stroke-width="1.4" stroke-dasharray="3 3" />
 
               <RoughShape seed={742} source={`<rect x="24" y="54" width="66" height="68" rx="6" fill="#FAF6F0" stroke="#C47335" stroke-width="1.4" data-rough="outline" />`} />
               <circle cx="57" cy="76" r="10" fill="#637A5B" opacity="0.22" stroke="#637A5B" stroke-width="1.4" />
@@ -33,12 +35,15 @@ const { t } = Astro.props;
               <path d="M60 34 Q54 22 62 12" stroke="#C47335" stroke-width="1.8" stroke-linecap="round" class="serve-steam" />
 
 
-              <RoughShape seed={743} source={`<path d="M12 52 L78 52 L72 110 C71 120 63 126 53 126 L37 126 C27 126 19 120 18 110 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="outline" />`} />
+              <g class="serve-cup-static">
+                <RoughShape seed={743} source={`<path d="M12 52 L78 52 L72 110 C71 120 63 126 53 126 L37 126 C27 126 19 120 18 110 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="outline" />`} />
 
-              <g clip-path="url(#serve-cup-interior)"><rect class="serve-liquid" x="12" y="65" width="66" height="59" fill="#75472F" /></g>
-              <RoughShape seed={744} source={`<path d="M77 66 C94 66, 94 98, 74 100" stroke="#261B14" stroke-width="2" stroke-linecap="round" data-rough="outline" />`} />
+                <g clip-path="url(#serve-cup-interior)"><rect class="serve-liquid" x="12" y="65" width="66" height="59" fill="#75472F" /></g>
+                <RoughShape seed={744} source={`<path d="M77 66 C94 66, 94 98, 74 100" stroke="#261B14" stroke-width="2" stroke-linecap="round" data-rough="outline" />`} />
 
-              <line x1="4" y1="129" x2="86" y2="129" stroke="#261B14" stroke-width="2.2" stroke-linecap="round" />
+                <line x1="4" y1="129" x2="86" y2="129" stroke="#261B14" stroke-width="2.2" stroke-linecap="round" />
+              </g>
+              <svg data-serve-cup x="0" y="36" width="105" height="98" viewBox="-50 -43 105 96" aria-hidden="true"></svg>
             </g>
           </svg>
         </div>
