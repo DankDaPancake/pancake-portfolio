@@ -1,0 +1,101 @@
+---
+import { getTranslation } from '../../data/i18n';
+import type { ThemeProps } from '../types';
+import { INTRO_SEEN } from './scripts/intro-controller';
+import { MOTION_STORAGE_KEY } from './scripts/motion-controller';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Masthead from './components/Masthead.astro';
+import OnboardingIntro from './components/OnboardingIntro.astro';
+import StageOrigin from './components/StageOrigin.astro';
+import StageSort from './components/StageSort.astro';
+import StageRoast from './components/StageRoast.astro';
+import StageBrew from './components/StageBrew.astro';
+import StageServe from './components/StageServe.astro';
+import Footer from './components/Footer.astro';
+
+import SketchPaperBackground from './components/SketchPaperBackground.astro';
+import tokens from './styles/tokens.css?url';
+import globalStyles from './styles/global.css?url';
+import scenes from './styles/pipeline-scenes.css?url';
+import responsive from './styles/responsive.css?url';
+import paperStyles from './styles/rough-paper.css?url';
+
+type Props = ThemeProps;
+const { locale, profile, config } = Astro.props;
+const { intro = true, mascot = true, paper = true, rough: roughEnabled = true } = config.features ?? {};
+const rough = roughEnabled ? config.rough : undefined;
+const identity = { ...profile.identity, portrait: config.media?.portrait || profile.identity.portrait };
+const t = getTranslation(locale);
+---
+
+<BaseLayout locale={locale} config={config} bodyId="stage-origin" rough={rough}>
+  <Fragment slot="head">
+    {[tokens, globalStyles, scenes, responsive, paperStyles].map(href => <link rel="stylesheet" href={href} />)}
+  <style is:inline>
+    html[data-intro-pending] { background: var(--theme-browser); }
+    html[data-intro-pending] body > :not([data-onboarding]) { visibility: hidden; }
+  </style>
+  <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, introStorageKey: INTRO_SEEN, introEnabled: intro }}>
+    const root = document.documentElement;
+    try {
+      if (introEnabled && typeof HTMLDialogElement !== 'undefined' &&
+          typeof HTMLDialogElement.prototype.showModal === 'function' &&
+          sessionStorage.getItem(introStorageKey) !== 'true') {
+        root.dataset.introPending = '';
+        window.addEventListener('load', () => {
+          // Restore access if the bundled intro never opened.
+          if (!document.querySelector('[data-onboarding][open]')) delete root.dataset.introPending;
+        }, { once: true });
+      }
+    } catch {
+      // When session storage is blocked, keep the intro available on demand.
+    }
+    try {
+      const choice = localStorage.getItem(motionStorageKey);
+      if (choice === 'true' || choice === 'false') root.dataset.forceMotion = choice;
+    } catch {
+      // Use the system preference when storage is blocked.
+    }
+  </script>
+  </Fragment>
+  {paper && <SketchPaperBackground />}
+  <Masthead t={t} locale={locale} />
+  {intro && <OnboardingIntro t={t} showMascot={mascot} />}
+  <main class="page-container" tabindex="-1">
+    <StageOrigin t={t} locale={locale} identity={identity} highlights={profile.highlights} />
+    <StageSort t={t} locale={locale} skills={profile.skills} />
+    <StageRoast t={t} locale={locale} experience={profile.experience} />
+    <StageBrew t={t} locale={locale} projects={profile.projects} />
+    <StageServe t={t} links={profile.identity.links} showMascot={mascot} />
+    <Footer name={profile.identity.name.en} />
+  </main>
+  <script>
+    import { initIntro } from './scripts/intro-controller';
+    import { initMotion } from './scripts/motion-controller';
+    import { initPipelineScroll } from './scripts/pipeline-scroll';
+    import { initScrollScenes } from './scripts/scroll-scenes';
+
+    initIntro();
+    const motion = initMotion();
+    initPipelineScroll();
+    initScrollScenes(motion);
+    const root = document.documentElement;
+    requestAnimationFrame(() => {
+      if (root.dataset.roughness !== undefined && root.dataset.bowing !== undefined) {
+        const roughness = Number(root.dataset.roughness);
+        const bowing = Number(root.dataset.bowing);
+        void import('./scripts/rough-frames').then(({ initRoughFrames }) => initRoughFrames(roughness, bowing)).catch(() => {});
+      }
+      const paper = document.querySelector<HTMLCanvasElement>('#sketch-paper-bg');
+      if (paper && getComputedStyle(paper).display !== 'none') {
+        void import('./scripts/sketch-paper').then(({ initSketchPaper }) => initSketchPaper(paper)).catch(() => {});
+      }
+    });
+    if ('IntersectionObserver' in window) {
+      const mascots = new IntersectionObserver(entries => {
+        for (const entry of entries) entry.target.toggleAttribute('data-mascot-visible', entry.isIntersecting);
+      });
+      document.querySelectorAll('[data-pancake-mascot]').forEach(mascot => mascots.observe(mascot));
+    }
+  </script>
+</BaseLayout>

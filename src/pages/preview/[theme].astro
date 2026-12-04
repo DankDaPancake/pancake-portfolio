@@ -1,0 +1,14 @@
+---
+import { profile } from '../../data/site';
+import { getTheme, themeIds } from '../../themes/registry';
+import type { ThemeId } from '../../themes/types';
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return themeIds.map(theme => ({ params: { theme } }));
+}
+
+const { Component, config } = await getTheme(Astro.params.theme as ThemeId);
+---
+
+<Component locale="en" profile={profile} config={config} />

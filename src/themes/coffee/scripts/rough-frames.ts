@@ -12,7 +12,7 @@ function roundedFrame(w: number, h: number, inset: number, top: number, bottom: 
     + `A${b} ${b} 0 0 1 ${inset} ${floor - b}V${inset + r}A${r} ${r} 0 0 1 ${inset + r} ${inset}Z`;
 }
 
-export function initRoughFrames() {
+export function initRoughFrames(roughness: number, bowing: number) {
   if (!('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   const frames = new WeakMap<HTMLElement, SVGSVGElement>();
   const nearby = new Set<HTMLElement>();
@@ -34,10 +34,10 @@ export function initRoughFrames() {
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('viewBox', viewBox);
     const pencil = rough.svg(svg);
-    const ink = { seed, roughness: 0.95, bowing: 1.1, stroke: '#6D5241', strokeWidth: 1.15 };
+    const ink = { seed, roughness, bowing, stroke: '#6D5241', strokeWidth: 1.15 };
     if (kind === 'divider') {
       svg.replaceChildren(pencil.line(2, height - 2, width - 2, height - 2, {
-        ...ink, roughness: 1.25, stroke: '#AB9684', strokeWidth: 0.85,
+        ...ink, roughness: roughness * (1.25 / 0.95), stroke: '#AB9684', strokeWidth: 0.85,
       }));
     } else if (kind === 'arch') {
       const radius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius);
@@ -49,7 +49,7 @@ export function initRoughFrames() {
       const radius = Number.parseFloat(getComputedStyle(element).borderTopLeftRadius) || 5;
       const pill = kind === 'pill' || kind === 'button';
       svg.replaceChildren(pencil.path(roundedFrame(width, height, 2, radius, radius), {
-        ...ink, roughness: pill ? 0.72 : ink.roughness, strokeWidth: pill ? 0.9 : ink.strokeWidth,
+        ...ink, roughness: pill ? roughness * (0.72 / 0.95) : roughness, strokeWidth: pill ? 0.9 : ink.strokeWidth,
       }));
     }
     if (!previous) {

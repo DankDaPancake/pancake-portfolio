@@ -1,5 +1,7 @@
 ---
-import Portfolio from '../../components/Portfolio.astro';
+import { profile, siteSettings } from '../../data/site';
+import { getTheme } from '../../themes/registry';
+const { Component, config } = await getTheme(siteSettings.activeTheme);
 ---
 
-<Portfolio locale="vi" />
+<Component locale="vi" profile={profile} config={config} />

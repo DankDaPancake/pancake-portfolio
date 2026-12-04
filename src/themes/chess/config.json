@@ -1,0 +1,24 @@
+{
+  "colors": {
+    "bg": "#F5F2EB",
+    "surface": "#E9E2D4",
+    "ink": "#2C3639",
+    "muted": "#565A56",
+    "accent": "#A27B5C"
+  },
+  "typography": {
+    "display": "Georgia, serif",
+    "body": "system-ui, sans-serif",
+    "mono": "ui-monospace, monospace",
+    "googleFontsUrl": ""
+  },
+  "media": {},
+  "features": {},
+  "stages": {
+    "opening": { "en": "Opening", "vi": "Khai cuộc" },
+    "development": { "en": "Development", "vi": "Phát triển quân" },
+    "middlegame": { "en": "Middlegame", "vi": "Trung cuộc" },
+    "endgame": { "en": "Endgame", "vi": "Tàn cuộc" },
+    "checkmate": { "en": "Checkmate", "vi": "Chiếu hết" }
+  }
+}

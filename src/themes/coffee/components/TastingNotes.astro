@@ -1,16 +1,15 @@
 ---
-import type { Translation } from '../data/i18n';
+import type { Translation } from '../../../data/i18n';
+import type { Locale, ProfileData } from '../../types';
 
-interface Props { t: Translation }
-const { t } = Astro.props;
+interface Props { t: Translation; locale: Locale; highlights: ProfileData['highlights'] }
+const { t, locale, highlights } = Astro.props;
 ---
 
 <aside class="profile-tasting-notes" aria-labelledby="tasting-notes-title" data-rough-frame="card" data-rough-seed="103">
   <h2 id="tasting-notes-title">{t.tastingNotesTitle}</h2>
   <ul>
-    <li>{t.tastingNotesAlgorithms}</li>
-    <li>{t.tastingNotesWeb}</li>
-    <li>{t.tastingNotesMotion}</li>
+    {highlights.map(note => <li>{note[locale]}</li>)}
   </ul>
 </aside>
 

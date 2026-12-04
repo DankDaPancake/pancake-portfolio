@@ -1,0 +1,259 @@
+{
+  "batchNumber": "#2026",
+  "copy": {
+    "mascotGreetingLabel": {
+      "en": "Say hello to Pancake",
+      "vi": "Chào Pancake"
+    },
+    "mascotGreetingMessage": {
+      "en": "Thanks for stopping by!",
+      "vi": "Cảm ơn bạn đã ghé chơi!"
+    },
+    "tastingNotesTitle": {
+      "en": "Tasting notes",
+      "vi": "Ghi chú hương vị"
+    },
+    "introWelcome": {
+      "en": "Welcome to my portfolio. Let me pour you a cup of coffee.",
+      "vi": "Chào mừng đến với portfolio của tôi, để tôi mời bạn một ly cà phê nhé"
+    },
+    "introContinue": {
+      "en": "Enter portfolio",
+      "vi": "Vào portfolio"
+    },
+    "introHint": {
+      "en": "Click anywhere or press Space or Enter to continue.",
+      "vi": "Click bất kỳ đâu hoặc nhấn Space hoặc Enter để tiếp tục."
+    },
+    "introReplay": {
+      "en": "Replay intro",
+      "vi": "Xem lại Intro"
+    },
+    "motionToggle": {
+      "en": "Motion",
+      "vi": "Hiệu ứng"
+    },
+    "motionFull": {
+      "en": "Full motion",
+      "vi": "Đầy đủ hiệu ứng"
+    },
+    "t0": {
+      "en": "Language",
+      "vi": "Ngôn ngữ"
+    },
+    "t1": {
+      "en": "00 Origin",
+      "vi": "00 Khởi đầu"
+    },
+    "t2": {
+      "en": "01 Sort",
+      "vi": "01 Kỹ năng"
+    },
+    "t3": {
+      "en": "02 Roast",
+      "vi": "02 Kinh nghiệm"
+    },
+    "t4": {
+      "en": "03 Brew",
+      "vi": "03 Dự án"
+    },
+    "t5": {
+      "en": "04 Serve",
+      "vi": "04 Liên hệ"
+    },
+    "t6": {
+      "en": "Production Pipeline Stages",
+      "vi": "Các mục portfolio"
+    },
+    "t7": {
+      "en": "Scroll Progress Pipeline",
+      "vi": "Tiến trình đọc"
+    },
+    "t8": {
+      "en": "STAGE 00 — ORIGIN & HEAD ROASTER",
+      "vi": "CHẶNG 00 — GIỚI THIỆU"
+    },
+    "t9": {
+      "en": "STAGE 01 — HARVEST & SORTING",
+      "vi": "CHẶNG 01 — KỸ NĂNG"
+    },
+    "t10": {
+      "en": "STAGE 02 — THE ROASTING DRUM",
+      "vi": "CHẶNG 02 — KINH NGHIỆM"
+    },
+    "t11": {
+      "en": "STAGE 03 — GRIND & EXTRACTION LINE",
+      "vi": "CHẶNG 03 — DỰ ÁN"
+    },
+    "t12": {
+      "en": "STAGE 04 — PACKAGING & CUPPING ROOM",
+      "vi": "CHẶNG 04 — LIÊN HỆ"
+    },
+    "t14": {
+      "en": "Green Bean Lots & Foundations",
+      "vi": "Nền tảng kỹ thuật"
+    },
+    "t15": {
+      "en": "Roast Profile & Experience Log",
+      "vi": "Kinh nghiệm và học vấn"
+    },
+    "t16": {
+      "en": "Signature Extractions",
+      "vi": "Dự án nổi bật"
+    },
+    "t17": {
+      "en": "Grab a Cup / Start a Conversation",
+      "vi": "Hẹn một buổi cà phê"
+    },
+    "t18": {
+      "en": "Production Flow: Green Bean → Final Pour",
+      "vi": "Quy trình: Từ hạt xanh đến ly cà phê"
+    },
+    "t19": {
+      "en": "FIG. 01 — GREEN BEAN OPTICAL SORTING LINE",
+      "vi": "Dây chuyền phân loại hạt cà phê"
+    },
+    "t20": {
+      "en": "FIG. 02 — CRAFT DRUM ROASTER & TEMPERATURE TELEMETRY",
+      "vi": "Máy rang và biểu đồ nhiệt độ"
+    },
+    "t21": {
+      "en": "FIG. 03 — BURR GRINDING & V60 EXTRACTION",
+      "vi": "Xay hạt và chiết xuất V60"
+    },
+    "t23": {
+      "en": "Languages, frameworks, and tools I use in team projects.",
+      "vi": "Ngôn ngữ, framework và công cụ mình dùng trong các dự án nhóm."
+    },
+    "t24": {
+      "en": "Student development, education, and competitive programming.",
+      "vi": "Phát triển phần mềm trong nhóm sinh viên, học vấn và lập trình thi đấu."
+    },
+    "t25": {
+      "en": "Selected projects in education and delivery coordination.",
+      "vi": "Các dự án tiêu biểu về giáo dục và điều phối giao hàng."
+    },
+    "t38": {
+      "en": "Have a role or a project in mind? I’d love to hear what you’re working on.",
+      "vi": "Bạn đang tuyển dụng hoặc có dự án muốn cộng tác? Mình rất muốn nghe thêm."
+    },
+    "t39": {
+      "en": "Connect on LinkedIn",
+      "vi": "Kết nối trên LinkedIn"
+    },
+    "t40": {
+      "en": "GRADE: SPECIALTY 88+",
+      "vi": "Hạt cà phê đặc sản"
+    },
+    "t41": {
+      "en": "ROAST CURVE: MEDIUM-LIGHT",
+      "vi": "Rang sáng vừa"
+    },
+    "t42": {
+      "en": "TDS: 1.38% · BALANCED",
+      "vi": "Chiết xuất cân bằng"
+    },
+    "t43": {
+      "en": "Drying",
+      "vi": "Sấy"
+    },
+    "t44": {
+      "en": "First Crack",
+      "vi": "Nổ lần đầu"
+    },
+    "t45": {
+      "en": "Development",
+      "vi": "Phát triển"
+    },
+    "review1": {
+      "en": "Mini animated coffee conveyor schematic",
+      "vi": "Sơ đồ băng chuyền cà phê"
+    },
+    "review2": {
+      "en": "Head Roaster portrait placeholder",
+      "vi": "Minh họa chân dung"
+    },
+    "review3": {
+      "en": "Animated coffee sorting conveyor belt",
+      "vi": "Băng chuyền phân loại hạt cà phê"
+    },
+    "review4": {
+      "en": "QC-SCAN",
+      "vi": "KIỂM TRA HẠT"
+    },
+    "review5": {
+      "en": "Craft coffee roaster drum and roast temperature curve",
+      "vi": "Máy rang cà phê và biểu đồ nhiệt độ"
+    },
+    "review6": {
+      "en": "DRUM ROASTER // 60 RPM",
+      "vi": "MÁY RANG // 60 RPM"
+    },
+    "review7": {
+      "en": "Burr grinder gears and V60 pour-over extraction",
+      "vi": "Máy xay và phễu pha V60"
+    },
+    "review8": {
+      "en": "BURR GRINDER // 600μm",
+      "vi": "MÁY XAY // 600μm"
+    },
+    "review9": {
+      "en": "Steaming ceramic cup next to a kraft coffee bag",
+      "vi": "Tách cà phê nóng cạnh túi giấy"
+    },
+    "review10": {
+      "en": "BATCH",
+      "vi": "MẺ"
+    },
+    "brewGrind": {
+      "en": "Grind the beans",
+      "vi": "Xay hạt"
+    },
+    "brewTransfer": {
+      "en": "Transfer the grounds",
+      "vi": "Chuyển bột vào phễu"
+    },
+    "brewExtract": {
+      "en": "Extract into the carafe",
+      "vi": "Chiết xuất vào bình"
+    },
+    "profileProjects": {
+      "en": "View projects",
+      "vi": "Xem dự án"
+    },
+    "profileContact": {
+      "en": "Get in touch",
+      "vi": "Liên hệ"
+    }
+  },
+  "colors": {
+    "bg": "#FAF6F0",
+    "surface": "#F2EAE0",
+    "surface-deep": "#EBE0D2",
+    "ink": "#261B14",
+    "muted": "#665448",
+    "accent": "#C47335",
+    "accent-dark": "#8A451D",
+    "sage": "#637A5B",
+    "sage-soft": "rgba(99, 122, 91, 0.14)",
+    "border": "#DFD3C3",
+    "browser": "#F6F1E7"
+  },
+  "typography": {
+    "display": "'Fraunces', Georgia, serif",
+    "body": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  },
+  "media": {},
+  "features": {
+    "rough": true,
+    "paper": true,
+    "intro": true,
+    "mascot": true
+  },
+  "rough": {
+    "roughness": 0.95,
+    "bowing": 1.1
+  }
+}

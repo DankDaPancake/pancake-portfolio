@@ -1,10 +1,13 @@
 ---
 import RoughShape from './RoughShape.astro';
 import PancakeGreeting from './PancakeGreeting.astro';
-import type { Translation } from '../data/i18n';
+import coffee from '../config.json';
+import { resolveMediaUrl } from '../../../data/media';
+import type { ProfileData } from '../../types';
+import type { Translation } from '../../../data/i18n';
 
-interface Props { t: Translation }
-const { t } = Astro.props;
+interface Props { t: Translation; links: ProfileData['identity']['links']; showMascot: boolean }
+const { t, links, showMascot } = Astro.props;
 ---
 
 <section id="stage-serve" class="pipeline-section" style="border-bottom: none;"><span class="legacy-anchor" id="serve" aria-hidden="true"></span><span class="legacy-anchor" id="grab-a-coffee" aria-hidden="true"></span>
@@ -23,7 +26,7 @@ const { t } = Astro.props;
               <RoughShape seed={742} source={`<rect x="24" y="54" width="66" height="68" rx="9" fill="#FAF6F0" stroke="#C47335" stroke-width="1.4" data-rough="outline" />`} />
               <circle cx="57" cy="76" r="10" fill="#637A5B" opacity="0.22" stroke="#637A5B" stroke-width="1.4" />
               <text x="57" y="102" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8" font-weight="500">{t.review10}</text>
-              <text x="57" y="113" text-anchor="middle" fill="#C47335" font-family="JetBrains Mono, monospace" font-size="8">#2026</text>
+              <text x="57" y="113" text-anchor="middle" fill="#C47335" font-family="JetBrains Mono, monospace" font-size="8">{coffee.batchNumber}</text>
             </g>
 
 
@@ -55,8 +58,10 @@ const { t } = Astro.props;
           <h2 class="cupping-title">{t.t17}</h2>
           <p class="cupping-copy">{t.t38}</p>
 
-          <div class="cta-row"><a href="https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/" class="btn-primary">{t.t39}</a><a href="https://github.com/DankDaPancake" class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a></div>
-          <PancakeGreeting t={t} />
+          <div class="cta-row">
+            <a href={links.linkedin} class="btn-primary">{t.t39}</a><a href={links.github} class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a>{links.cv && <a class="btn-secondary" href={resolveMediaUrl(links.cv)}>CV</a>}
+          </div>
+          {showMascot && <PancakeGreeting t={t} />}
         </div>
 
       </div>
