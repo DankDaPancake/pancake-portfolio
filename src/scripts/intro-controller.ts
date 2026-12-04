@@ -1,4 +1,4 @@
-const INTRO_SEEN = 'pancake_intro_seen';
+export const INTRO_SEEN = 'pancake_intro_seen';
 
 function dismissalKey(event: KeyboardEvent) {
   if (event.key === ' ' || event.code === 'Space') return 'Space';
@@ -29,6 +29,7 @@ export function initIntro() {
       // Closing and replay still work if the browser blocks storage.
     }
     dialog.close();
+    delete document.documentElement.dataset.introPending;
     returnFocus.focus({ preventScroll: true });
   };
 
@@ -60,9 +61,5 @@ export function initIntro() {
   });
   replay.hidden = false;
 
-  try {
-    if (sessionStorage.getItem(INTRO_SEEN) !== 'true') show();
-  } catch {
-    // Keep the intro available on demand without forcing it on every page.
-  }
+  if (document.documentElement.hasAttribute('data-intro-pending')) show();
 }
