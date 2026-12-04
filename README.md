@@ -4,7 +4,7 @@ The portfolio is a bilingual static site built with Astro. Install dependencies 
 
 - `npm run dev` starts the development server.
 - `npm run build` generates the production site in `dist/`.
-- `npm run preview` serves the production build locally.
+- `npm run preview` serves the production build locally after `npm run build`.
 
 Open `/pancake-portfolio/` for English and `/pancake-portfolio/vi/` for Vietnamese on either local server.
 
@@ -21,6 +21,6 @@ To use a profile photo, add `src/assets/portrait.jpg`. Astro displays it in the 
 
 ## Release
 
-Open a pull request into `master` for each change. GitHub Actions checks that both localized pages build, and merging into `master` publishes `dist/` to GitHub Pages.
+Before opening a pull request into `master`, run `npm run build` and verify both languages in `npm run preview`. GitHub Actions checks for `dist/index.html` and `dist/vi/index.html`. Merging into `master` publishes the generated `dist/` directory to GitHub Pages.
 
 `RoughShape.astro` uses Rough.js to generate illustration outlines at build time.
