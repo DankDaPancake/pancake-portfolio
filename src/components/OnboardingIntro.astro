@@ -1,5 +1,6 @@
 ---
 import type { Translation } from '../data/i18n';
+import PancakeMascot from './PancakeMascot.astro';
 
 interface Props { t: Translation }
 const { t } = Astro.props;
@@ -7,6 +8,7 @@ const { t } = Astro.props;
 
 <dialog class="onboarding-intro" data-onboarding aria-labelledby="intro-title" aria-describedby="intro-hint">
   <div class="intro-content">
+    <div class="intro-illustration">
     <svg class="intro-art" viewBox="0 0 368 282" fill="none" aria-hidden="true">
       <defs>
         <clipPath id="intro-cup-interior">
@@ -35,6 +37,8 @@ const { t } = Astro.props;
         <path d="M208 115c0-11 11-14 10-25-1-7-6-10-5-18" />
       </g>
     </svg>
+      <PancakeMascot mood="welcome" />
+    </div>
     <h2 id="intro-title">{t.introWelcome}</h2>
     <button type="button" class="btn-primary" data-intro-continue autofocus>{t.introContinue}</button>
     <p id="intro-hint">{t.introHint}</p>
@@ -89,6 +93,8 @@ const { t } = Astro.props;
   }
 
   .intro-art { display: block; width: min(76vw, 46vh, 340px); height: auto; }
+  .intro-illustration { position: relative; }
+  .intro-illustration :global(.pancake-mascot) { position: absolute; right: -5%; bottom: 5%; width: 29%; }
 
   h2 {
     max-width: 25ch;
