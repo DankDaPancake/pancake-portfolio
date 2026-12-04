@@ -1,0 +1,19 @@
+<canvas id="sketch-paper-bg" aria-hidden="true"></canvas>
+
+<style>
+  #sketch-paper-bg { display: none; }
+
+  @media screen and (forced-colors: none) {
+    :global(body) { isolation: isolate; }
+    #sketch-paper-bg {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+  }
+</style>

@@ -20,7 +20,7 @@ const { t } = Astro.props;
               <path d="M16 34 29 48 24 142 9 154M98 34 85 48 90 142 106 154" stroke="#A68C75" stroke-width="1.4" />
               <path d="M24 142h66" stroke="#A68C75" stroke-width="1.4" stroke-dasharray="3 3" />
 
-              <RoughShape seed={742} source={`<rect x="24" y="54" width="66" height="68" rx="6" fill="#FAF6F0" stroke="#C47335" stroke-width="1.4" data-rough="outline" />`} />
+              <RoughShape seed={742} source={`<rect x="24" y="54" width="66" height="68" rx="9" fill="#FAF6F0" stroke="#C47335" stroke-width="1.4" data-rough="outline" />`} />
               <circle cx="57" cy="76" r="10" fill="#637A5B" opacity="0.22" stroke="#637A5B" stroke-width="1.4" />
               <text x="57" y="102" text-anchor="middle" fill="#261B14" font-family="JetBrains Mono, monospace" font-size="8" font-weight="500">{t.review10}</text>
               <text x="57" y="113" text-anchor="middle" fill="#C47335" font-family="JetBrains Mono, monospace" font-size="8">#2026</text>
@@ -55,7 +55,7 @@ const { t } = Astro.props;
           <h2 class="cupping-title">{t.t17}</h2>
           <p class="cupping-copy">{t.t38}</p>
 
-          <div class="cta-row"><a href="https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/" class="btn-primary">{t.t39}</a><a href="https://github.com/DankDaPancake" class="btn-secondary">GitHub</a></div>
+          <div class="cta-row"><a href="https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/" class="btn-primary">{t.t39}</a><a href="https://github.com/DankDaPancake" class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a></div>
           <PancakeMascot mood="cheers" />
         </div>
 

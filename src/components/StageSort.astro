@@ -10,11 +10,11 @@ interface Props { t: Translation }
 const { t } = Astro.props;
 ---
 
-<section id="stage-sort" class="pipeline-section"><span class="legacy-anchor" id="grind" aria-hidden="true"></span><span class="legacy-anchor" id="house-blend" aria-hidden="true"></span>
+<section id="stage-sort" class="pipeline-section" data-rough-frame="divider" data-rough-seed="201"><span class="legacy-anchor" id="grind" aria-hidden="true"></span><span class="legacy-anchor" id="house-blend" aria-hidden="true"></span>
       <div class="section-head-row reveal">
         <div>
           <span class="section-eyebrow sage">{t.t9}</span>
-          <h2 class="section-title">{t.t14}</h2>
+          <h2 class="section-title" data-rough-frame="divider" data-rough-seed="205">{t.t14}</h2>
           <p class="section-lead">{t.t23}</p>
         </div>
 
@@ -29,6 +29,7 @@ const { t } = Astro.props;
 
 
           <rect x="279" y="18" width="122" height="24" rx="6" fill="#261B14" />
+          <RoughShape seed={745} source={`<rect x="280" y="19" width="120" height="22" rx="6" fill="none" stroke="#8A6A56" stroke-width="1.1" data-rough="outline" />`} />
           <circle cx="293" cy="30" r="3" fill="#637A5B" class="scanner-indicator" />
           <circle cx="305" cy="30" r="3" fill="#C47335" />
           <text x="354" y="33" text-anchor="middle" fill="#FAF6F0" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1">{t.review4}</text>
@@ -87,8 +88,8 @@ const { t } = Astro.props;
 
 
       <div class="lot-grid">
-        <article class="lot-card reveal"><h3><DuotoneIcon source={codeIcon} />{t.t26}</h3><p>TypeScript · JavaScript · Python · C# · C++</p></article>
-        <article class="lot-card reveal"><h3><DuotoneIcon source={browserIcon} />{t.t27}</h3><p>React · Next.js · Vue · NestJS · tRPC</p></article>
-        <article class="lot-card reveal"><h3><DuotoneIcon source={databaseIcon} />{t.t28}</h3><p>PostgreSQL · Prisma · Drizzle · Playwright · xUnit</p></article>
+        <article class="lot-card reveal" data-rough-frame="card" data-rough-seed="202"><h3><DuotoneIcon source={codeIcon} />{t.t26}</h3><p>TypeScript · JavaScript · Python · C# · C++</p></article>
+        <article class="lot-card reveal" data-rough-frame="card" data-rough-seed="203"><h3><DuotoneIcon source={browserIcon} />{t.t27}</h3><p>React · Next.js · Vue · NestJS · tRPC</p></article>
+        <article class="lot-card reveal" data-rough-frame="card" data-rough-seed="204"><h3><DuotoneIcon source={databaseIcon} />{t.t28}</h3><p>PostgreSQL · Prisma · Drizzle · Playwright · xUnit</p></article>
       </div>
     </section>

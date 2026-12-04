@@ -1,0 +1,25 @@
+@media screen and (forced-colors: none) {
+  body { background-image: linear-gradient(145deg, #faf6f0, #f6f1e7); }
+
+  [data-rough-frame].rough-ready { position: relative; border-color: transparent; }
+  [data-rough-frame="arch"].rough-ready > .portrait-viewport { border-color: transparent; }
+  .section-title[data-rough-frame="divider"] { width: fit-content; padding-bottom: 5px; }
+
+  .rough-frame-layer {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  [data-rough-frame="card"]:is(:hover, :focus-within) > .rough-frame-layer path {
+    stroke: var(--accent-caramel);
+  }
+}
+
+@media print, (forced-colors: active) {
+  .rough-frame-layer { display: none; }
+}
