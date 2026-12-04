@@ -1,4 +1,12 @@
 {
+  "mascotGreetingLabel": {
+    "en": "Say hello to Pancake",
+    "vi": "Chào Pancake"
+  },
+  "mascotGreetingMessage": {
+    "en": "Thanks for stopping by!",
+    "vi": "Cảm ơn bạn đã ghé chơi!"
+  },
   "tastingNotesTitle": {
     "en": "Tasting notes",
     "vi": "Ghi chú hương vị"

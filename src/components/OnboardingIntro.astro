@@ -61,7 +61,7 @@ const { t } = Astro.props;
     max-height: none;
     margin: 0;
     border: 0;
-    background: var(--bg-cream);
+    background: #F6F1E7;
     color: var(--ink-espresso);
     opacity: 0;
     overscroll-behavior: contain;
@@ -69,12 +69,8 @@ const { t } = Astro.props;
       overlay var(--intro-fade) allow-discrete;
   }
 
-  .onboarding-intro[open] { opacity: 1; }
+  .onboarding-intro[open] { opacity: 1; transition: none; }
   .onboarding-intro:not([open]) { pointer-events: none; }
-
-  @starting-style {
-    .onboarding-intro[open] { opacity: 0; }
-  }
 
   :global(:root[data-force-motion="false"]) .onboarding-intro { --intro-fade: 0ms; }
   @media (prefers-reduced-motion: reduce) {
