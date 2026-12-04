@@ -225,5 +225,35 @@
       "en": "Get in touch",
       "vi": "Liên hệ"
     }
+  },
+  "colors": {
+    "bg": "#FAF6F0",
+    "surface": "#F2EAE0",
+    "surface-deep": "#EBE0D2",
+    "ink": "#261B14",
+    "muted": "#665448",
+    "accent": "#C47335",
+    "accent-dark": "#8A451D",
+    "sage": "#637A5B",
+    "sage-soft": "rgba(99, 122, 91, 0.14)",
+    "border": "#DFD3C3",
+    "browser": "#F6F1E7"
+  },
+  "typography": {
+    "display": "'Fraunces', Georgia, serif",
+    "body": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  },
+  "media": {},
+  "features": {
+    "rough": true,
+    "paper": true,
+    "intro": true,
+    "mascot": true
+  },
+  "rough": {
+    "roughness": 0.95,
+    "bowing": 1.1
   }
 }

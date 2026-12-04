@@ -4,8 +4,8 @@ import stackIcon from '@phosphor-icons/core/duotone/stack-duotone.svg?raw';
 import DuotoneIcon from './DuotoneIcon.astro';
 import ProjectInk from './ProjectInk.astro';
 import RoughShape from './RoughShape.astro';
-import type { Translation } from '../data/i18n';
-import type { Locale, ProfileData } from '../themes/types';
+import type { Translation } from '../../../data/i18n';
+import type { Locale, ProfileData } from '../../types';
 
 interface Props { t: Translation; locale: Locale; projects: ProfileData['projects'] }
 const { t, locale, projects } = Astro.props;

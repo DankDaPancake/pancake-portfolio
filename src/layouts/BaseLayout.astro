@@ -1,22 +1,25 @@
 ---
-import '../styles/tokens.css';
-import '../styles/global.css';
-import '../styles/pipeline-scenes.css';
-import '../styles/responsive.css';
-import '../styles/rough-paper.css';
-import SketchPaperBackground from '../components/SketchPaperBackground.astro';
-import type { Locale } from '../data/i18n';
 import { siteSettings } from '../data/site';
-import { INTRO_SEEN } from '../scripts/intro-controller';
-import { MOTION_STORAGE_KEY } from '../scripts/motion-controller';
+import type { BaseThemeConfig, Locale } from '../themes/types';
 
-interface Props { locale: Locale }
-const { locale } = Astro.props;
-const favicon = import.meta.env.BASE_URL + siteSettings.favicon.replace(/^\//, '');
+interface Props {
+  locale: Locale;
+  config: BaseThemeConfig;
+  bodyId?: string;
+  rough?: BaseThemeConfig['rough'];
+}
+const { locale, config, bodyId, rough } = Astro.props;
+const favicon = import.meta.env.BASE_URL + (config.media.favicon || siteSettings.favicon).replace(/^\//, '');
+const tokens = {
+  ...Object.fromEntries(Object.entries(config.colors).map(([name, value]) => [`--theme-${name}`, value])),
+  '--theme-font-display': config.typography.display,
+  '--theme-font-body': config.typography.body,
+  '--theme-font-mono': config.typography.mono,
+};
 ---
 
 <!DOCTYPE html>
-<html lang={locale}>
+<html lang={locale} style={tokens} data-roughness={rough?.roughness} data-bowing={rough?.bowing}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,69 +28,17 @@ const favicon = import.meta.env.BASE_URL + siteSettings.favicon.replace(/^\//, '
   <link rel="icon" type={favicon.endsWith('.svg') ? 'image/svg+xml' : undefined} href={favicon} />
   <link rel="icon" type="image/png" sizes="32x32" href={import.meta.env.BASE_URL + 'favicon-32x32.png'} />
   <link rel="apple-touch-icon" sizes="180x180" href={import.meta.env.BASE_URL + 'apple-touch-icon.png'} />
-  <meta name="theme-color" content="#F6F1E7" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-
-  <style is:inline>
-    html[data-intro-pending] { background: #F6F1E7; }
-    html[data-intro-pending] body > :not([data-onboarding]) { visibility: hidden; }
-  </style>
-  <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, introStorageKey: INTRO_SEEN }}>
-    const root = document.documentElement;
-    try {
-      if (typeof HTMLDialogElement !== 'undefined' &&
-          typeof HTMLDialogElement.prototype.showModal === 'function' &&
-          sessionStorage.getItem(introStorageKey) !== 'true') {
-        root.dataset.introPending = '';
-        window.addEventListener('load', () => {
-          // Restore access if the bundled intro never opened.
-          if (!document.querySelector('[data-onboarding][open]')) delete root.dataset.introPending;
-        }, { once: true });
-      }
-    } catch {
-      // When session storage is blocked, keep the intro available on demand.
-    }
-    try {
-      const choice = localStorage.getItem(motionStorageKey);
-      if (choice === 'true' || choice === 'false') root.dataset.forceMotion = choice;
-    } catch {
-      // Use the system preference when storage is blocked.
-    }
-  </script>
+  <meta name="theme-color" content={config.colors.browser ?? config.colors.bg} />
+  {config.typography.googleFontsUrl && (
+    <>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href={config.typography.googleFontsUrl} rel="stylesheet" />
+    </>
+  )}
+  <slot name="head" />
 </head>
-<body id="stage-origin">
-  <SketchPaperBackground />
+<body id={bodyId}>
   <slot />
-
-  <script>
-    import { initIntro } from '../scripts/intro-controller';
-    import { initMotion } from '../scripts/motion-controller';
-    import { initPipelineScroll } from '../scripts/pipeline-scroll';
-    import { initScrollScenes } from '../scripts/scroll-scenes';
-
-    initIntro();
-    const motion = initMotion();
-    initPipelineScroll();
-    initScrollScenes(motion);
-    requestAnimationFrame(() => {
-      void import('../scripts/rough-frames').then(({ initRoughFrames }) => initRoughFrames()).catch(() => {});
-      const paper = document.querySelector<HTMLCanvasElement>('#sketch-paper-bg');
-      if (paper && getComputedStyle(paper).display !== 'none') {
-        void import('../scripts/sketch-paper').then(({ initSketchPaper }) => initSketchPaper(paper)).catch(() => {});
-      }
-    });
-    if ('IntersectionObserver' in window) {
-      const mascots = new IntersectionObserver(entries => {
-        for (const entry of entries) entry.target.toggleAttribute('data-mascot-visible', entry.isIntersecting);
-      });
-      document.querySelectorAll('[data-pancake-mascot]').forEach(mascot => mascots.observe(mascot));
-    }
-  </script>
 </body>
 </html>

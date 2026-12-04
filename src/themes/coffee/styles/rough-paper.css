@@ -1,5 +1,5 @@
 @media screen and (forced-colors: none) {
-  body { background-image: linear-gradient(145deg, #faf6f0, #f6f1e7); }
+  body { background-image: linear-gradient(145deg, var(--theme-bg), var(--theme-browser)); }
 
   [data-rough-frame].rough-ready { position: relative; border-color: transparent; }
   [data-rough-frame="arch"].rough-ready > .portrait-viewport { border-color: transparent; }

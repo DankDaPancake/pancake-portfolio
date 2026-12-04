@@ -4,8 +4,8 @@ import codeIcon from '@phosphor-icons/core/duotone/code-duotone.svg?raw';
 import databaseIcon from '@phosphor-icons/core/duotone/database-duotone.svg?raw';
 import DuotoneIcon from './DuotoneIcon.astro';
 import RoughShape from './RoughShape.astro';
-import type { Translation } from '../data/i18n';
-import type { Locale, ProfileData } from '../themes/types';
+import type { Translation } from '../../../data/i18n';
+import type { Locale, ProfileData } from '../../types';
 
 interface Props { t: Translation; locale: Locale; skills: ProfileData['skills'] }
 const { t, locale, skills } = Astro.props;

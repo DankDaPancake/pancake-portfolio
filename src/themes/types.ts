@@ -38,4 +38,11 @@ export interface BaseThemeConfig {
   typography: { display: string; body: string; mono: string; googleFontsUrl: string };
   media: Record<string, string>;
   features: Record<string, boolean>;
+  rough?: { roughness: number; bowing: number };
+}
+
+export interface ThemeProps {
+  profile: ProfileData;
+  config: BaseThemeConfig;
+  locale: Locale;
 }

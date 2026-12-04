@@ -3,13 +3,13 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import RoughShape from './RoughShape.astro';
 import TastingNotes from './TastingNotes.astro';
-import type { Translation } from '../data/i18n';
-import type { Locale, ProfileData } from '../themes/types';
+import type { Translation } from '../../../data/i18n';
+import type { Locale, ProfileData } from '../../types';
 
 interface Props { t: Translation; locale: Locale; identity: ProfileData['identity']; highlights: ProfileData['highlights'] }
 const { t, locale, identity, highlights } = Astro.props;
-const portraits = import.meta.glob<ImageMetadata>('../assets/portrait.jpg', { eager: true, import: 'default' });
-const portrait = portraits['../assets/portrait.jpg'];
+const portraits = import.meta.glob<ImageMetadata>('../../../assets/portrait.jpg', { eager: true, import: 'default' });
+const portrait = portraits['../../../assets/portrait.jpg'];
 ---
 
 <section id="about-barista" class="hero-grid">

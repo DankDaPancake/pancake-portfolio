@@ -1,12 +1,12 @@
 ---
 import RoughShape from './RoughShape.astro';
 import PancakeGreeting from './PancakeGreeting.astro';
-import coffee from '../themes/coffee/config.json';
-import type { ProfileData } from '../themes/types';
-import type { Translation } from '../data/i18n';
+import coffee from '../config.json';
+import type { ProfileData } from '../../types';
+import type { Translation } from '../../../data/i18n';
 
-interface Props { t: Translation; links: ProfileData['identity']['links'] }
-const { t, links } = Astro.props;
+interface Props { t: Translation; links: ProfileData['identity']['links']; showMascot: boolean }
+const { t, links, showMascot } = Astro.props;
 ---
 
 <section id="stage-serve" class="pipeline-section" style="border-bottom: none;"><span class="legacy-anchor" id="serve" aria-hidden="true"></span><span class="legacy-anchor" id="grab-a-coffee" aria-hidden="true"></span>
@@ -58,7 +58,7 @@ const { t, links } = Astro.props;
           <p class="cupping-copy">{t.t38}</p>
 
           <div class="cta-row"><a href={links.linkedin} class="btn-primary">{t.t39}</a><a href={links.github} class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a></div>
-          <PancakeGreeting t={t} />
+          {showMascot && <PancakeGreeting t={t} />}
         </div>
 
       </div>

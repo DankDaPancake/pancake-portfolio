@@ -1,6 +1,6 @@
 ---
-import type { Translation } from '../data/i18n';
-import type { Locale, ProfileData } from '../themes/types';
+import type { Translation } from '../../../data/i18n';
+import type { Locale, ProfileData } from '../../types';
 
 interface Props { t: Translation; locale: Locale; highlights: ProfileData['highlights'] }
 const { t, locale, highlights } = Astro.props;

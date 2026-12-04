@@ -12,11 +12,12 @@ Local builds default to `https://dankdapancake.me` and base path `/`. Production
 
 ## Edit the site
 
-- `src/components/Portfolio.astro` sets the section order, and `src/layouts/BaseLayout.astro` provides the document metadata and scroll behavior.
-- `src/components/` holds the masthead, five stages, and footer.
+- `src/themes/registry.ts` selects the theme. `src/layouts/BaseLayout.astro` provides document metadata and theme tokens.
+- `src/themes/coffee/` holds Coffee components, styles and scroll behavior. `src/themes/chess/` contains the Chess layout.
 - `src/data/profile.json` holds shared English and Vietnamese profile content. Coffee-specific copy lives in `src/themes/coffee/config.json`.
 - `src/data/site-settings.json` holds site-wide metadata and the theme preference.
-- `src/styles/` contains the design tokens, layouts, scene animations, and responsive, print, and reduced-motion rules.
+
+With `npm run dev`, open `/preview/coffee/` and `/preview/chess/` to compare themes without changing the active theme. These previews are available in dev builds only.
 
 The Motion button saves the visitor's choice across both languages. With the system's reduced-motion setting and no saved choice, scroll-controlled scenes stay active and looping effects stop.
 

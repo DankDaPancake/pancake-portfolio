@@ -1,9 +1,9 @@
 ---
-import type { Translation } from '../data/i18n';
+import type { Translation } from '../../../data/i18n';
 import PancakeMascot from './PancakeMascot.astro';
 
-interface Props { t: Translation }
-const { t } = Astro.props;
+interface Props { t: Translation; showMascot: boolean }
+const { t, showMascot } = Astro.props;
 ---
 
 <dialog class="onboarding-intro" data-onboarding aria-labelledby="intro-title" aria-describedby="intro-hint">
@@ -37,7 +37,7 @@ const { t } = Astro.props;
         <path d="M208 115c0-11 11-14 10-25-1-7-6-10-5-18" />
       </g>
     </svg>
-      <PancakeMascot mood="welcome" />
+      {showMascot && <PancakeMascot mood="welcome" />}
     </div>
     <h2 id="intro-title">{t.introWelcome}</h2>
     <button type="button" class="btn-primary" data-intro-continue autofocus>{t.introContinue}</button>
@@ -61,7 +61,7 @@ const { t } = Astro.props;
     max-height: none;
     margin: 0;
     border: 0;
-    background: #F6F1E7;
+    background: var(--theme-browser);
     color: var(--ink-espresso);
     opacity: 0;
     overscroll-behavior: contain;

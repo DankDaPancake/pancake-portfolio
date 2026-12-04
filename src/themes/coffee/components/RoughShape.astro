@@ -1,0 +1,14 @@
+---
+import { sketchShape } from '../../../../scripts/rough-svg.mjs';
+import coffee from '../config.json';
+
+interface Props {
+  seed: number;
+  source: string;
+}
+
+const { seed, source } = Astro.props;
+const markup = coffee.features.rough ? sketchShape(source, seed) : source.replace(/ data-rough="[^"]+"/, '');
+---
+
+<Fragment set:html={markup} />

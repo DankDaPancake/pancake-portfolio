@@ -1,7 +1,7 @@
 ---
 import RoughShape from './RoughShape.astro';
-import type { Translation } from '../data/i18n';
-import type { Locale, ProfileData } from '../themes/types';
+import type { Translation } from '../../../data/i18n';
+import type { Locale, ProfileData } from '../../types';
 
 interface Props { t: Translation; locale: Locale; experience: ProfileData['experience'] }
 const { t, locale, experience } = Astro.props;
