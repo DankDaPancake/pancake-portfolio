@@ -1,9 +1,10 @@
 ---
 import RoughShape from './RoughShape.astro';
 import type { Translation } from '../data/i18n';
+import type { Locale, ProfileData } from '../themes/types';
 
-interface Props { t: Translation }
-const { t } = Astro.props;
+interface Props { t: Translation; locale: Locale; experience: ProfileData['experience'] }
+const { t, locale, experience } = Astro.props;
 const roastCurve = 'M42 128 C72 133 95 128 115 118 C143 104 171 88 200 78 C236 66 264 55 292 48 C319 41 351 35 378 33 L390 32';
 ---
 
@@ -96,7 +97,13 @@ const roastCurve = 'M42 128 C72 133 95 128 115 118 C143 104 171 88 200 78 C236 6
       </div>
 
 
-      <div class="roast-log-grid"><article class="roast-batch-card reveal" data-rough-frame="card" data-rough-seed="302"><div class="batch-meta-top">{t.t29}</div><h3>StuDev</h3><p class="batch-desc">{t.t30}</p></article>
-<article class="roast-batch-card reveal" data-rough-frame="card" data-rough-seed="303"><div class="batch-meta-top">{t.t31}</div><h3>VNU-HCM</h3><p class="batch-desc">{t.t32}</p></article>
-<article class="roast-batch-card reveal" data-rough-frame="card" data-rough-seed="304"><div class="batch-meta-top">{t.t33}</div><h3>VOI 2023</h3><p class="batch-desc">{t.t34}</p></article></div>
+      <div class="roast-log-grid">
+        {experience.map((entry, index) => (
+          <article class="roast-batch-card reveal" data-rough-frame="card" data-rough-seed={302 + index}>
+            <div class="batch-meta-top">{entry.period[locale]}</div>
+            <h3>{entry.name}</h3>
+            <p class="batch-desc">{entry.description[locale]}</p>
+          </article>
+        ))}
+      </div>
     </section>

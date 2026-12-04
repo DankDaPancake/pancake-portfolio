@@ -1,6 +1,8 @@
-import translations from './translations.json';
+import coffee from '../themes/coffee/config.json';
+import type { Locale } from '../themes/types';
+export type { Locale } from '../themes/types';
 
-export type Locale = 'en' | 'vi';
+const translations = coffee.copy;
 export type Translation = Record<keyof typeof translations, string>;
 
 export function getTranslation(locale: Locale): Translation {

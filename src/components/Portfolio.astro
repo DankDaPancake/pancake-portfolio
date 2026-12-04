@@ -1,5 +1,6 @@
 ---
 import { getTranslation, type Locale } from '../data/i18n';
+import { profile } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Masthead from './Masthead.astro';
 import OnboardingIntro from './OnboardingIntro.astro';
@@ -19,11 +20,11 @@ const t = getTranslation(locale);
   <Masthead t={t} locale={locale} />
   <OnboardingIntro t={t} />
   <main class="page-container" tabindex="-1">
-    <StageOrigin t={t} />
-    <StageSort t={t} />
-    <StageRoast t={t} />
-    <StageBrew t={t} />
-    <StageServe t={t} />
-    <Footer />
+    <StageOrigin t={t} locale={locale} identity={profile.identity} highlights={profile.highlights} />
+    <StageSort t={t} locale={locale} skills={profile.skills} />
+    <StageRoast t={t} locale={locale} experience={profile.experience} />
+    <StageBrew t={t} locale={locale} projects={profile.projects} />
+    <StageServe t={t} links={profile.identity.links} />
+    <Footer name={profile.identity.name.en} />
   </main>
 </BaseLayout>

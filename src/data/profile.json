@@ -1,0 +1,157 @@
+{
+  "identity": {
+    "name": {
+      "en": "Ly Huynh Minh Dang",
+      "vi": "Lý Huỳnh Minh Đăng"
+    },
+    "role": {
+      "en": "Full-stack developer",
+      "vi": "Lập trình viên full-stack"
+    },
+    "bio": {
+      "en": "I study Information Technology at the University of Science, VNU-HCM. I build web tools for learning and everyday operations, drawing on a background in competitive programming.",
+      "vi": "Mình học Công nghệ thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Từ nền tảng lập trình thi đấu, mình xây công cụ web cho việc học và vận hành."
+    },
+    "portraitAlt": {
+      "en": "Portrait of Ly Huynh Minh Dang",
+      "vi": "Chân dung Lý Huỳnh Minh Đăng"
+    },
+    "portrait": null,
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/",
+      "github": "https://github.com/DankDaPancake",
+      "cv": null
+    }
+  },
+  "highlights": [
+    {
+      "en": "Algorithms",
+      "vi": "Thuật toán"
+    },
+    {
+      "en": "Web tools",
+      "vi": "Công cụ web"
+    },
+    {
+      "en": "Interface motion",
+      "vi": "Chuyển động giao diện"
+    }
+  ],
+  "skills": [
+    {
+      "id": "languages",
+      "label": {
+        "en": "Languages",
+        "vi": "Ngôn ngữ"
+      },
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
+        "C#",
+        "C++"
+      ]
+    },
+    {
+      "id": "web",
+      "label": {
+        "en": "Web & APIs",
+        "vi": "Web và API"
+      },
+      "items": [
+        "React",
+        "Next.js",
+        "Vue",
+        "NestJS",
+        "tRPC"
+      ]
+    },
+    {
+      "id": "data",
+      "label": {
+        "en": "Data & testing",
+        "vi": "Dữ liệu và kiểm thử"
+      },
+      "items": [
+        "PostgreSQL",
+        "Prisma",
+        "Drizzle",
+        "Playwright",
+        "xUnit"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "studev",
+      "name": "StuDev",
+      "period": {
+        "en": "2025–Present",
+        "vi": "2025–nay"
+      },
+      "description": {
+        "en": "Back-end developer and core member. I contribute application features and business logic in a student development team.",
+        "vi": "Lập trình viên back-end và thành viên nòng cốt. Mình phát triển tính năng và xử lý nghiệp vụ trong nhóm sinh viên."
+      }
+    },
+    {
+      "id": "vnu-hcm",
+      "name": "VNU-HCM",
+      "period": {
+        "en": "2024–Present",
+        "vi": "2024–nay"
+      },
+      "description": {
+        "en": "Information Technology, University of Science. I received a full-tuition academic scholarship in the second semester of my first year.",
+        "vi": "Ngành Công nghệ thông tin, Trường Đại học Khoa học Tự nhiên. Mình nhận học bổng toàn phần học phí vào học kỳ hai năm nhất."
+      }
+    },
+    {
+      "id": "voi-2023",
+      "name": "VOI 2023",
+      "period": {
+        "en": "2021–2024",
+        "vi": "2021–2024"
+      },
+      "description": {
+        "en": "I studied Informatics at the High School for the Gifted and reached the national round of the Vietnam Olympiad in Informatics in 2023.",
+        "vi": "Mình học chuyên Tin tại Trường Phổ thông Năng khiếu và vào vòng quốc gia kỳ thi Olympic Tin học Việt Nam năm 2023."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "thinkalgo",
+      "name": "ThinkAlgo",
+      "description": {
+        "en": "ThinkAlgo offers courses in competitive programming and mathematical problem solving. In Labs, I prototyped a Python worker with provider adapters, runtime tests and an end-to-end script.",
+        "vi": "ThinkAlgo tổ chức các khóa lập trình thi đấu và toán tư duy. Trong Labs, mình làm nguyên mẫu worker Python với adapter cho các nhà cung cấp, bài kiểm thử runtime và script end-to-end."
+      },
+      "technologies": [
+        "Python"
+      ],
+      "url": "https://thinkalgo-landing.vercel.app/",
+      "linkLabel": {
+        "en": "Visit ThinkAlgo",
+        "vi": "Xem ThinkAlgo"
+      },
+      "image": null
+    },
+    {
+      "id": "veylo",
+      "name": "Veylo",
+      "description": {
+        "en": "I integrated the dispatcher workspace with our team’s order APIs and handled CSV row errors and conflicting edits. I also added server-side checks for dispatcher roles and assigned hubs.",
+        "vi": "Mình tích hợp giao diện điều phối với API đơn hàng của nhóm, xử lý lỗi theo từng dòng CSV và xung đột chỉnh sửa. Mình cũng thêm kiểm tra vai trò và hub được phân công ở phía máy chủ."
+      },
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL"
+      ],
+      "url": null,
+      "linkLabel": null,
+      "image": null
+    }
+  ]
+}

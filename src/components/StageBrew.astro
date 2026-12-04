@@ -5,9 +5,10 @@ import DuotoneIcon from './DuotoneIcon.astro';
 import ProjectInk from './ProjectInk.astro';
 import RoughShape from './RoughShape.astro';
 import type { Translation } from '../data/i18n';
+import type { Locale, ProfileData } from '../themes/types';
 
-interface Props { t: Translation }
-const { t } = Astro.props;
+interface Props { t: Translation; locale: Locale; projects: ProfileData['projects'] }
+const { t, locale, projects } = Astro.props;
 ---
 
 <section id="stage-brew" class="pipeline-section" data-rough-frame="divider" data-rough-seed="401"><span class="legacy-anchor" id="pour" aria-hidden="true"></span><span class="legacy-anchor" id="signature-brews" aria-hidden="true"></span>
@@ -67,9 +68,12 @@ const { t } = Astro.props;
 
 
       <div class="project-showcase">
-
-
-        <article id="thinkalgo" class="project-card reveal" data-rough-frame="card" data-rough-seed="402"><svg class="project-thumb" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        {projects.map((project, index) => (
+          <article id={project.id} class="project-card reveal" data-rough-frame="card" data-rough-seed={402 + index}>
+            {project.image ? (
+              <img class="project-thumb" src={import.meta.env.BASE_URL + project.image.replace(/^\//, '')} alt="" loading="lazy" />
+            ) : project.id === 'thinkalgo' ? (
+              <svg class="project-thumb" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="320" height="200" fill="#EBE0D2" />
             <RoughShape seed={745} source={`<path d="M24 140 Q90 60 160 110 T296 60" stroke="#C47335" stroke-width="3" fill="none" data-rough="outline" />`} />
             <path d="M24 162 Q90 88 160 132 T296 86" stroke="#261B14" stroke-width="1.5" stroke-dasharray="4 4" fill="none" />
@@ -77,10 +81,9 @@ const { t } = Astro.props;
             <circle cx="160" cy="110" r="10" fill="#C47335" />
             <circle cx="236" cy="84" r="8" fill="#637A5B" />
 
-          </svg><div class="project-body"><h3 class="project-title"><ProjectInk seed={408}>ThinkAlgo</ProjectInk></h3><p class="project-desc">{t.t35}</p><p class="tasting-tag" data-rough-frame="pill" data-rough-seed="405"><DuotoneIcon source={codeIcon} />Python</p><p><a href="https://thinkalgo-landing.vercel.app/">{t.t36}</a></p></div></article>
-
-
-        <article id="veylo" class="project-card reveal" data-rough-frame="card" data-rough-seed="403"><svg class="project-thumb" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          </svg>
+            ) : project.id === 'veylo' ? (
+              <svg class="project-thumb" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <rect width="320" height="200" fill="#EBE0D2" />
             <rect x="34" y="112" width="32" height="58" rx="6" fill="#637A5B" />
             <rect x="82" y="84" width="32" height="86" rx="6" fill="#C47335" />
@@ -89,10 +92,15 @@ const { t } = Astro.props;
             <circle cx="258" cy="108" r="32" fill="#FAF6F0" stroke="#261B14" stroke-width="2" />
             <path d="M258 108 L258 76 A32 32 0 0 1 286 124 Z" fill="#C47335" />
 
-          </svg><div class="project-body"><h3 class="project-title"><ProjectInk seed={409}>Veylo</ProjectInk></h3><p class="project-desc">{t.t37}</p><p class="tasting-tag" data-rough-frame="pill" data-rough-seed="406"><DuotoneIcon source={stackIcon} />Next.js · TypeScript · PostgreSQL</p></div></article>
-
-
-
-
+          </svg>
+            ) : null}
+            <div class="project-body">
+              <h3 class="project-title"><ProjectInk seed={408 + index}>{project.name}</ProjectInk></h3>
+              <p class="project-desc">{project.description[locale]}</p>
+              <p class="tasting-tag" data-rough-frame="pill" data-rough-seed={405 + index}><DuotoneIcon source={project.id === 'thinkalgo' ? codeIcon : stackIcon} />{project.technologies.join(' · ')}</p>
+              {project.url && <p><a href={project.url}>{project.linkLabel?.[locale] ?? project.name}</a></p>}
+            </div>
+          </article>
+        ))}
       </div>
     </section>

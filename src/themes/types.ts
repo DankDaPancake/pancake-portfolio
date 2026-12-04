@@ -1,0 +1,41 @@
+export type Locale = 'en' | 'vi';
+export type LocalizedText = Record<Locale, string>;
+export type ThemeId = 'coffee' | 'chess';
+
+export interface SiteSettings {
+  activeTheme: ThemeId;
+  defaultLocale: Locale;
+  siteTitle: string;
+  favicon: string;
+  metaDescription?: LocalizedText;
+}
+
+export interface ProfileData {
+  identity: {
+    name: LocalizedText;
+    role: LocalizedText;
+    bio: LocalizedText;
+    portraitAlt: LocalizedText;
+    portrait: string | null;
+    links: { linkedin: string; github: string; cv: string | null };
+  };
+  highlights: LocalizedText[];
+  skills: { id: string; label: LocalizedText; items: string[] }[];
+  experience: { id: string; name: string; period: LocalizedText; description: LocalizedText }[];
+  projects: {
+    id: string;
+    name: string;
+    description: LocalizedText;
+    technologies: string[];
+    url: string | null;
+    linkLabel: LocalizedText | null;
+    image: string | null;
+  }[];
+}
+
+export interface BaseThemeConfig {
+  colors: Record<string, string>;
+  typography: { display: string; body: string; mono: string; googleFontsUrl: string };
+  media: Record<string, string>;
+  features: Record<string, boolean>;
+}

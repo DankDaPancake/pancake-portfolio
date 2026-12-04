@@ -4,9 +4,10 @@ import type { ImageMetadata } from 'astro';
 import RoughShape from './RoughShape.astro';
 import TastingNotes from './TastingNotes.astro';
 import type { Translation } from '../data/i18n';
+import type { Locale, ProfileData } from '../themes/types';
 
-interface Props { t: Translation }
-const { t } = Astro.props;
+interface Props { t: Translation; locale: Locale; identity: ProfileData['identity']; highlights: ProfileData['highlights'] }
+const { t, locale, identity, highlights } = Astro.props;
 const portraits = import.meta.glob<ImageMetadata>('../assets/portrait.jpg', { eager: true, import: 'default' });
 const portrait = portraits['../assets/portrait.jpg'];
 ---
@@ -15,11 +16,11 @@ const portrait = portraits['../assets/portrait.jpg'];
       <div class="hero-profile reveal">
         <span class="section-eyebrow">{t.t8}</span>
         <h1 class="hero-headline">
-          {t.profileName}
+          {identity.name[locale]}
         </h1>
-        <p class="hero-role">{t.profileRole}</p>
-        <p class="hero-copy">{t.profileIntro}</p>
-        <TastingNotes t={t} />
+        <p class="hero-role">{identity.role[locale]}</p>
+        <p class="hero-copy">{identity.bio[locale]}</p>
+        <TastingNotes t={t} locale={locale} highlights={highlights} />
         <div class="hero-actions">
           <a class="btn-primary" href="#stage-brew">{t.profileProjects}</a>
           <a class="btn-secondary" data-rough-frame="button" data-rough-seed="102" href="#stage-serve">{t.profileContact}</a>
@@ -36,8 +37,10 @@ const portrait = portraits['../assets/portrait.jpg'];
           <div class="portrait-hairline-outer" data-rough-frame="arch" data-rough-seed="101">
             <div class="portrait-viewport">
 
-              {portrait ? (
-                <Image src={portrait} alt={t.portraitAlt} class="profile-photo" loading="eager" decoding="async" />
+              {identity.portrait ? (
+                <img src={import.meta.env.BASE_URL + identity.portrait.replace(/^\//, '')} alt={identity.portraitAlt[locale]} class="profile-photo" loading="eager" decoding="async" />
+              ) : portrait ? (
+                <Image src={portrait} alt={identity.portraitAlt[locale]} class="profile-photo" loading="eager" decoding="async" />
               ) : (
                 <svg viewBox="0 0 240 320" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={t.review2}>
                   <rect width="240" height="320" fill="#EBE0D2" />
