@@ -31,6 +31,19 @@ To use a profile photo, add `src/assets/portrait.jpg`. Astro displays it in the 
 
 The local editor uses a versioned Sveltia script from jsDelivr and needs internet access to load it. It saves directly to the working copy without a GitHub sign-in. The `/admin/` routes are excluded from the production build.
 
+### Deploy the hosted editor
+
+1. Deploy the [Sveltia CMS Authenticator](https://github.com/sveltia/sveltia-cms-auth#how-to-use-it) on Cloudflare Workers. Register a GitHub App with the Worker's `/callback` URL and install it only on `DankDaPancake/pancake-portfolio`. Grant the app write access to Contents and Pull requests. Set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in the Worker and set `ALLOWED_DOMAINS` to `admin.dankdapancake.me`. Include the Pages hostname during testing if you use it to sign in.
+2. Build the editor with the Worker's HTTPS origin and a GitHub branch that contains the CMS-managed JSON files.
+
+   ```sh
+   npm run build:admin -- --worker-url "$WORKER_URL" --branch feat/multi-theme-sveltia-cms
+   npx wrangler pages deploy dist-admin --project-name "$PAGES_PROJECT"
+   ```
+
+3. Add `admin.dankdapancake.me` to the Cloudflare Pages project's **Custom domains**. In Namecheap Advanced DNS, add a CNAME with host `admin` pointing to the project's `pages.dev` hostname.
+4. Sign in and save a draft to verify the test branch receives a pull request. After the portfolio changes are merged to `master`, rebuild the editor with `--branch master` and redeploy it. Hosted edits use the editorial workflow and are published through pull requests.
+
 ## Release
 
 Before opening a pull request into `master`, run `npm run build` and verify both languages in `npm run preview`. GitHub Actions checks for `dist/index.html` and `dist/vi/index.html`. Merging into `master` publishes the generated `dist/` directory to GitHub Pages.
