@@ -24,7 +24,12 @@ const base = import.meta.env.BASE_URL;
           <a href={base + "vi/"} hreflang="vi" lang="vi" aria-current={locale === "vi" ? "page" : undefined}>VI</a>
         </nav>
         <button type="button" class="header-action" data-motion-toggle aria-label={t.motionFull} aria-pressed="false" hidden>{t.motionToggle}</button>
-        <button type="button" class="header-action" data-intro-replay aria-haspopup="dialog" hidden><span aria-hidden="true">↺</span> {t.introReplay}</button>
+        <button type="button" class="header-action" data-intro-replay aria-haspopup="dialog" hidden>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align: middle">
+            <path d="M3 6a5.25 5.25 0 1 1 .2 4.7M3 2.5V6h3.5" />
+          </svg>
+          {t.introReplay}
+        </button>
       </div>
     </div>
   </header>

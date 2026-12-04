@@ -1,13 +1,24 @@
 const INTRO_SEEN = 'pancake_intro_seen';
 
+function dismissalKey(event: KeyboardEvent) {
+  if (event.key === ' ' || event.code === 'Space') return 'Space';
+  if (event.key === 'Enter') return 'Enter';
+}
+
 export function initIntro() {
   const dialog = document.querySelector<HTMLDialogElement>('[data-onboarding]');
   const replay = document.querySelector<HTMLButtonElement>('[data-intro-replay]');
+  const enter = dialog?.querySelector<HTMLButtonElement>('[data-intro-continue]');
   const main = document.querySelector('main');
   if (!dialog || typeof dialog.showModal !== 'function' || !replay || !main) return;
 
   let returnFocus: HTMLElement = main;
-  let dismissKey: ' ' | 'Enter' | undefined;
+  let dismissKey: ReturnType<typeof dismissalKey>;
+
+  const show = () => {
+    dialog.showModal();
+    enter?.focus({ preventScroll: true });
+  };
 
   const dismiss = () => {
     if (!dialog.open) return;
@@ -27,28 +38,30 @@ export function initIntro() {
     dismiss();
   });
   window.addEventListener('keydown', event => {
-    if (!dialog.open || (event.key !== ' ' && event.key !== 'Enter')) return;
+    const key = dismissalKey(event);
+    if (!dialog.open || !key || event.isComposing) return;
     event.preventDefault();
-    if (!event.repeat) dismissKey = event.key;
+    if (!event.repeat) dismissKey = key;
   });
   window.addEventListener('keyup', event => {
-    if (!dialog.open || event.key !== dismissKey) return;
+    const key = dismissalKey(event);
+    if (!dialog.open || !key || key !== dismissKey) return;
     event.preventDefault();
     dismiss();
   });
   window.addEventListener('pageshow', () => {
     if (dialog.open && !dialog.contains(document.activeElement)) {
-      dialog.querySelector<HTMLButtonElement>('[data-intro-continue]')?.focus({ preventScroll: true });
+      enter?.focus({ preventScroll: true });
     }
   });
   replay.addEventListener('click', () => {
     returnFocus = replay;
-    dialog.showModal();
+    show();
   });
   replay.hidden = false;
 
   try {
-    if (sessionStorage.getItem(INTRO_SEEN) !== 'true') dialog.showModal();
+    if (sessionStorage.getItem(INTRO_SEEN) !== 'true') show();
   } catch {
     // Keep the intro available on demand without forcing it on every page.
   }

@@ -1,0 +1,31 @@
+---
+import RoughShape from './RoughShape.astro';
+
+interface Props { mood: 'welcome' | 'cheers' }
+const { mood } = Astro.props;
+---
+
+<svg class="pancake-mascot" data-pancake-mascot={mood} viewBox="0 0 120 92" fill="none" aria-hidden="true">
+  <ellipse cx="60" cy="83" rx="39" ry="5" fill="#DFD3C3" />
+  <g class="pancake-character" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 62q-14 1-17-10m78 9q11 1 16-10" stroke="#2B1D14" stroke-width="2.4" />
+    <RoughShape seed={981} source={`<path d="M24 63c0-9 16-15 36-15s37 6 37 15v6c-2 9-17 14-37 14s-36-6-36-14z" fill="#C47D3E" stroke="#2B1D14" stroke-width="2.4" data-rough="outline" />`} />
+    <RoughShape seed={982} source={`<path d="M20 53c0-9 18-15 40-15s40 6 40 15v7c-2 9-18 15-40 15s-38-6-40-15z" fill="#D99B52" stroke="#2B1D14" stroke-width="2.4" data-rough="outline" />`} />
+    <RoughShape seed={983} source={`<path d="M22 44c0-10 17-17 38-17s39 7 39 17-17 17-39 17-38-7-38-17z" fill="#EDB66D" stroke="#2B1D14" stroke-width="2.4" data-rough="outline" />`} />
+    <path d="M31 41c9 4 15 0 23 4 6 3 6 8 12 9 7 2 4-4 11-5l9-3" stroke="#8A451D" stroke-width="2.8" />
+    <path d="m45 28 13-9 17 5-12 10z" fill="#FFF0B0" stroke="#2B1D14" stroke-width="1.8" />
+    <path d="m45 28 18 6 12-10v5l-12 10-18-6z" fill="#E8A74E" stroke="#2B1D14" stroke-width="1.5" />
+    <g class="pancake-eyes" fill="#2B1D14"><circle cx="47" cy="63" r="2.3" /><circle cx="73" cy="63" r="2.3" /></g>
+    <path d={mood === 'cheers' ? 'M55 65q5 3 10 0-5 10-10 0z' : 'M55 66q5 6 10 0'} stroke="#2B1D14" stroke-width="1.8" />
+    {mood === 'cheers' && <path d="M102 39v-6m0 15v-5m4-2h6m-17 0h4" stroke="#8A451D" stroke-width="1.5" />}
+  </g>
+</svg>
+
+<style>
+  .pancake-mascot { display: block; width: clamp(76px, 10vw, 110px); height: auto; }
+  .pancake-character, .pancake-eyes { transform-box: fill-box; transform-origin: center; }
+  [data-mascot-visible] .pancake-eyes { animation: var(--ambient-motion, pancake-blink 5s ease infinite); }
+  [data-mascot-visible]:hover .pancake-character { animation: var(--ambient-motion, pancake-bob 500ms ease); }
+  @keyframes pancake-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+  @keyframes pancake-bob { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-5px); } }
+</style>
