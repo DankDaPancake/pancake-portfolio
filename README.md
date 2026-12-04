@@ -8,6 +8,8 @@ The portfolio is a bilingual static site built with Astro. Install dependencies 
 
 Open `/pancake-portfolio/` for English and `/pancake-portfolio/vi/` for Vietnamese on either local server.
 
+Production builds use the origin and base path configured in GitHub Pages. To preview a root-domain build locally, set `PAGES_ORIGIN` to the custom HTTPS origin and `PAGES_BASE_PATH` to `/` for both the build and preview commands.
+
 ## Edit the site
 
 - `src/components/Portfolio.astro` sets the section order, and `src/layouts/BaseLayout.astro` provides the document metadata and scroll behavior.

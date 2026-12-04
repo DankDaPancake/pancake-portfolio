@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 
+const pagesOrigin = process.env.PAGES_ORIGIN;
+
 export default defineConfig({
-  site: 'https://dankdapancake.github.io',
-  base: '/pancake-portfolio',
+  site: pagesOrigin || 'https://dankdapancake.github.io',
+  base: pagesOrigin ? process.env.PAGES_BASE_PATH || '/' : '/pancake-portfolio',
   trailingSlash: 'always',
   i18n: {
     defaultLocale: 'en',
