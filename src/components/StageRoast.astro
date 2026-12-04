@@ -4,6 +4,7 @@ import type { Translation } from '../data/i18n';
 
 interface Props { t: Translation }
 const { t } = Astro.props;
+const roastCurve = 'M42 128 C72 133 95 128 115 118 C143 104 171 88 200 78 C236 66 264 55 292 48 C319 41 351 35 378 33 L390 32';
 ---
 
 <section id="stage-roast" class="pipeline-section"><span class="legacy-anchor" id="brew" aria-hidden="true"></span><span class="legacy-anchor" id="brew-log" aria-hidden="true"></span>
@@ -64,13 +65,15 @@ const { t } = Astro.props;
             <text x="34" y="116" text-anchor="end" fill="#665448" font-family="JetBrains Mono, monospace" font-size="8.5">120&deg;</text>
 
 
+            <RoughShape seed={743} source={`<path d="${roastCurve}" fill="none" stroke="#AB9684" stroke-width="1.8" data-rough="outline" />`} />
             <path
-              d="M42 128 C95 138, 130 108, 185 84 C240 60, 290 48, 385 32"
+              d={roastCurve}
               stroke="#C47335"
               stroke-width="2.6"
               stroke-linecap="round"
               class="roast-curve-line" pathLength="1"
             />
+            <circle data-roast-curve-marker r="4" fill="#FAF6F0" stroke="#8A451D" stroke-width="1.6" />
 
 
             <circle cx="115" cy="118" class="roast-mark" r="4" fill="#637A5B" />

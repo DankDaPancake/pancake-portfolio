@@ -1,4 +1,7 @@
 ---
+import codeIcon from '@phosphor-icons/core/duotone/code-duotone.svg?raw';
+import stackIcon from '@phosphor-icons/core/duotone/stack-duotone.svg?raw';
+import DuotoneIcon from './DuotoneIcon.astro';
 import RoughShape from './RoughShape.astro';
 import type { Translation } from '../data/i18n';
 
@@ -44,13 +47,13 @@ const { t } = Astro.props;
           <g transform="translate(435, 10)">
 
             <RoughShape seed={743} source={`<path d="M36 14 L124 14 L96 62 L64 62 Z" fill="#FAF6F0" stroke="#261B14" stroke-width="2" stroke-linejoin="round" data-rough="outline" />`} />
+            <path d="M80 1v23" stroke="#637A5B" stroke-width="2" stroke-linecap="round" class="brew-stream" />
             <ellipse class="brew-water" cx="80" cy="26" rx="24" ry="5" fill="none" stroke="#637A5B" stroke-width="2" stroke-dasharray="8 5" />
-            <path d="M52 38 L108 38 L96 62 L64 62 Z" fill="#8C4E27" opacity="0.85" />
-
-            <line x1="80" y1="62" x2="80" y2="108" stroke="#C47335" stroke-width="2.5" class="brew-stream" />
+            <path d="M52 38 L108 38 L96 62 L64 62 Z" fill="#8C4E27" class="brew-bed" />
 
             <RoughShape seed={744} source={`<path d="M58 64 L102 64 L122 134 C124 141 119 146 112 146 L48 146 C41 146 36 141 38 134 Z" fill="#FAF6F0" fill-opacity="0.65" stroke="#261B14" stroke-width="2" data-rough="outline" />`} />
 
+            <line x1="80" y1="62" x2="80" y2="141" stroke="#C47335" stroke-width="2.5" class="brew-stream" />
             <path class="brew-liquid" d="M47 108 L113 108 L120 133 C122 139 118 144 112 144 L48 144 C42 144 38 139 40 133 Z" fill="#4A2E1F" opacity="0.92" />
           </g>
         </svg>
@@ -73,7 +76,7 @@ const { t } = Astro.props;
             <circle cx="160" cy="110" r="10" fill="#C47335" />
             <circle cx="236" cy="84" r="8" fill="#637A5B" />
 
-          </svg><div class="project-body"><h3 class="project-title">ThinkAlgo</h3><p class="project-desc">{t.t35}</p><p class="tasting-tag">Python</p><p><a href="https://thinkalgo-landing.vercel.app/">{t.t36}</a></p></div></article>
+          </svg><div class="project-body"><h3 class="project-title">ThinkAlgo</h3><p class="project-desc">{t.t35}</p><p class="tasting-tag"><DuotoneIcon source={codeIcon} />Python</p><p><a href="https://thinkalgo-landing.vercel.app/">{t.t36}</a></p></div></article>
 
 
         <article id="veylo" class="project-card reveal"><svg class="project-thumb" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -85,7 +88,7 @@ const { t } = Astro.props;
             <circle cx="258" cy="108" r="32" fill="#FAF6F0" stroke="#261B14" stroke-width="2" />
             <path d="M258 108 L258 76 A32 32 0 0 1 286 124 Z" fill="#C47335" />
 
-          </svg><div class="project-body"><h3 class="project-title">Veylo</h3><p class="project-desc">{t.t37}</p><p class="tasting-tag">Next.js · TypeScript · PostgreSQL</p></div></article>
+          </svg><div class="project-body"><h3 class="project-title">Veylo</h3><p class="project-desc">{t.t37}</p><p class="tasting-tag"><DuotoneIcon source={stackIcon} />Next.js · TypeScript · PostgreSQL</p></div></article>
 
 
 

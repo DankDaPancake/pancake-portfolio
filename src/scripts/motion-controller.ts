@@ -1,5 +1,10 @@
 export const MOTION_STORAGE_KEY = 'pancake_force_motion';
 
+export function fullMotionEnabled(systemReduced: boolean) {
+  const choice = document.documentElement.dataset.forceMotion;
+  return choice === undefined ? !systemReduced : choice === 'true';
+}
+
 export function initMotion() {
   const root = document.documentElement;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,10 +12,7 @@ export function initMotion() {
   const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]');
 
   if (toggle) {
-    const fullMotion = () => {
-      const choice = root.dataset.forceMotion;
-      return choice === undefined ? !reduced.matches : choice === 'true';
-    };
+    const fullMotion = () => fullMotionEnabled(reduced.matches);
     const updateButton = () => toggle.setAttribute('aria-pressed', String(fullMotion()));
 
     function setChoice(choice?: 'true' | 'false') {
