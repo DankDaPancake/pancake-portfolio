@@ -300,8 +300,14 @@
       color: var(--ink-roast);
     }
 
+    .mini-pipeline-box,
+    .illustration-stage,
+    .cupping-svg-wrap {
+      inline-size: 80%;
+      margin-inline: auto;
+    }
+
     .illustration-stage {
-      width: 100%;
       background-color: var(--bg-parchment);
       border: 1px solid var(--border-umber);
       border-radius: var(--radius-lg);
