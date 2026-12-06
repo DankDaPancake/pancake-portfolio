@@ -17,7 +17,7 @@ export interface ProfileData {
     bio: LocalizedText;
     portraitAlt: LocalizedText;
     portrait?: string | null;
-    links: { linkedin: string; github: string; cv?: string | null };
+    links: { linkedin: string; github: string; email?: string | null; cv?: string | null };
   };
   highlights: LocalizedText[];
   skills: { id: string; label: LocalizedText; items: string[] }[];
@@ -25,6 +25,7 @@ export interface ProfileData {
   projects: {
     id: string;
     name: string;
+    period?: Partial<LocalizedText> | null;
     description: LocalizedText;
     technologies: string[];
     url?: string | null;
