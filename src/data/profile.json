@@ -9,32 +9,33 @@
       "vi": "Lập trình viên full-stack"
     },
     "bio": {
-      "en": "I study Information Technology at the University of Science, VNU-HCM. I build web tools for learning and everyday operations, drawing on a background in competitive programming.",
-      "vi": "Mình học Công nghệ thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Từ nền tảng lập trình thi đấu, mình xây công cụ web cho việc học và vận hành."
+      "en": "I study Information Technology at the University of Science, VNU-HCM. I teach competitive programming and build full-stack tools for programming education and day-to-day operations.",
+      "vi": "Mình học Công nghệ thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Mình dạy lập trình thi đấu và xây dựng các ứng dụng full-stack phục vụ việc học lập trình và vận hành."
     },
     "portraitAlt": {
       "en": "Portrait of Ly Huynh Minh Dang",
       "vi": "Chân dung Lý Huỳnh Minh Đăng"
     },
-    "portrait": null,
+    "portrait": "/uploads/profile-portrait.webp",
     "links": {
       "linkedin": "https://www.linkedin.com/in/dang-ly-huynh-minh-pancake/",
       "github": "https://github.com/DankDaPancake",
-      "cv": null
+      "email": "minhdanglee2006@gmail.com",
+      "cv": "/uploads/DangLy_Fullstack.pdf"
     }
   },
   "highlights": [
     {
-      "en": "Algorithms",
-      "vi": "Thuật toán"
+      "en": "Competitive programming",
+      "vi": "Lập trình thi đấu"
     },
     {
-      "en": "Web tools",
-      "vi": "Công cụ web"
+      "en": "Programming education",
+      "vi": "Dạy lập trình"
     },
     {
-      "en": "Interface motion",
-      "vi": "Chuyển động giao diện"
+      "en": "IELTS Academic 7.5",
+      "vi": "IELTS Academic 7.5"
     }
   ],
   "skills": [
@@ -47,75 +48,141 @@
       "items": [
         "TypeScript",
         "JavaScript",
-        "Python",
-        "C#",
-        "C++"
+        "Python"
       ]
     },
     {
       "id": "web",
       "label": {
-        "en": "Web & APIs",
-        "vi": "Web và API"
+        "en": "Web & AI",
+        "vi": "Web và AI"
       },
       "items": [
         "React",
         "Next.js",
-        "Vue",
-        "NestJS",
-        "tRPC"
+        "Agent SDK integration"
       ]
     },
     {
       "id": "data",
       "label": {
-        "en": "Data & testing",
-        "vi": "Dữ liệu và kiểm thử"
+        "en": "Authentication & data",
+        "vi": "Xác thực và dữ liệu"
       },
       "items": [
+        "Better Auth",
         "PostgreSQL",
-        "Prisma",
-        "Drizzle",
-        "Playwright",
-        "xUnit"
+        "Prisma"
+      ]
+    },
+    {
+      "id": "testing",
+      "label": {
+        "en": "Testing & builds",
+        "vi": "Kiểm thử và xác minh bản build"
+      },
+      "items": [
+        "Integration testing",
+        "E2E testing",
+        "Docker",
+        "WSL"
+      ]
+    },
+    {
+      "id": "workflow",
+      "label": {
+        "en": "Git workflow",
+        "vi": "Quy trình Git"
+      },
+      "items": [
+        "Git branches",
+        "Pull request reviews",
+        "Jira"
+      ]
+    },
+    {
+      "id": "systems",
+      "label": {
+        "en": "Operating systems",
+        "vi": "Hệ điều hành"
+      },
+      "items": [
+        "Linux Mint",
+        "Arch Linux"
       ]
     }
   ],
   "experience": [
     {
+      "id": "thinkmath-thinkalgo",
+      "name": "ThinkMath → ThinkAlgo",
+      "period": {
+        "en": "Jul 2026–Present",
+        "vi": "07/2026–nay"
+      },
+      "description": {
+        "en": "I teach competitive programming to middle-school students. At ThinkMath, I built a class workflow using Google Drive, Sheets and lesson recordings, and used LLMs to draft exercises. At ThinkAlgo, I tested automation tools, Agent SDKs and automated code judging to support that workflow.",
+        "vi": "Mình dạy lập trình thi đấu cho học sinh THCS. Tại ThinkMath, mình xây dựng quy trình quản lý lớp bằng Google Drive, Sheets và bản ghi buổi học, đồng thời dùng LLM để soạn bài tập. Tại ThinkAlgo, mình thử nghiệm công cụ tự động hóa, Agent SDK và hệ thống chấm code để hỗ trợ quy trình này."
+      }
+    },
+    {
       "id": "studev",
       "name": "StuDev",
       "period": {
-        "en": "2025–Present",
-        "vi": "2025–nay"
+        "en": "Nov 2025–Present",
+        "vi": "11/2025–nay"
       },
       "description": {
-        "en": "Back-end developer and core member. I contribute application features and business logic in a student development team.",
-        "vi": "Lập trình viên back-end và thành viên nòng cốt. Mình phát triển tính năng và xử lý nghiệp vụ trong nhóm sinh viên."
+        "en": "As a back-end developer and core member of a 12-person student team, I work on application features, data models and business logic using Git branches and pull requests.",
+        "vi": "Là lập trình viên backend và thành viên nòng cốt của nhóm 12 sinh viên, mình phát triển tính năng, mô hình dữ liệu và logic nghiệp vụ, phối hợp qua nhánh Git và pull request."
       }
     },
     {
       "id": "vnu-hcm",
-      "name": "VNU-HCM",
+      "name": "University of Science, VNU-HCM",
       "period": {
         "en": "2024–Present",
         "vi": "2024–nay"
       },
       "description": {
-        "en": "Information Technology, University of Science. I received a full-tuition academic scholarship in the second semester of my first year.",
-        "vi": "Ngành Công nghệ thông tin, Trường Đại học Khoa học Tự nhiên. Mình nhận học bổng toàn phần học phí vào học kỳ hai năm nhất."
+        "en": "Information Technology student. GPA 3.72/4.0 through Year 2. I received a full-tuition academic scholarship in the second semester of Year 1.",
+        "vi": "Sinh viên Công nghệ thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. GPA 3,72/4,0 đến hết năm hai. Mình nhận học bổng học tập toàn học phí vào học kỳ II năm nhất."
+      }
+    },
+    {
+      "id": "gifted-battlefield",
+      "name": "The Gifted Battlefield",
+      "period": {
+        "en": "Sep 2021–May 2024",
+        "vi": "09/2021–05/2024"
+      },
+      "description": {
+        "en": "As an Informatics academic core member, I wrote problems and solutions for mock exams covering selective Grade 10 admissions, Grade 9 gifted-student competitions, and district and city Olympiads.",
+        "vi": "Là thành viên nòng cốt học thuật môn Tin học, mình soạn đề và lời giải cho các kỳ thi thử vào lớp 10 chuyên, thi học sinh giỏi lớp 9 và Olympic cấp quận, thành phố."
       }
     },
     {
       "id": "voi-2023",
-      "name": "VOI 2023",
+      "name": "High School for the Gifted, VNU-HCM",
       "period": {
         "en": "2021–2024",
         "vi": "2021–2024"
       },
       "description": {
-        "en": "I studied Informatics at the High School for the Gifted and reached the national round of the Vietnam Olympiad in Informatics in 2023.",
-        "vi": "Mình học chuyên Tin tại Trường Phổ thông Năng khiếu và vào vòng quốc gia kỳ thi Olympic Tin học Việt Nam năm 2023."
+        "en": "I studied Informatics at the High School for the Gifted and graduated with a GPA of 9.5/10. I was a national finalist in the Vietnam National Olympiad in Informatics (VOI 2023).",
+        "vi": "Mình học chuyên Tin tại Trường Phổ thông Năng khiếu, ĐHQG-HCM, với GPA 9,5/10 và tham dự kỳ thi chọn học sinh giỏi quốc gia môn Tin học (VOI 2023)."
+      }
+    },
+    {
+      "id": "ielts-academic",
+      "name": "IELTS Academic",
+      "period": {
+        "en": "2023",
+        "vi": "2023"
+      },
+      "description": {
+        "en": "Overall band 7.5, British Council.",
+        "vi": "Điểm tổng 7.5, British Council."
       }
     }
   ],
@@ -123,11 +190,19 @@
     {
       "id": "thinkalgo",
       "name": "ThinkAlgo",
+      "period": {
+        "en": "Nov–Dec 2026",
+        "vi": "11–12/2026"
+      },
       "description": {
-        "en": "ThinkAlgo offers courses in competitive programming and mathematical problem solving. In Labs, I prototyped a Python worker with provider adapters, runtime tests and an end-to-end script.",
-        "vi": "ThinkAlgo tổ chức các khóa lập trình thi đấu và toán tư duy. Trong Labs, mình làm nguyên mẫu worker Python với adapter cho các nhà cung cấp, bài kiểm thử runtime và script end-to-end."
+        "en": "ThinkAlgo combines an LMS, automated code judging and AI-assisted authoring. I built a four-stage problem editor with Markdown and KaTeX preview, versioning and Cloudflare R2 access controls. I added imports for Themis, VNOJ and Polygon packages, plus an API that imports Labs drafts and pins the released version used in class assignments. In Labs, I prototyped an Antigravity SDK workflow with a Python worker, Go coordination and retries via NATS JetStream.",
+        "vi": "ThinkAlgo kết hợp LMS, hệ thống chấm code và công cụ soạn học liệu bằng AI. Mình xây luồng biên soạn đề bốn giai đoạn, có xem trước Markdown và KaTeX, quản lý phiên bản và phân quyền tài nguyên trên Cloudflare R2. Mình bổ sung nhập gói Themis, VNOJ và Polygon cùng API nhập đề nháp từ Labs và cố định phiên bản phát hành khi gắn đề vào bài tập. Tại Labs, mình thử nghiệm luồng Antigravity SDK với worker Python, bộ điều phối Go và cơ chế gửi lại qua NATS JetStream."
       },
       "technologies": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Cloudflare R2",
         "Python"
       ],
       "url": "https://thinkalgo-landing.vercel.app/",
@@ -140,14 +215,19 @@
     {
       "id": "veylo",
       "name": "Veylo",
+      "period": {
+        "en": "Oct–Dec 2026",
+        "vi": "10–12/2026"
+      },
       "description": {
-        "en": "I integrated the dispatcher workspace with our team’s order APIs and handled CSV row errors and conflicting edits. I also added server-side checks for dispatcher roles and assigned hubs.",
-        "vi": "Mình tích hợp giao diện điều phối với API đơn hàng của nhóm, xử lý lỗi theo từng dòng CSV và xung đột chỉnh sửa. Mình cũng thêm kiểm tra vai trò và hub được phân công ở phía máy chủ."
+        "en": "I managed the project and contributed across the stack on a five-person team building a last-mile delivery platform. I built the dispatcher workspace for managing orders, with CSV import feedback and recovery from conflicting edits. I implemented staff sign-in with Better Auth and PostgreSQL-backed sessions, enforced hub and role access, and led integration testing and Sprint 4 coordination.",
+        "vi": "Mình quản lý dự án và phát triển full-stack trong nhóm năm người xây nền tảng giao hàng chặng cuối. Mình xây giao diện điều phối đơn, hiển thị lỗi nhập CSV và hỗ trợ tải lại dữ liệu khi có xung đột chỉnh sửa. Mình triển khai đăng nhập nhân viên bằng Better Auth và phiên lưu trên PostgreSQL, kiểm tra quyền theo vai trò và hub, đồng thời điều phối kiểm thử tích hợp và Sprint 4."
       },
       "technologies": [
         "Next.js",
         "TypeScript",
-        "PostgreSQL"
+        "PostgreSQL",
+        "Better Auth"
       ],
       "url": null,
       "linkLabel": null,

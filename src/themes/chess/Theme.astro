@@ -48,6 +48,7 @@ const base = import.meta.env.BASE_URL;
       {projects.map(project => (
         <article>
           <h3>{project.name}</h3>
+          {project.period?.[locale] && <p class="stage-label">{project.period[locale]}</p>}
           {project.image && <img src={resolveMediaUrl(project.image)} alt="" loading="lazy" />}
           <p>{project.description[locale]}</p>
           <p class="stage-label">{project.technologies.join(' · ')}</p>
@@ -61,6 +62,7 @@ const base = import.meta.env.BASE_URL;
       <div class="stages">
         <a href={identity.links.linkedin}>LinkedIn</a>
         <a href={identity.links.github}>GitHub</a>
+        {identity.links.email && <a href={`mailto:${identity.links.email}`}>Email</a>}
         {identity.links.cv && <a href={resolveMediaUrl(identity.links.cv)}>CV</a>}
       </div>
     </section>

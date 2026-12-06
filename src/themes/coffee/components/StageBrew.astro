@@ -96,6 +96,7 @@ const { t, locale, projects } = Astro.props;
           </svg>
             ) : null}
             <div class="project-body">
+              {project.period?.[locale] && <p class="project-lot-row">{project.period[locale]}</p>}
               <h3 class="project-title"><ProjectInk seed={408 + index}>{project.name}</ProjectInk></h3>
               <p class="project-desc">{project.description[locale]}</p>
               <p class="tasting-tag" data-rough-frame="pill" data-rough-seed={405 + index}><DuotoneIcon source={project.id === 'thinkalgo' ? codeIcon : stackIcon} />{project.technologies.join(' · ')}</p>

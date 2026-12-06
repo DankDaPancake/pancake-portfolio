@@ -1,7 +1,10 @@
 ---
 import browserIcon from '@phosphor-icons/core/duotone/browser-duotone.svg?raw';
+import checkIcon from '@phosphor-icons/core/duotone/check-circle-duotone.svg?raw';
 import codeIcon from '@phosphor-icons/core/duotone/code-duotone.svg?raw';
 import databaseIcon from '@phosphor-icons/core/duotone/database-duotone.svg?raw';
+import gitIcon from '@phosphor-icons/core/duotone/git-branch-duotone.svg?raw';
+import terminalIcon from '@phosphor-icons/core/duotone/terminal-window-duotone.svg?raw';
 import DuotoneIcon from './DuotoneIcon.astro';
 import RoughShape from './RoughShape.astro';
 import type { Translation } from '../../../data/i18n';
@@ -9,7 +12,14 @@ import type { Locale, ProfileData } from '../../types';
 
 interface Props { t: Translation; locale: Locale; skills: ProfileData['skills'] }
 const { t, locale, skills } = Astro.props;
-const skillIcons: Record<string, string> = { languages: codeIcon, web: browserIcon, data: databaseIcon };
+const skillIcons: Record<string, string> = {
+  languages: codeIcon,
+  web: browserIcon,
+  data: databaseIcon,
+  testing: checkIcon,
+  workflow: gitIcon,
+  systems: terminalIcon,
+};
 ---
 
 <section id="stage-sort" class="pipeline-section" data-rough-frame="divider" data-rough-seed="201"><span class="legacy-anchor" id="grind" aria-hidden="true"></span><span class="legacy-anchor" id="house-blend" aria-hidden="true"></span>

@@ -59,7 +59,10 @@ const { t, links, showMascot } = Astro.props;
           <p class="cupping-copy">{t.t38}</p>
 
           <div class="cta-row">
-            <a href={links.linkedin} class="btn-primary">{t.t39}</a><a href={links.github} class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a>{links.cv && <a class="btn-secondary" href={resolveMediaUrl(links.cv)}>CV</a>}
+            <a href={links.linkedin} class="btn-primary">{t.t39}</a>
+            <a href={links.github} class="btn-secondary" data-rough-frame="button" data-rough-seed="501">GitHub</a>
+            {links.email && <a class="btn-secondary" href={`mailto:${links.email}`}>Email</a>}
+            {links.cv && <a class="btn-secondary" href={resolveMediaUrl(links.cv)}>CV</a>}
           </div>
           {showMascot && <PancakeGreeting t={t} />}
         </div>

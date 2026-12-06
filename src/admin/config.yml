@@ -64,6 +64,7 @@ collections:
         fields:
         - {name: linkedin, label: LinkedIn URL, widget: string}
         - {name: github, label: GitHub URL, widget: string}
+        - {name: email, label: Email address, widget: string, required: false}
         - {name: cv, label: CV file, widget: file, required: false}
     - name: highlights
       label: Profile highlights
@@ -102,6 +103,11 @@ collections:
       fields:
       - {name: id, label: Stable ID, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens.']}
       - {name: name, label: Name, widget: string}
+      - name: period
+        label: Period
+        widget: object
+        fields: *localized-optional
+        required: false
       - name: description
         label: Description
         widget: object
