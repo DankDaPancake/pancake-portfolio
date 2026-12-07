@@ -245,6 +245,11 @@
       padding-block-end: 80px;
     }
 
+    /* Dismissing the intro focuses this landmark so Tab starts in the content. */
+    .page-container:focus {
+      outline: none;
+    }
+
     .pipeline-section {
       padding: 84px 0;
       border-bottom: 1px solid var(--border-umber);
