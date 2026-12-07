@@ -42,10 +42,14 @@
       border-bottom: 1px solid var(--border-umber);
     }
 
+    .top-bar-inner,
+    .page-container {
+      inline-size: min(var(--coffee-content-width), calc(100% - 56px));
+      margin-inline: auto;
+    }
+
     .top-bar-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 12px 28px;
+      padding-block: 12px;
       min-height: 64px;
       display: flex;
       align-items: center;
@@ -128,7 +132,7 @@
        ===================================================================== */
     .pipeline-rail {
       position: fixed;
-      right: 24px;
+      inset-inline-start: calc(50% + var(--coffee-content-width) / 2 + 16px);
       top: 50%;
       transform: translateY(-50%);
       z-index: 40;
@@ -238,9 +242,7 @@
        4. MAIN PAGE SHELL & SHARED SECTION STYLES
        ===================================================================== */
     .page-container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 28px 80px;
+      padding-block-end: 80px;
     }
 
     .pipeline-section {
