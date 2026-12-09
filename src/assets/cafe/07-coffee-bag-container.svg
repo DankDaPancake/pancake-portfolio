@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="360" viewBox="0 0 280 360" fill="none">
+  <defs>
+    <linearGradient id="pouchGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A120E"/>
+      <stop offset="16%" stop-color="#35251B"/>
+      <stop offset="50%" stop-color="#291D16"/>
+      <stop offset="84%" stop-color="#35251B"/>
+      <stop offset="100%" stop-color="#16100C"/>
+    </linearGradient>
+  </defs>
+  <g id="bag-gusset-body">
+    <path d="M24 14 H256 C262 14 266 18 266 24 V324 C266 338 254 348 240 348 H40 C26 348 14 338 14 324 V24 C14 18 18 14 24 14 Z" fill="url(#pouchGrad)" stroke="#5D4230" stroke-width="2.4"/>
+  </g>
+  <g id="heat-seal-crimp">
+    <path d="M16 24 C16 18 20 16 26 16 H254 C260 16 264 18 264 24 V44 H16 Z" fill="#3B2A20"/>
+    <line x1="16" y1="44" x2="264" y2="44" stroke="#DF9A57" stroke-opacity="0.45" stroke-width="2"/>
+    <polygon points="14,44 21,49 14,54" fill="#120D0A"/>
+    <polygon points="266,44 259,49 266,54" fill="#120D0A"/>
+    <text x="140" y="34" fill="#F4BA78" font-family="monospace" font-size="9" letter-spacing="2" text-anchor="middle">HEAT SEAL · SPECIALTY ROAST</text>
+  </g>
+  <g id="degassing-valve">
+    <circle cx="140" cy="64" r="9" fill="#1D1511" stroke="#DF9A57" stroke-width="1.6"/>
+    <circle cx="140" cy="64" r="2.5" fill="#DF9A57"/>
+  </g>
+  <g id="kraft-label">
+    <rect x="36" y="84" width="208" height="232" rx="10" fill="#EFE4D2" stroke="#8A4F1E" stroke-opacity="0.35" stroke-width="1.5"/>
+    <text x="140" y="106" fill="#8A4F1E" font-family="monospace" font-size="10" font-weight="600" text-anchor="middle">BATCH 01 · CATEGORY</text>
+    <g id="project-logo-placeholder">
+      <rect x="90" y="120" width="100" height="100" rx="16" fill="#241913" fill-opacity="0.06" stroke="#8A4F1E" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="140" y="174" fill="#7D5333" font-family="monospace" font-size="10" text-anchor="middle">DROP LOGO SVG</text>
+    </g>
+    <text x="140" y="252" fill="#241913" font-family="Georgia, serif" font-size="22" font-weight="600" text-anchor="middle">Project Name</text>
+    <rect x="82" y="274" width="116" height="26" rx="13" fill="#241913"/>
+    <text x="140" y="291" fill="#F7F0E4" font-family="monospace" font-size="10" text-anchor="middle">Xem bối cảnh ↗</text>
+  </g>
+</svg>

@@ -1,0 +1,197 @@
+---
+import bagArtwork from '../../../assets/cafe/07-coffee-bag-container.svg?url';
+import { resolveMediaUrl } from '../../../data/media';
+import type { CafeZoneProps } from '../types';
+import ProjectContextModal from './ProjectContextModal.astro';
+
+type Props = CafeZoneProps;
+
+const { locale, content } = Astro.props;
+const title = locale === 'vi' ? 'Kệ trưng bày' : 'Project Shelf';
+const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
+---
+
+<section class="cafe-zone" id="zone-shelf" aria-labelledby="cafe-shelf-title">
+  <h2 id="cafe-shelf-title">{title}</h2>
+  <ul class="project-shelf">
+    {content.projectBags.map(bag => (
+      <li class="project-shelf-slot">
+        <button
+          class:list={['coffee-bag', { 'coffee-bag-reserve': bag.isReserve }]}
+          type="button"
+          aria-haspopup="dialog"
+          aria-labelledby={`cafe-bag-${bag.id}-title`}
+          aria-describedby={`cafe-bag-${bag.id}-details`}
+          data-cafe-dialog-open={`cafe-project-${bag.id}`}
+        >
+          <img class="coffee-bag-art" src={bagArtwork} width="280" height="360" alt="" loading="lazy" />
+          <span class="coffee-bag-label">
+            <span class="coffee-bag-batch">{bag.batchLabel} · {bag.category}</span>
+            <span class="coffee-bag-logo" aria-hidden="true">
+              {bag.logoSrc
+                ? <img src={resolveMediaUrl(bag.logoSrc)} alt="" loading="lazy" />
+                : bag.title.charAt(0)}
+            </span>
+            <strong id={`cafe-bag-${bag.id}-title`}>{bag.title}</strong>
+            <span class="coffee-bag-details" id={`cafe-bag-${bag.id}-details`}>
+              {bag.isReserve && <span class="coffee-bag-status">{reserveLabel}</span>}
+              {bag.tagline}
+            </span>
+          </span>
+        </button>
+        <ProjectContextModal id={`cafe-project-${bag.id}`} bag={bag} locale={locale} />
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  #cafe-shelf-title {
+    margin-block-end: clamp(.7rem, 2vw, 1.35rem);
+  }
+
+  .project-shelf {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    align-items: end;
+    gap: clamp(.5rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 1.25rem clamp(.5rem, 3vw, 2rem) .625rem;
+    border: 7px solid var(--wood-light);
+    border-block-end: 1rem solid var(--wood-light);
+    border-radius: .8rem;
+    background:
+      radial-gradient(ellipse at 50% 0, rgb(223 154 87 / 31%), transparent 68%),
+      repeating-linear-gradient(0deg, transparent 0 4px, rgb(0 0 0 / 8%) 5px 6px),
+      var(--wood-dark);
+    box-shadow: inset 0 .6rem 1rem rgb(0 0 0 / 65%), 0 .8rem 2rem rgb(0 0 0 / 24%);
+    list-style: none;
+  }
+
+  .project-shelf-slot {
+    display: grid;
+    justify-items: center;
+    min-inline-size: 0;
+  }
+
+  .coffee-bag {
+    position: relative;
+    display: block;
+    inline-size: min(100%, 15.5rem);
+    container-type: inline-size;
+    padding: 0;
+    border: 0;
+    border-radius: .8rem;
+    background: transparent;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .coffee-bag-art {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    filter: drop-shadow(0 .6rem .4rem rgb(0 0 0 / 70%));
+  }
+
+  .coffee-bag-label {
+    position: absolute;
+    inset: 23.33% 12.85% 12.22%;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: clamp(.2rem, 2cqi, .5rem);
+    padding: .35rem .45rem;
+    border: 1px solid rgb(138 79 30 / 36%);
+    border-radius: .5rem;
+    background: var(--paper-kraft);
+    color: var(--paper-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .coffee-bag-batch {
+    color: var(--paper-muted);
+    font-family: var(--theme-font-mono);
+    font-size: clamp(.625rem, 4.5cqi, .6875rem);
+    line-height: 1.3;
+  }
+
+  .coffee-bag-logo {
+    display: grid;
+    place-items: center;
+    inline-size: 28%;
+    max-inline-size: 3.2rem;
+    aspect-ratio: 1;
+    padding: .2rem;
+    border: 1px dashed var(--paper-muted);
+    border-radius: .6rem;
+    background: rgb(36 25 19 / 5%);
+    color: var(--paper-muted);
+    font: 600 clamp(1rem, 11cqi, 1.75rem)/1 Georgia, serif;
+  }
+
+  .coffee-bag-logo img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  .coffee-bag-label strong {
+    font: 600 clamp(.9rem, 8cqi, 1.5rem)/1.1 Georgia, serif;
+  }
+
+  .coffee-bag-details {
+    color: var(--paper-muted);
+    font-size: clamp(.6875rem, 5.3cqi, .8125rem);
+    line-height: 1.35;
+  }
+
+  .coffee-bag-batch, .coffee-bag-label strong, .coffee-bag-details {
+    display: -webkit-box;
+    max-inline-size: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .coffee-bag-batch { -webkit-line-clamp: 1; }
+
+  .coffee-bag-reserve .coffee-bag-label {
+    background: linear-gradient(rgb(138 79 30 / 10%), rgb(138 79 30 / 10%)), var(--paper-kraft);
+  }
+
+  .coffee-bag-status {
+    display: block;
+    color: var(--paper-ink);
+    font-weight: 700;
+  }
+
+  .coffee-bag:hover .coffee-bag-label,
+  .coffee-bag:focus-visible .coffee-bag-label {
+    background: var(--paper-cream);
+  }
+
+  .coffee-bag:focus-visible {
+    outline: 2px solid var(--amber-hi);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 39rem) {
+    .project-shelf {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .project-shelf-slot {
+      padding: .55rem .75rem .15rem;
+    }
+
+    .project-shelf-slot + .project-shelf-slot {
+      border-block-start: .6rem solid var(--wood-light);
+      box-shadow: inset 0 .6rem 1rem rgb(0 0 0 / 36%);
+    }
+  }
+</style>

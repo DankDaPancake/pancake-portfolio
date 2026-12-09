@@ -1,0 +1,117 @@
+html:has(#cafe-walkthrough) { scroll-behavior: smooth; scrollbar-gutter: stable; }
+html:has(#cafe-walkthrough dialog[open]) { overflow: hidden; }
+
+#cafe-walkthrough {
+  --wall: var(--theme-bg);
+  --wall-warm: var(--theme-wall-warm);
+  --wood-dark: var(--theme-wood-dark);
+  --wood-mid: var(--theme-wood-mid);
+  --wood-light: var(--theme-wood-light);
+  --paper-kraft: var(--theme-paper-kraft);
+  --paper-cream: var(--theme-paper-cream);
+  --paper-ink: var(--theme-paper-ink);
+  --paper-muted: var(--theme-paper-muted);
+  --chalkboard: var(--theme-chalkboard);
+  --amber: var(--theme-amber);
+  --amber-hi: var(--theme-amber-hi);
+  --sage: var(--theme-sage);
+  --terracotta: var(--theme-terracotta);
+  --ink: var(--theme-ink);
+  --ink-muted: var(--theme-ink-muted);
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 3%, var(--wall-warm), var(--wall) 38rem);
+  color: var(--ink);
+  font: 400 1rem/1.55 var(--theme-font-body);
+}
+
+:where(#cafe-walkthrough) *, :where(#cafe-walkthrough) *::before, :where(#cafe-walkthrough) *::after { box-sizing: border-box; }
+:where(#cafe-walkthrough) :where(h1, h2, h3, p, figure) { margin: 0; }
+:where(#cafe-walkthrough) :where(h1, h2, h3) { font-family: var(--theme-font-display); line-height: 1.17; }
+:where(#cafe-walkthrough) a { color: inherit; }
+:where(#cafe-walkthrough) button { font: inherit; cursor: pointer; }
+#cafe-walkthrough :is(a, button):focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 4px; }
+:where(#cafe-walkthrough) img { max-inline-size: 100%; }
+
+.cafe-skip-link {
+  position: fixed;
+  z-index: 5;
+  inset: .5rem auto auto .5rem;
+  transform: translateY(-160%);
+  padding: .65rem 1rem;
+  background: var(--chalkboard);
+}
+.cafe-skip-link:focus { transform: translateY(0); }
+.cafe-header {
+  position: sticky;
+  z-index: 4;
+  inset-block-start: 0;
+  border-block-end: 1px solid var(--wood-light);
+  background: var(--wall);
+}
+.cafe-header-inner, .cafe-walkthrough {
+  inline-size: min(77rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+.cafe-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem 1.2rem;
+  padding-block: .65rem;
+}
+#cafe-walkthrough .cafe-wordmark {
+  color: var(--amber-hi);
+  font-weight: 700;
+  text-decoration: none;
+}
+.cafe-nav, .cafe-controls, .cafe-languages {
+  display: flex;
+  align-items: center;
+  gap: .55rem 1rem;
+}
+.cafe-nav { flex-wrap: wrap; }
+.cafe-nav a, .cafe-languages a { padding-block: .35rem; font-size: .8rem; text-decoration: none; }
+#cafe-walkthrough :is(.cafe-nav a:hover, .cafe-languages a[aria-current]) { color: var(--amber-hi); }
+.cafe-controls { margin-inline-start: auto; }
+.cafe-motion {
+  padding: .3rem .65rem;
+  border: 1px solid var(--wood-light);
+  border-radius: 999px;
+  background: var(--wall-warm);
+  color: var(--ink-muted);
+  font-size: .8rem;
+}
+.cafe-motion[aria-pressed="true"] { color: var(--amber-hi); border-color: var(--amber); }
+.cafe-motion[aria-pressed="true"] .cafe-motion-off,
+.cafe-motion[aria-pressed="false"] .cafe-motion-on { display: none; }
+
+.cafe-zone {
+  padding-block: clamp(2.4rem, 6vw, 6rem);
+  scroll-margin-block-start: 8rem;
+}
+.cafe-zone + .cafe-zone { border-block-start: 1px solid var(--wood-mid); }
+.cafe-kicker {
+  color: var(--amber-hi);
+  font: 500 .75rem/1.4 var(--theme-font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 56rem) {
+  .cafe-nav { flex-basis: 100%; }
+  .cafe-controls { margin-inline-start: 0; }
+  .cafe-zone { scroll-margin-block-start: 10rem; }
+}
+@media (max-width: 34rem) {
+  .cafe-header-inner, .cafe-walkthrough { inline-size: calc(100% - 1.5rem); }
+  .cafe-header-inner, .cafe-controls { gap: .4rem .65rem; }
+  .cafe-nav { gap: 0 .775rem; }
+}
+
+html[data-force-motion="false"]:has(#cafe-walkthrough) { scroll-behavior: auto; }
+html[data-force-motion="false"] #cafe-walkthrough [data-cafe-motion] { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-force-motion="true"]):has(#cafe-walkthrough) { scroll-behavior: auto; }
+  html:not([data-force-motion="true"]) #cafe-walkthrough [data-cafe-motion] { animation: none !important; }
+}

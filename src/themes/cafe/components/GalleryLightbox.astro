@@ -1,0 +1,39 @@
+---
+import CafeDialog from './CafeDialog.astro';
+import GalleryFramePhoto from './GalleryFramePhoto.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  placeTime: string;
+  story: string;
+  photo: string | null;
+  imageAlt: string;
+  closeLabel: string;
+  missingLabel: string;
+}
+
+const { id, title, placeTime, story, photo, imageAlt, closeLabel, missingLabel } = Astro.props;
+---
+
+<CafeDialog id={id} title={title} closeLabel={closeLabel}>
+  {placeTime && <p class="lightbox-place-time">{placeTime}</p>}
+  <GalleryFramePhoto src={photo} alt={imageAlt} missingLabel={missingLabel} expanded />
+  {story && <p class="lightbox-story">{story}</p>}
+</CafeDialog>
+
+<style>
+  .lightbox-place-time {
+    margin-block: .3rem 1rem;
+    color: var(--paper-muted);
+    font-family: var(--font-mono, monospace);
+    font-size: .82rem;
+    overflow-wrap: anywhere;
+  }
+
+  .lightbox-story {
+    margin: 1rem 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+</style>

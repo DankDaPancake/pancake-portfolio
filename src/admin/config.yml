@@ -14,7 +14,7 @@ collections:
     label: Site settings
     file: src/data/site-settings.json
     fields:
-    - {name: activeTheme, label: Active theme, widget: select, options: [coffee, chess]}
+    - {name: activeTheme, label: Active theme, widget: select, options: [coffee, chess, cafe]}
     - {name: defaultLocale, label: Default locale, widget: hidden, default: en}
     - {name: siteTitle, label: Site title, widget: string}
     - {name: favicon, label: Favicon, widget: image}
@@ -445,3 +445,101 @@ collections:
         label: Checkmate
         widget: object
         fields: *localized-short
+  - name: cafe
+    label: Café Walkthrough
+    file: src/themes/cafe/config.json
+    fields:
+    - name: colors
+      label: Evening Roastery palette
+      widget: object
+      fields:
+      - {name: bg, label: Wall, widget: color, allowInput: true}
+      - {name: wall-warm, label: Warm wall, widget: color, allowInput: true}
+      - {name: wood-dark, label: Dark wood, widget: color, allowInput: true}
+      - {name: wood-mid, label: Mid-tone wood, widget: color, allowInput: true}
+      - {name: wood-light, label: Light wood, widget: color, allowInput: true}
+      - {name: paper-kraft, label: Kraft paper, widget: color, allowInput: true}
+      - {name: paper-cream, label: Cream paper, widget: color, allowInput: true}
+      - {name: paper-ink, label: Ink on paper, widget: color, allowInput: true}
+      - {name: paper-muted, label: Muted ink on paper, widget: color, allowInput: true}
+      - {name: chalkboard, label: Chalkboard, widget: color, allowInput: true}
+      - {name: amber, label: Amber, widget: color, allowInput: true}
+      - {name: amber-hi, label: Light amber, widget: color, allowInput: true}
+      - {name: sage, label: Sage, widget: color, allowInput: true}
+      - {name: terracotta, label: Terracotta, widget: color, allowInput: true}
+      - {name: ink, label: Ink on dark surfaces, widget: color, allowInput: true}
+      - {name: ink-muted, label: Muted ink on dark surfaces, widget: color, allowInput: true}
+    - *typography
+    - *theme-media
+- name: cafe_content
+  label: Café walkthrough
+  format: json
+  files:
+  - name: cafe_en
+    label: Café content (English)
+    file: src/data/cafe-content.en.json
+    fields: &cafe-content
+    - name: wipOrders
+      label: Work in progress
+      widget: list
+      required: false
+      fields:
+      - {name: orderNo, label: Order number, widget: string}
+      - {name: statusLabel, label: Status, widget: string}
+      - {name: progressPercent, label: Progress percent, widget: number, value_type: int, min: 0, max: 100}
+      - {name: title, label: Title, widget: string}
+      - {name: summary, label: Summary, widget: text}
+    - name: projectBags
+      label: Project shelf
+      widget: list
+      fields:
+      - &cafe-id {name: id, label: Stable ID, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, digits and hyphens.']}
+      - {name: batchLabel, label: Batch, widget: string}
+      - {name: category, label: Category, widget: string}
+      - {name: title, label: Title, widget: string}
+      - {name: logoSrc, label: Project logo, widget: image, required: false}
+      - {name: tagline, label: Short description, widget: string, hint: 'The bag shows up to two lines. The project dialog shows the full text.'}
+      - {name: isReserve, label: Reserve bag, widget: boolean, default: false}
+      - {name: context, label: Background, widget: text}
+      - {name: contribution, label: Contribution, widget: text}
+      - &cafe-tags {name: tags, label: Tags, widget: list, required: false, field: {name: value, label: Tag, widget: string}}
+      - {name: url, label: Project URL, widget: string, required: false}
+    - name: libraryBooks
+      label: Bookshelf
+      widget: list
+      fields:
+      - *cafe-id
+      - {name: volumeRoman, label: Volume, widget: string}
+      - {name: spineTitle, label: Spine title, widget: string}
+      - {name: status, label: Status, widget: select, options: [published, upcoming]}
+      - {name: heightPx, label: Spine height (px), widget: number, value_type: int, min: 100, max: 240}
+      - {name: spineColor, label: Spine color, widget: color, allowInput: true}
+      - {name: chapterLabel, label: Chapter label, widget: string}
+      - {name: title, label: Title, widget: string}
+      - {name: description, label: Description, widget: text}
+      - *cafe-tags
+      - {name: pageNote, label: Page note, widget: text}
+    - name: stageSessions
+      label: Cultural stage sessions
+      widget: list
+      fields:
+      - *cafe-id
+      - {name: pillLabel, label: Navigation label, widget: string}
+      - {name: sessionTag, label: Session tag, widget: string}
+      - {name: title, label: Title, widget: string}
+      - {name: story, label: Story, widget: text}
+    - name: galleryFrames
+      label: Gallery photographs
+      widget: list
+      required: false
+      fields:
+      - *cafe-id
+      - {name: imageSrc, label: Photo, widget: image, required: false}
+      - {name: imageAlt, label: Photo alternative text, widget: string, required: false}
+      - {name: placeTime, label: Place and date, widget: string}
+      - {name: title, label: Title, widget: string}
+      - {name: story, label: Story, widget: text}
+  - name: cafe_vi
+    label: Café content (Vietnamese)
+    file: src/data/cafe-content.vi.json
+    fields: *cafe-content

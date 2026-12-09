@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 64 64" fill="none">
+  <g id="bottom-pancake">
+    <ellipse cx="32" cy="46" rx="22" ry="8" fill="#C47D3E" stroke="#F5EFE6" stroke-width="1.6"/>
+  </g>
+  <g id="top-pancake">
+    <ellipse cx="32" cy="36" rx="21" ry="8" fill="#DF9A57" stroke="#F5EFE6" stroke-width="1.6"/>
+  </g>
+  <g id="syrup-drip">
+    <path d="M22 33 C24 41, 29 41, 30 35 C33 43, 39 43, 41 34" stroke="#6B3A1E" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="butter-hat">
+    <rect x="27" y="24" width="10" height="7" rx="2" fill="#F6D27E" stroke="#F5EFE6" stroke-width="1.2"/>
+  </g>
+  <g id="face">
+    <circle cx="25" cy="39" r="1.8" fill="#15100D"/>
+    <circle cx="38" cy="39" r="1.8" fill="#15100D"/>
+    <path d="M29 42 Q32 45 35 42" stroke="#15100D" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+</svg>

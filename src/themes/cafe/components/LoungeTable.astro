@@ -1,0 +1,191 @@
+---
+import tableSvg from '../../../assets/cafe/12-lounge-table-coaster-card.svg?raw';
+import mascotUrl from '../../../assets/cafe/pancake_mascot_detailed.svg?url';
+import { resolveMediaUrl } from '../../../data/media';
+import type { CafeZoneProps } from '../types';
+
+type Props = CafeZoneProps;
+
+const { locale, profile } = Astro.props;
+const { identity } = profile;
+const { links } = identity;
+const copy = locale === 'vi' ? {
+  title: 'Góc Lounge',
+  contact: 'Danh thiếp chủ quán',
+  cv: 'Tải CV',
+  greet: 'Chào Pancake',
+  thanks: 'Cảm ơn bạn đã ghé quán!',
+} : {
+  title: 'Lounge',
+  contact: 'Barista’s calling card',
+  cv: 'Download CV',
+  greet: 'Say hi to Pancake',
+  thanks: 'Thanks for stopping by!',
+};
+
+function layer(name: string) {
+  return tableSvg.match(new RegExp(`<g id="${name}"[^>]*>[\\s\\S]*?<\\/g>`))?.[0]
+    .replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, '')
+    .replace(/ transform="[^"]*"/, '');
+}
+---
+
+<section id="zone-lounge" class="cafe-zone lounge-zone" aria-labelledby="lounge-title">
+  <h2 id="lounge-title">{copy.title}</h2>
+  <div class="lounge-table">
+    <svg class="table-art" viewBox="6 6 448 208" preserveAspectRatio="none" aria-hidden="true">
+      <Fragment set:html={layer('wooden-table-top')} />
+    </svg>
+
+    <div class="calling-card">
+      <svg class="card-art" viewBox="31 41 218 138" preserveAspectRatio="none" aria-hidden="true">
+        <Fragment set:html={layer('calling-card')} />
+      </svg>
+      <p class="calling-card-label">{copy.contact}</p>
+      <h3>{identity.name[locale]}</h3>
+      <p class="calling-card-role">{identity.role[locale]}</p>
+      <ul class="contact-links">
+        <li><a href={links.linkedin}>LinkedIn</a></li>
+        <li><a href={links.github}>GitHub</a></li>
+        {links.email && <li><a href={`mailto:${links.email}`}>Email</a></li>}
+        {links.cv && <li><a href={resolveMediaUrl(links.cv)} download>{copy.cv}</a></li>}
+      </ul>
+    </div>
+
+    <details class="coaster">
+      <summary class="coaster-button">
+        <svg class="coaster-art" viewBox="278 34 152 152" aria-hidden="true">
+          <Fragment set:html={layer('cork-coaster')} />
+        </svg>
+        <img src={mascotUrl} width="240" height="240" alt="" loading="lazy" decoding="async" />
+        <span>{copy.greet}</span>
+      </summary>
+      <p class="coaster-message">{copy.thanks}</p>
+    </details>
+  </div>
+</section>
+
+<style>
+  .lounge-table {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: center;
+    justify-items: center;
+    gap: clamp(1.3rem, 5vw, 5rem);
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1.5rem, 5vw, 4.25rem) clamp(1.3rem, 7vw, 5.8rem);
+    border-radius: clamp(1rem, 4vw, 2.65rem);
+    background: var(--wood-dark);
+    box-shadow: 0 0.5rem var(--wood-dark), 0 1.2rem 2.65rem #0005;
+  }
+
+  .lounge-table::after {
+    position: absolute;
+    inset: 0.3rem 0.4rem;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(ellipse at 34% 28%, color-mix(in srgb, var(--amber) 13%, transparent), transparent 66%),
+      repeating-linear-gradient(3deg, transparent 0 1rem, #0001 1rem 1.1rem);
+    pointer-events: none;
+    content: '';
+  }
+
+  .table-art, .card-art, .coaster-art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .calling-card {
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 29rem);
+    padding: clamp(1.15rem, 3.6vw, 2.5rem);
+    color: var(--paper-ink);
+    transform: rotate(-1.5deg);
+    filter: drop-shadow(0 0.45rem 0.55rem #0006);
+  }
+
+  .calling-card-label {
+    margin: 0;
+    color: var(--paper-muted);
+    font: 600 0.75rem/1.45 var(--theme-font-mono, monospace);
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+  }
+
+  .calling-card h3 {
+    margin: 0.42rem 0 0.25rem;
+    font-size: clamp(1.35rem, 3vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .calling-card-role { margin: 0; color: var(--paper-muted); font-size: 0.95rem; }
+
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 0.6rem;
+    margin: 0.85rem 0 0;
+    padding: 0.35rem 0 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--paper-muted) 40%, transparent);
+    list-style: none;
+  }
+
+  .contact-links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    width: fit-content;
+    color: var(--paper-ink);
+    font-size: 0.91rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+
+  .contact-links a:hover { color: var(--paper-muted); text-decoration-thickness: 0.14em; }
+  .contact-links a:focus-visible { outline: 2px solid var(--wood-light); outline-offset: 0.2rem; }
+
+  .coaster { width: min(100%, 13rem); text-align: center; }
+  .coaster-button {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--paper-cream);
+    cursor: pointer;
+    list-style: none;
+    filter: drop-shadow(0 0.4rem 0.5rem #0005);
+  }
+
+  .coaster-button::-webkit-details-marker { display: none; }
+  .coaster-button:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 0.26rem; }
+  .coaster-button:is(:hover, :focus-visible) img { filter: brightness(1.12); }
+  .coaster-button img { display: block; width: 70%; height: auto; margin: -0.25rem 0 -0.12rem; }
+  .coaster-button span { font-size: clamp(0.72rem, 1.4vw, 0.92rem); font-weight: 600; }
+
+  .coaster-message {
+    margin: 0.7rem auto 0;
+    padding: 0.42rem 0.6rem;
+    border-radius: 0.55rem;
+    background: var(--paper-cream);
+    color: var(--paper-ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 615px) {
+    .lounge-table { grid-template-columns: minmax(0, 1fr); }
+    .coaster { width: min(100%, 10.5rem); }
+  }
+</style>

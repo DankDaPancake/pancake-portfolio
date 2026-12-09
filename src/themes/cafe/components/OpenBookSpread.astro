@@ -1,0 +1,127 @@
+---
+import OpenBookArtwork from '../../../assets/cafe/09-open-book-spread.svg';
+import type { Locale } from '../../types';
+import type { CafeContent } from '../types';
+
+interface Props {
+  books: CafeContent['libraryBooks'];
+  locale: Locale;
+}
+
+const { books, locale } = Astro.props;
+const topicsLabel = locale === 'vi' ? 'Chủ đề' : 'Topics';
+---
+
+<div class="open-book" id="cafe-open-book">
+  <OpenBookArtwork class="open-book-art" preserveAspectRatio="none" aria-hidden="true" focusable="false" />
+  {books.map((book, index) => (
+    <article
+      class="open-book-spread"
+      data-cafe-book-pages={book.id}
+      hidden={index !== 0}
+      aria-labelledby={`cafe-book-${book.id}-title`}
+    >
+      <div class="book-page">
+        <p class="book-chapter">{book.chapterLabel}</p>
+        <h3 id={`cafe-book-${book.id}-title`}>{book.title}</h3>
+        <p>{book.description}</p>
+      </div>
+      <div class="book-page book-page-notes">
+        {book.tags.length > 0 && (
+          <ul class="book-topics" aria-label={topicsLabel}>
+            {book.tags.map(tag => <li>{tag}</li>)}
+          </ul>
+        )}
+        <p class="book-note">{book.pageNote}</p>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .open-book {
+    position: relative;
+    isolation: isolate;
+    max-inline-size: 49rem;
+    margin: clamp(.55rem, 2vw, 1.5rem) auto 0;
+    color: var(--paper-ink);
+  }
+
+  .open-book-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    filter: drop-shadow(0 .65rem .65rem rgb(0 0 0 / 33%));
+    pointer-events: none;
+  }
+
+  .open-book-spread {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+    gap: 9%;
+    min-block-size: clamp(17rem, 35vw, 23rem);
+    padding: clamp(2.65rem, 5.6vw, 4.5rem) 7%;
+    overflow-wrap: anywhere;
+  }
+
+  .open-book-spread[hidden] {
+    display: none;
+  }
+
+  .book-page {
+    align-content: start;
+    display: grid;
+    gap: clamp(.4rem, 1vw, .75rem);
+    font-size: clamp(.8125rem, 1.6vw, 1rem);
+    line-height: 1.5;
+  }
+
+  .book-page h3,
+  .book-page p {
+    margin: 0;
+  }
+
+  .book-page h3 {
+    font: 600 clamp(1.05rem, 3vw, 1.95rem)/1.1 Georgia, serif;
+  }
+
+  .book-chapter {
+    color: var(--paper-muted);
+    font: 500 clamp(.625rem, 1.25vw, .8125rem)/1.25 var(--theme-font-mono);
+    letter-spacing: .06em;
+  }
+
+  .book-page-notes {
+    padding-block-start: .7rem;
+  }
+
+  .book-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem .4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .book-topics li {
+    max-inline-size: 100%;
+    padding: .15rem .45rem;
+    border: 1px solid rgb(92 73 60 / 45%);
+    border-radius: .35rem;
+    color: var(--paper-muted);
+    font-size: clamp(.625rem, 1.3vw, .75rem);
+    line-height: 1.25;
+  }
+
+  .book-note {
+    padding-block-start: .45rem;
+    border-block-start: 1px solid rgb(92 73 60 / 35%);
+    color: var(--paper-muted);
+    font-style: italic;
+  }
+</style>

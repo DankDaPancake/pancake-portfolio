@@ -1,0 +1,97 @@
+---
+import type { Locale } from '../../types';
+import type { CafeContent } from '../types';
+import CafeDialog from './CafeDialog.astro';
+
+interface Props {
+  id: string;
+  bag: CafeContent['projectBags'][number];
+  locale: Locale;
+}
+
+const { id, bag, locale } = Astro.props;
+const labels = locale === 'vi'
+  ? { close: 'Đóng', reserve: 'Mẻ dự trữ', context: 'Bối cảnh', contribution: 'Đóng góp', stack: 'Công nghệ', visit: 'Xem dự án' }
+  : { close: 'Close', reserve: 'Held in reserve', context: 'Context', contribution: 'Contribution', stack: 'Tech stack', visit: 'Visit project' };
+---
+
+<CafeDialog {id} title={bag.title} closeLabel={labels.close}>
+  <div class="project-context">
+    <p class="project-batch">{bag.batchLabel} · {bag.category}{bag.isReserve && ` · ${labels.reserve}`}</p>
+    <p>{bag.tagline}</p>
+    <section>
+      <h3>{labels.context}</h3>
+      <p>{bag.context}</p>
+    </section>
+    {bag.contribution && (
+      <section>
+        <h3>{labels.contribution}</h3>
+        <p>{bag.contribution}</p>
+      </section>
+    )}
+    {bag.tags.length > 0 && (
+      <section>
+        <h3>{labels.stack}</h3>
+        <ul class="project-stack">
+          {bag.tags.map(tag => <li>{tag}</li>)}
+        </ul>
+      </section>
+    )}
+    {bag.url && <a class="project-link" href={bag.url}>{labels.visit} <span aria-hidden="true">↗</span></a>}
+  </div>
+</CafeDialog>
+
+<style>
+  .project-context {
+    display: grid;
+    gap: 1.1rem;
+    margin-block-start: .55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .project-context h3,
+  .project-context p {
+    margin: 0;
+  }
+
+  .project-context h3 {
+    margin-block-end: .25rem;
+    font-size: 1rem;
+  }
+
+  .project-batch {
+    color: var(--paper-muted);
+    font-family: var(--theme-font-mono);
+    font-size: .8125rem;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem .5rem;
+    margin: .45rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-stack li {
+    padding: .15rem .55rem;
+    border: 1px solid var(--paper-muted);
+    border-radius: 2rem;
+    color: var(--paper-muted);
+    font-size: .8125rem;
+  }
+
+  .project-link {
+    justify-self: start;
+    color: var(--paper-ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+
+  .project-link:focus-visible {
+    outline: 2px solid var(--paper-ink);
+    outline-offset: 3px;
+  }
+</style>

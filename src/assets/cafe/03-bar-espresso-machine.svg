@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="150" viewBox="0 0 240 150" fill="none">
+  <defs>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3A312B"/>
+      <stop offset="50%" stop-color="#61534A"/>
+      <stop offset="100%" stop-color="#2A221E"/>
+    </linearGradient>
+  </defs>
+  <g id="cup-warmer-rack">
+    <line x1="28" y1="22" x2="212" y2="22" stroke="#DF9A57" stroke-width="2"/>
+    <line x1="40" y1="22" x2="40" y2="32" stroke="#DF9A57" stroke-width="1.8"/>
+    <line x1="200" y1="22" x2="200" y2="32" stroke="#DF9A57" stroke-width="1.8"/>
+    <rect x="52" y="8" width="24" height="20" rx="3" fill="#EFE4D2" stroke="#9A5B25" stroke-width="1.2"/>
+    <path d="M76 13 C82 13 82 22 76 22" stroke="#EFE4D2" stroke-width="1.8"/>
+    <rect x="92" y="8" width="24" height="20" rx="3" fill="#EFE4D2" stroke="#9A5B25" stroke-width="1.2"/>
+    <path d="M116 13 C122 13 122 22 116 22" stroke="#EFE4D2" stroke-width="1.8"/>
+  </g>
+  <g id="chassis">
+    <rect x="20" y="32" width="200" height="106" rx="9" fill="#1E1612" stroke="#DF9A57" stroke-width="2.2"/>
+    <rect x="22" y="34" width="196" height="34" rx="7" fill="url(#steel)"/>
+    <line x1="20" y1="68" x2="220" y2="68" stroke="#DF9A57" stroke-width="1.6"/>
+  </g>
+  <g id="pressure-gauges">
+    <circle cx="56" cy="51" r="11" fill="#F7F0E4" stroke="#DF9A57" stroke-width="1.6"/>
+    <line x1="56" y1="51" x2="62" y2="45" stroke="#B8522A" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="88" cy="51" r="11" fill="#F7F0E4" stroke="#DF9A57" stroke-width="1.6"/>
+    <line x1="88" y1="51" x2="95" y2="49" stroke="#241913" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="122" cy="48" r="3.5" fill="#8FA876"/>
+    <circle cx="136" cy="48" r="3.5" fill="#DF9A57"/>
+    <rect x="154" y="42" width="9" height="17" rx="2" fill="#241913" stroke="#C8B9A6" stroke-width="1.1"/>
+    <rect x="170" y="42" width="9" height="17" rx="2" fill="#241913" stroke="#C8B9A6" stroke-width="1.1"/>
+    <rect x="186" y="42" width="9" height="17" rx="2" fill="#241913" stroke="#C8B9A6" stroke-width="1.1"/>
+  </g>
+  <g id="group-heads-and-portafilters">
+    <rect x="30" y="70" width="180" height="54" fill="#120D0A"/>
+    <rect x="54" y="68" width="36" height="13" rx="2" fill="#5E5148" stroke="#DF9A57" stroke-width="1.2"/>
+    <path d="M58 81 H86 L82 92 H62 Z" fill="#3A312B" stroke="#DF9A57" stroke-width="1.2"/>
+    <line x1="84" y1="86" x2="110" y2="91" stroke="#8A4F1E" stroke-width="5" stroke-linecap="round"/>
+    <line x1="72" y1="92" x2="72" y2="108" stroke="#C47D3E" stroke-width="2.2"/>
+    <path d="M61 106 H83 L80 123 H64 Z" fill="#2A1E17" stroke="#C8B9A6" stroke-width="1.3"/>
+    <rect x="122" y="68" width="36" height="13" rx="2" fill="#5E5148" stroke="#DF9A57" stroke-width="1.2"/>
+    <path d="M126 81 H154 L150 92 H130 Z" fill="#3A312B" stroke="#DF9A57" stroke-width="1.2"/>
+    <line x1="152" y1="86" x2="176" y2="91" stroke="#8A4F1E" stroke-width="5" stroke-linecap="round"/>
+    <rect x="131" y="106" width="20" height="17" rx="3" fill="#EFE4D2" stroke="#9A5B25" stroke-width="1.2"/>
+  </g>
+  <g id="steam-wand-and-drip-tray">
+    <path d="M188 68 L199 96 L192 108" stroke="#C8B9A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="24" y="124" width="192" height="12" rx="2" fill="#4A4039" stroke="#DF9A57" stroke-width="1.3"/>
+    <line x1="44" y1="124" x2="44" y2="136" stroke="#1B130F" stroke-width="1.8"/>
+    <line x1="68" y1="124" x2="68" y2="136" stroke="#1B130F" stroke-width="1.8"/>
+    <line x1="92" y1="124" x2="92" y2="136" stroke="#1B130F" stroke-width="1.8"/>
+    <line x1="116" y1="124" x2="116" y2="136" stroke="#1B130F" stroke-width="1.8"/>
+    <line x1="140" y1="124" x2="140" y2="136" stroke="#1B130F" stroke-width="1.8"/>
+    <line x1="164" y1="124" x2="164" y2="136" stroke="#1B130F" stroke-width="1.8"/>
+    <line x1="188" y1="124" x2="188" y2="136" stroke="#1B130F" stroke-width="1.8"/>
+  </g>
+</svg>

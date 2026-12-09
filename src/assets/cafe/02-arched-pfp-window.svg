@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="320" viewBox="0 0 360 320" fill="none">
+  <defs>
+    <radialGradient id="winGlow" cx="50%" cy="15%" r="70%">
+      <stop offset="0%" stop-color="#F4BA78" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#140E0B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="arched-window-frame">
+    <path d="M16 150 C16 62 88 12 180 12 C272 12 344 62 344 150 V296 H16 Z" fill="#1D1511" stroke="#4A3426" stroke-width="4"/>
+    <path d="M22 150 C22 68 92 20 180 20 C268 20 338 68 338 150 V290 H22 Z" fill="url(#winGlow)"/>
+  </g>
+  <g id="pfp-easel-3x4" transform="translate(42, 74)">
+    <path d="M0 72 C0 32 32 0 72 0 C112 0 144 32 144 72 V198 H0 Z" fill="#2C2018" stroke="#DF9A57" stroke-width="2.2"/>
+    <path d="M10 74 C10 40 38 12 72 12 C106 12 134 40 134 74 V174 H10 Z" fill="#F7F0E4"/>
+    <circle cx="72" cy="76" r="24" fill="#241913"/>
+    <path d="M28 174 C32 126 50 112 72 112 C94 112 112 126 116 174 Z" fill="#241913"/>
+    <circle cx="72" cy="76" r="32" stroke="#DF9A57" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <text x="72" y="191" fill="#F4BA78" font-family="monospace" font-size="9" text-anchor="middle">ĐÂY LÀ TÔI · PFP 3:4</text>
+  </g>
+  <g id="mascot-guide-slot" transform="translate(202, 128)">
+    <rect x="0" y="0" width="118" height="144" rx="14" fill="#15100D" stroke="#DF9A57" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <rect x="10" y="12" width="98" height="44" rx="8" fill="#F7F0E4"/>
+    <text x="59" y="30" fill="#241913" font-family="sans-serif" font-size="9" text-anchor="middle">Avatar hướng dẫn</text>
+    <text x="59" y="44" fill="#5C493C" font-family="sans-serif" font-size="9" text-anchor="middle">dạo quán nhé!</text>
+    <text x="59" y="132" fill="#C8B9A6" font-family="monospace" font-size="9" text-anchor="middle">PANCAKE · GUIDE</text>
+  </g>
+  <g id="window-sill">
+    <rect x="6" y="294" width="348" height="18" rx="6" fill="#4A3426" stroke="#DF9A57" stroke-opacity="0.4" stroke-width="1.5"/>
+  </g>
+</svg>

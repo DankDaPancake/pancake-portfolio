@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="150" viewBox="0 0 340 150" fill="none">
+  <g id="burr-grinder" transform="translate(14, 14)">
+    <path d="M22 6 H68 L56 44 H34 Z" fill="#2A201B" fill-opacity="0.65" stroke="#C8B9A6" stroke-width="1.5"/>
+    <rect x="18" y="2" width="54" height="5" rx="2" fill="#2A201B" stroke="#DF9A57" stroke-width="1.2"/>
+    <ellipse cx="40" cy="31" rx="5" ry="3.5" fill="#4A2A17"/>
+    <ellipse cx="50" cy="33" rx="5" ry="3.5" fill="#5D351E"/>
+    <ellipse cx="45" cy="24" rx="5" ry="3.5" fill="#3B2011"/>
+    <rect x="28" y="44" width="34" height="9" rx="2" fill="#DF9A57"/>
+    <path d="M24 53 H66 L70 120 H20 Z" fill="#231914" stroke="#DF9A57" stroke-width="1.8"/>
+    <rect x="33" y="62" width="24" height="13" rx="2" fill="#120D0A" stroke="#8FA876" stroke-width="1"/>
+    <text x="45" y="72" fill="#8FA876" font-family="monospace" font-size="7" text-anchor="middle">18.0g</text>
+    <path d="M40 80 H50 L48 94 H42 Z" fill="#5E5148"/>
+    <rect x="14" y="116" width="62" height="9" rx="3" fill="#3A291F" stroke="#DF9A57" stroke-width="1.2"/>
+  </g>
+  <g id="tamper-and-pitcher" transform="translate(116, 68)">
+    <rect x="0" y="64" width="96" height="6" rx="2" fill="#120D0A" stroke="#5E5148" stroke-width="1"/>
+    <path d="M14 42 C14 32 28 32 28 42 L24 54 H18 Z" fill="#9A5B25" stroke="#F4BA78" stroke-width="1.2"/>
+    <rect x="10" y="54" width="22" height="10" rx="2" fill="#C8B9A6"/>
+    <path d="M46 24 H78 L82 64 H42 Z" fill="#4A4039" stroke="#C8B9A6" stroke-width="1.5"/>
+    <path d="M78 30 C92 30 92 56 80 58" stroke="#C8B9A6" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g id="vietnamese-phin" transform="translate(232, 12)">
+    <path d="M41 12 C41 6 51 6 51 12" stroke="#F4BA78" stroke-width="2" stroke-linecap="round"/>
+    <rect x="18" y="12" width="56" height="6" rx="3" fill="#DF9A57"/>
+    <path d="M24 18 H68 L64 52 H28 Z" fill="#2A1E17" stroke="#DF9A57" stroke-width="1.8"/>
+    <path d="M24 28 C14 28 14 38 25 38" stroke="#DF9A57" stroke-width="1.6"/>
+    <path d="M68 28 C78 28 78 38 67 38" stroke="#DF9A57" stroke-width="1.6"/>
+    <rect x="12" y="52" width="68" height="6" rx="3" fill="#DF9A57"/>
+    <path id="coffee-drop" d="M46 60 C46 60 42 66 42 69 C42 71.2 43.8 73 46 73 C48.2 73 50 71.2 50 69 C50 66 46 60 46 60 Z" fill="#DF9A57"/>
+    <path d="M20 58 H72 L66 122 H26 Z" fill="#1D1511" fill-opacity="0.5" stroke="#EFE4D2" stroke-width="1.6"/>
+    <path d="M24 90 H68 L66 109 H26 Z" fill="#3B1E0D"/>
+    <path d="M26 109 H66 L65 121 H27 Z" fill="#EFE4D2"/>
+    <rect x="14" y="122" width="64" height="5" rx="2.5" fill="#5D3E2B" stroke="#DF9A57" stroke-width="1"/>
+  </g>
+</svg>

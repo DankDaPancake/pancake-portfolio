@@ -1,0 +1,220 @@
+---
+import ShelfArtwork from '../../../assets/cafe/08-bookshelf-ornate-spines.svg';
+import type { CafeZoneProps } from '../types';
+import OpenBookSpread from './OpenBookSpread.astro';
+
+type Props = CafeZoneProps;
+
+const { locale, content } = Astro.props;
+const title = locale === 'vi' ? 'Tủ sách tri thức' : 'Knowledge Bookshelf';
+const books = [
+  ...content.libraryBooks.filter(book => book.status === 'published'),
+  ...content.libraryBooks.filter(book => book.status === 'upcoming'),
+];
+---
+
+<section class="cafe-zone" id="zone-books" aria-labelledby="cafe-books-title" data-cafe-bookshelf>
+  <h2 id="cafe-books-title">{title}</h2>
+  <div class="library-scroll">
+    <div class="library-case">
+      <ul class="library-spines">
+        {books.map((book, index) => (
+          <li>
+            <button
+              type="button"
+              class="library-spine"
+              style={`--spine-height: ${book.heightPx}px; --spine-color: ${book.spineColor}`}
+              aria-controls="cafe-open-book"
+              aria-pressed={index === 0 ? 'true' : 'false'}
+              data-cafe-book-spine={book.id}
+              data-book-status={book.status}
+            >
+              <span class="spine-volume">{book.volumeRoman}</span>
+              <span class="spine-title">{book.spineTitle}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="library-decor" aria-hidden="true">
+        <ShelfArtwork class="library-decor-art" viewBox="419 104 112 102" focusable="false" />
+        <span class="library-espresso"></span>
+      </div>
+    </div>
+  </div>
+  {books.length > 0 && <OpenBookSpread {books} {locale} />}
+  <p class="library-selection" role="status" data-cafe-book-announcement></p>
+</section>
+
+<script>
+  document.querySelectorAll('[data-cafe-bookshelf]').forEach(shelf => {
+    const spines = shelf.querySelectorAll<HTMLButtonElement>('[data-cafe-book-spine]');
+    const pages = shelf.querySelectorAll<HTMLElement>('[data-cafe-book-pages]');
+    const announcement = shelf.querySelector('[data-cafe-book-announcement]');
+
+    for (const spine of spines) {
+      spine.addEventListener('click', () => {
+        if (spine.getAttribute('aria-pressed') === 'true') return;
+
+        for (const button of spines) {
+          button.setAttribute('aria-pressed', String(button === spine));
+        }
+
+        for (const page of pages) {
+          page.hidden = page.dataset.cafeBookPages !== spine.dataset.cafeBookSpine;
+          if (!page.hidden && announcement) {
+            announcement.textContent = page.querySelector('h3')?.textContent ?? '';
+          }
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+  #cafe-books-title {
+    margin-block-end: clamp(.7rem, 2vw, 1.35rem);
+  }
+
+  .library-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border-radius: .7rem;
+    scrollbar-color: var(--wood-light) var(--wall);
+  }
+
+  .library-case {
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(.75rem, 2vw, 1.75rem);
+    inline-size: max-content;
+    min-inline-size: 100%;
+    padding: 1.1rem clamp(.75rem, 2.75vw, 2rem) .28rem;
+    border: .45rem solid var(--wood-light);
+    border-block-end-width: .9rem;
+    border-radius: .7rem;
+    background:
+      linear-gradient(180deg, rgb(0 0 0 / 65%), transparent 55%),
+      repeating-linear-gradient(0deg, transparent 0 5px, rgb(0 0 0 / 10%) 6px 7px),
+      var(--wood-dark);
+    box-shadow: inset 0 0 1.2rem rgb(0 0 0 / 60%);
+  }
+
+  .library-spines {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(.27rem, .8vw, .65rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .library-spine {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    justify-items: center;
+    gap: .5rem;
+    inline-size: clamp(2.75rem, 5.6vw, 4rem);
+    block-size: var(--spine-height);
+    min-block-size: 7.5rem;
+    padding: .55rem .3rem .7rem;
+    border: 1px solid var(--amber);
+    border-radius: .35rem .35rem .2rem .2rem;
+    background: linear-gradient(90deg, rgb(0 0 0 / 30%), transparent 25% 72%, rgb(0 0 0 / 28%)), var(--spine-color, var(--wood-mid));
+    box-shadow: inset 0 -.35rem var(--wood-dark), .2rem .2rem .35rem rgb(0 0 0 / 40%);
+    color: var(--amber-hi);
+    cursor: pointer;
+  }
+
+  .library-spine[data-book-status='upcoming'] {
+    inline-size: clamp(2.75rem, 5vw, 3.6rem);
+    border-style: dashed;
+    color: var(--ink-muted);
+  }
+
+  .spine-volume {
+    inline-size: 100%;
+    padding-block-end: .3rem;
+    border-block-end: 1px solid currentColor;
+    font: 500 .65rem/1.2 var(--theme-font-mono);
+    text-align: center;
+  }
+
+  .spine-title {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    font: 600 clamp(.875rem, 1.4vw, 1.04rem)/1.18 var(--theme-font-body);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  .library-spine:hover,
+  .library-spine[aria-pressed='true'] {
+    border-color: var(--paper-kraft);
+    color: var(--paper-cream);
+    box-shadow: inset 0 -.35rem var(--amber), .2rem .2rem .35rem rgb(0 0 0 / 40%);
+  }
+
+  .library-spine[aria-pressed='true'] {
+    transform: translateY(-.25rem);
+  }
+
+  .library-spine:focus-visible {
+    outline: 2px solid var(--paper-cream);
+    outline-offset: 2px;
+  }
+
+  .library-decor {
+    position: relative;
+    inline-size: clamp(6.75rem, 15vw, 10rem);
+    aspect-ratio: 112 / 102;
+    margin-block-end: -.2rem;
+  }
+
+  .library-decor-art {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .library-decor-art :global(#wooden-shelf-frame),
+  .library-decor-art :global(#published-books),
+  .library-decor-art :global(#upcoming-placeholder-books) {
+    display: none;
+  }
+
+  .library-espresso {
+    position: absolute;
+    inset: 35% auto auto 73%;
+    inline-size: 16%;
+    block-size: 16%;
+    border: 1px solid var(--paper-muted);
+    border-radius: .15rem .15rem .4rem .4rem;
+    background: var(--paper-kraft);
+  }
+
+  .library-espresso::after {
+    position: absolute;
+    inset: 14% -35% auto auto;
+    inline-size: 40%;
+    block-size: 54%;
+    border: 2px solid var(--paper-kraft);
+    border-inline-start: 0;
+    border-radius: 0 50% 50% 0;
+    content: '';
+  }
+
+  .library-selection {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

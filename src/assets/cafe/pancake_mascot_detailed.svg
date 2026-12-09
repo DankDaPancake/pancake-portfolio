@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <!-- Ambient Warm Halo -->
+    <radialGradient id="haloGrad" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#DF9A57" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#15100D" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pancake Crust & Fluffy Edge Gradients -->
+    <linearGradient id="crustGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2B468"/>
+      <stop offset="55%" stop-color="#D98B42"/>
+      <stop offset="100%" stop-color="#A85F24"/>
+    </linearGradient>
+
+    <linearGradient id="crumbGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E5B97C"/>
+      <stop offset="50%" stop-color="#F8DFB4"/>
+      <stop offset="100%" stop-color="#D9A667"/>
+    </linearGradient>
+
+    <!-- Rich Maple Syrup Gradient -->
+    <linearGradient id="syrupGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A4817"/>
+      <stop offset="50%" stop-color="#6E2E0C"/>
+      <stop offset="100%" stop-color="#4A1D06"/>
+    </linearGradient>
+
+    <!-- Butter Beret Gradient -->
+    <linearGradient id="butterGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="60%" stop-color="#F6D068"/>
+      <stop offset="100%" stop-color="#DFA53A"/>
+    </linearGradient>
+
+    <!-- Ceramic Plate Gradient -->
+    <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D8C9B4"/>
+      <stop offset="50%" stop-color="#F7F0E4"/>
+      <stop offset="100%" stop-color="#CEBEA7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Layer 1: Subtle Warm Halo -->
+  <g id="ambient-glow">
+    <circle cx="120" cy="126" r="106" fill="url(#haloGrad)"/>
+  </g>
+
+  <!-- Layer 2: Ceramic Saucer Plate -->
+  <g id="ceramic-plate">
+    <ellipse cx="120" cy="204" rx="82" ry="15" fill="#0B0705" fill-opacity="0.55"/>
+    <ellipse cx="120" cy="194" rx="86" ry="20" fill="url(#plateGrad)" stroke="#9A5B25" stroke-width="2"/>
+    <ellipse cx="120" cy="193" rx="68" ry="13" fill="none" stroke="#DF9A57" stroke-opacity="0.55" stroke-width="1.4"/>
+    <ellipse cx="120" cy="191" rx="56" ry="9" fill="#241913" fill-opacity="0.16"/>
+  </g>
+
+  <!-- Layer 3: 3-Stack Fluffy Golden Pancakes -->
+  <g id="pancake-stack">
+    <!-- Bottom Pancake (#3) -->
+    <g id="pancake-bottom">
+      <path d="M46 168 C46 184 78 195 120 195 C162 195 194 184 194 168 V156 H46 Z" fill="url(#crumbGrad)" stroke="#4A2711" stroke-width="2"/>
+      <ellipse cx="120" cy="156" rx="74" ry="22" fill="url(#crustGrad)" stroke="#4A2711" stroke-width="2"/>
+      <!-- Toasted side pore dots -->
+      <circle cx="66" cy="176" r="1.6" fill="#B57539" fill-opacity="0.7"/>
+      <circle cx="80" cy="182" r="1.2" fill="#B57539" fill-opacity="0.6"/>
+      <circle cx="164" cy="178" r="1.5" fill="#B57539" fill-opacity="0.7"/>
+    </g>
+
+    <!-- Middle Pancake (#2) -->
+    <g id="pancake-middle">
+      <path d="M44 139 C44 155 77 167 120 167 C163 167 196 155 196 139 V124 H44 Z" fill="url(#crumbGrad)" stroke="#4A2711" stroke-width="2"/>
+      <ellipse cx="120" cy="124" rx="76" ry="23" fill="url(#crustGrad)" stroke="#4A2711" stroke-width="2"/>
+      <!-- Fluffy side highlights & pores -->
+      <circle cx="62" cy="144" r="1.4" fill="#B57539" fill-opacity="0.65"/>
+      <circle cx="176" cy="145" r="1.5" fill="#B57539" fill-opacity="0.65"/>
+    </g>
+
+    <!-- Top Pancake (#1) -->
+    <g id="pancake-top">
+      <path d="M50 107 C50 123 81 135 120 135 C159 135 190 123 190 107 V94 H50 Z" fill="url(#crumbGrad)" stroke="#4A2711" stroke-width="2"/>
+      <ellipse cx="120" cy="94" rx="70" ry="22" fill="url(#crustGrad)" stroke="#4A2711" stroke-width="2"/>
+      <!-- Soft golden top sheen -->
+      <ellipse cx="118" cy="91" rx="52" ry="14" fill="#F8CA84" fill-opacity="0.28"/>
+    </g>
+  </g>
+
+  <!-- Layer 4: Cozy Cafe Barista Apron -->
+  <g id="barista-apron">
+    <!-- Waist strap wrapping lower stack -->
+    <path d="M51 154 C74 166 166 166 189 154" stroke="#263329" stroke-width="5" stroke-linecap="round"/>
+    <!-- Main apron skirt -->
+    <path d="M78 159 C94 164 146 164 162 159 L167 187 C148 193 92 193 73 187 Z" fill="#263329" stroke="#141C16" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Decorative amber stitching -->
+    <path d="M82 163 C96 167 144 167 158 163 L162 183 C145 188 95 188 78 183 Z" fill="none" stroke="#DF9A57" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2.5"/>
+    <!-- Front pocket + tiny wooden tasting spoon -->
+    <path d="M101 169 H139 V181 C139 184 136 186 132 186 H108 C104 186 101 184 101 181 Z" fill="#1D2820" stroke="#DF9A57" stroke-opacity="0.65" stroke-width="1.1"/>
+    <line x1="128" y1="169" x2="133" y2="159" stroke="#DF9A57" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Tiny brass apron rivets -->
+    <circle cx="84" cy="162" r="2.2" fill="#F4BA78"/>
+    <circle cx="156" cy="162" r="2.2" fill="#F4BA78"/>
+    <!-- Mini white cafe name badge on pocket -->
+    <rect x="107" y="173" width="16" height="7" rx="2" fill="#F7F0E4"/>
+    <line x1="110" y1="176.5" x2="120" y2="176.5" stroke="#8A4F1E" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layer 5: Glossy Maple Syrup Glaze & Drips -->
+  <g id="maple-syrup">
+    <path d="M62 88
+             C66 74 96 68 120 68
+             C144 68 174 74 178 88
+             C181 98 177 110 174 120
+             C172 126 165 126 164 118
+             C163 111 160 105 154 106
+             C148 107 147 118 143 128
+             C140 135 132 135 131 126
+             C130 116 126 109 118 109
+             C110 109 107 118 103 123
+             C99 128 92 126 92 119
+             C92 111 86 105 80 108
+             C74 111 72 124 66 124
+             C60 124 58 113 60 102
+             C61 96 60 92 62 88 Z"
+          fill="url(#syrupGrad)" stroke="#3D1705" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Glossy syrup specular highlights -->
+    <path d="M76 82 C88 76 106 74 118 74" stroke="#F4BA78" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M137 114 C137 119 136 123 135 127" stroke="#F4BA78" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+    <path d="M67 109 C66 113 66 116 65 119" stroke="#F4BA78" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M169 106 C169 111 168 115 167 118" stroke="#F4BA78" stroke-opacity="0.45" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layer 6: Melting Butter Pat Beret & Coffee Leaf Pin -->
+  <g id="butter-beret">
+    <!-- Melted butter pool -->
+    <ellipse cx="120" cy="77" rx="34" ry="8" fill="#F6D068" fill-opacity="0.45"/>
+    <!-- Tilted soft butter cube -->
+    <g transform="rotate(-7 120 66)">
+      <rect x="96" y="50" width="46" height="26" rx="7" fill="url(#butterGrad)" stroke="#8A4F1E" stroke-width="1.8"/>
+      <path d="M102 56 H134" stroke="#FFF9D6" stroke-opacity="0.8" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Cute Coffee Leaf & Roasted Bean Pin tucked into the butter beret -->
+    <g id="coffee-leaf-pin" transform="translate(136, 44)">
+      <path d="M4 16 C6 4 18 0 26 4 C22 14 14 20 4 16 Z" fill="#8FA876" stroke="#241913" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M6 15 C12 11 18 8 23 5" stroke="#CFE0BD" stroke-width="1.1" stroke-linecap="round"/>
+      <ellipse cx="5" cy="17" rx="5.5" ry="4" fill="#5A2E14" stroke="#241913" stroke-width="1.2" transform="rotate(-24 5 17)"/>
+      <path d="M2 16 Q5 17 8 18" stroke="#DF9A57" stroke-width="0.9" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Layer 7: Cute Expressive Face -->
+  <g id="face-expression">
+    <!-- Soft Rosy Cheeks -->
+    <ellipse cx="83" cy="144" rx="9" ry="5.5" fill="#E07251" fill-opacity="0.52"/>
+    <ellipse cx="157" cy="144" rx="9" ry="5.5" fill="#E07251" fill-opacity="0.52"/>
+    <!-- Left Glossy Espresso Eye -->
+    <circle cx="96" cy="136" r="7" fill="#1C120D"/>
+    <circle cx="98.5" cy="133.5" r="2.4" fill="#FFFFFF"/>
+    <circle cx="93.5" cy="138.5" r="1.1" fill="#FFFFFF" fill-opacity="0.8"/>
+    <!-- Right Glossy Espresso Eye -->
+    <circle cx="144" cy="136" r="7" fill="#1C120D"/>
+    <circle cx="146.5" cy="133.5" r="2.4" fill="#FFFFFF"/>
+    <circle cx="141.5" cy="138.5" r="1.1" fill="#FFFFFF" fill-opacity="0.8"/>
+    <!-- Happy Eyebrows -->
+    <path d="M89 125 Q96 121 102 125" stroke="#4A2711" stroke-width="2" stroke-linecap="round"/>
+    <path d="M138 125 Q144 121 151 125" stroke="#4A2711" stroke-width="2" stroke-linecap="round"/>
+    <!-- Warm Welcoming Smile -->
+    <path d="M111 141 Q120 150 129 141" stroke="#241913" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layer 8: Little Waving Arm & Mini Steaming Espresso Cup -->
+  <g id="arms-and-cup">
+    <!-- Left Waving Arm -->
+    <path d="M48 142 C32 136 26 122 33 114" stroke="#4A2711" stroke-width="8" stroke-linecap="round"/>
+    <path d="M48 142 C32 136 26 122 33 114" stroke="#E5A257" stroke-width="4.8" stroke-linecap="round"/>
+    <!-- Motion sparkle lines near waving hand -->
+    <path d="M21 112 L16 108 M23 103 L21 97" stroke="#F4BA78" stroke-width="1.8" stroke-linecap="round"/>
+
+    <!-- Right Arm holding a Mini Espresso Cup -->
+    <path d="M192 144 C205 144 210 136 208 128" stroke="#4A2711" stroke-width="8" stroke-linecap="round"/>
+    <path d="M192 144 C205 144 210 136 208 128" stroke="#E5A257" stroke-width="4.8" stroke-linecap="round"/>
+
+    <!-- Mini Porcelain Espresso Cup -->
+    <g id="mini-espresso-cup" transform="translate(196, 108)">
+      <!-- Steam wisps -->
+      <path d="M9 -2 C6 -7 12 -11 9 -16" stroke="#F7F0E4" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M16 -3 C14 -7 19 -10 16 -14" stroke="#F7F0E4" stroke-opacity="0.5" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Cup handle -->
+      <path d="M24 6 C31 6 31 17 24 17" stroke="#F7F0E4" stroke-width="2.4"/>
+      <!-- Cup body -->
+      <path d="M2 3 H25 L22 20 C22 22 20 23 18 23 H9 C7 23 5 22 5 20 Z" fill="#F7F0E4" stroke="#4A2711" stroke-width="1.6"/>
+      <!-- Espresso rim -->
+      <ellipse cx="13.5" cy="3.5" rx="10.5" ry="2.6" fill="#5A2E14"/>
+      <!-- Tiny saucer -->
+      <ellipse cx="13.5" cy="24" rx="13" ry="2.8" fill="#DF9A57" stroke="#4A2711" stroke-width="1.2"/>
+    </g>
+  </g>
+</svg>

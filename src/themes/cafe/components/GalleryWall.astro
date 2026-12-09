@@ -1,0 +1,160 @@
+---
+import galleryArtwork from '../../../assets/cafe/11-gallery-hanging-frame.svg?url';
+import { resolveMediaUrl } from '../../../data/media';
+import type { CafeZoneProps } from '../types';
+import GalleryFramePhoto from './GalleryFramePhoto.astro';
+import GalleryLightbox from './GalleryLightbox.astro';
+
+type Props = CafeZoneProps;
+
+const { locale, content } = Astro.props;
+const isVietnamese = locale === 'vi';
+const missingLabel = isVietnamese ? 'Ảnh chưa được thêm' : 'Photo not yet added';
+const closeLabel = isVietnamese ? 'Đóng' : 'Close';
+const empty = content.galleryFrames.length === 0;
+const frames = empty ? [{
+  id: '',
+  imageSrc: null,
+  imageAlt: null,
+  title: isVietnamese ? 'Chưa có ảnh trưng bày' : 'No photos on display yet',
+  placeTime: '',
+  story: '',
+}] : content.galleryFrames;
+---
+
+<section id="zone-gallery" class="cafe-zone" aria-labelledby="cafe-gallery-title">
+  <header>
+    <p class="cafe-kicker">{isVietnamese ? '06 · Khu triển lãm ảnh' : '06 · Gallery Wall'}</p>
+    <h2 id="cafe-gallery-title">{isVietnamese ? 'Ảnh những chuyến đi' : 'Travel memories'}</h2>
+  </header>
+
+  <ul class="gallery-frames">
+    {frames.map((frame) => {
+      const imageSrc = frame.imageSrc?.trim();
+      const photo = imageSrc ? resolveMediaUrl(imageSrc) : null;
+      const openId = photo || frame.story.trim() ? 'cafe-gallery-photo-' + frame.id : undefined;
+      const Frame = openId ? 'button' : 'div';
+
+      return (
+        <li>
+          <Frame
+            class="gallery-frame"
+            type={openId ? 'button' : undefined}
+            aria-haspopup={openId ? 'dialog' : undefined}
+            aria-controls={openId}
+            data-cafe-dialog-open={openId}
+          >
+            <img class="gallery-art" src={galleryArtwork} width="240" height="270" alt="" decoding="async" />
+            <span class="gallery-mat">
+              <GalleryFramePhoto src={photo} alt="" missingLabel={empty ? undefined : missingLabel} />
+            </span>
+            <span class="gallery-plaque">
+              {frame.placeTime && <span class="gallery-place-time">{frame.placeTime}</span>}
+              <span class="gallery-title">{frame.title}</span>
+            </span>
+          </Frame>
+          {openId && (
+            <GalleryLightbox
+              id={openId}
+              title={frame.title}
+              placeTime={frame.placeTime}
+              story={frame.story}
+              photo={photo}
+              imageAlt={frame.imageAlt?.trim() || ''}
+              closeLabel={closeLabel}
+              missingLabel={missingLabel}
+            />
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .gallery-frames {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 20rem));
+    justify-content: center;
+    row-gap: 1.25rem;
+    max-inline-size: 68rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery-frame {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: start;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: .45rem;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    text-align: center;
+  }
+
+  button.gallery-frame { cursor: pointer; }
+
+  .gallery-frame::before {
+    position: absolute;
+    z-index: -2;
+    inset: 0 7.5% 4.4%;
+    margin-block-start: 18.333%;
+    border: 1px solid color-mix(in srgb, var(--amber-hi) 33%, var(--wood-light));
+    border-radius: 4% / 3.7%;
+    background: var(--wood-mid);
+    box-shadow: .35rem .65rem 1.1rem rgb(0 0 0 / 36%);
+    content: '';
+  }
+
+  .gallery-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    pointer-events: none;
+  }
+
+  .gallery-mat {
+    display: block;
+    margin: 26.666% 15.833% 0;
+  }
+
+  .gallery-plaque {
+    display: grid;
+    gap: .18rem;
+    align-content: center;
+    min-block-size: 3rem;
+    margin: 8.333% 14.166% 9.2%;
+    padding: .3rem .45rem;
+    border: 1px solid color-mix(in srgb, var(--amber) 44%, var(--wall-warm));
+    border-radius: .25rem;
+    background: var(--wall);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  button.gallery-frame:hover .gallery-plaque { border-color: var(--amber-hi); }
+
+  button.gallery-frame:focus-visible {
+    outline: 2px solid var(--amber-hi);
+    outline-offset: .25rem;
+  }
+
+  .gallery-place-time {
+    color: var(--amber-hi);
+    font-family: var(--font-mono, monospace);
+    font-size: .67rem;
+  }
+
+  .gallery-title { font-size: .9rem; }
+</style>

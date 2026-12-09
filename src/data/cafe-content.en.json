@@ -1,0 +1,212 @@
+{
+  "wipOrders": [],
+  "projectBags": [
+    {
+      "id": "thinkalgo",
+      "batchLabel": "Batch 01",
+      "category": "Programming education",
+      "title": "ThinkAlgo",
+      "logoSrc": null,
+      "tagline": "A platform for authoring and judging programming exercises.",
+      "isReserve": false,
+      "context": "ThinkAlgo brings lesson materials, problem authoring and automated judging into one place for programming instructors.",
+      "contribution": "I built the problem authoring flow with Markdown and KaTeX previews, problem versioning and controlled access to attachments. I also added imports for Themis, VNOJ and Polygon packages so teachers could reuse existing exercises.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Cloudflare R2",
+        "Python"
+      ],
+      "url": "https://thinkalgo-landing.vercel.app/"
+    },
+    {
+      "id": "veylo",
+      "batchLabel": "Batch 02",
+      "category": "Last-mile delivery",
+      "title": "Veylo",
+      "logoSrc": null,
+      "tagline": "Order management and delivery coordination for local hubs.",
+      "isReserve": false,
+      "context": "Veylo is a university team project for dispatchers managing orders, shifts and deliveries at small hubs.",
+      "contribution": "I led the project and built the dispatch workspace with CSV import feedback and recovery from conflicting edits. I implemented staff sign-in, scoped access by hub and role, and coordinated integration testing.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Better Auth"
+      ]
+    },
+    {
+      "id": "reserve",
+      "batchLabel": "Reserve",
+      "category": "Future project",
+      "title": "Reserve",
+      "logoSrc": null,
+      "tagline": "Space for a future project.",
+      "isReserve": true,
+      "context": "This spot is reserved for a future project.",
+      "contribution": "Project details will be added once there is something to share.",
+      "tags": []
+    }
+  ],
+  "libraryBooks": [
+    {
+      "id": "algorithms",
+      "volumeRoman": "I",
+      "spineTitle": "Algorithms",
+      "status": "published",
+      "heightPx": 185,
+      "spineColor": "#654634",
+      "chapterLabel": "Vol. I",
+      "title": "Competitive programming",
+      "description": "Competitive programming shaped how I break problems down, look for edge cases and evaluate the tradeoffs in a solution.",
+      "tags": [
+        "Algorithms",
+        "Problem solving"
+      ],
+      "pageNote": "National finalist at VOI 2023."
+    },
+    {
+      "id": "web",
+      "volumeRoman": "II",
+      "spineTitle": "Full-stack",
+      "status": "published",
+      "heightPx": 170,
+      "spineColor": "#36504A",
+      "chapterLabel": "Vol. II",
+      "title": "Full-stack development",
+      "description": "I work on the interfaces, data models and access rules behind tools for education and everyday operations.",
+      "tags": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "PostgreSQL"
+      ],
+      "pageNote": "See ThinkAlgo and Veylo on the project shelf."
+    },
+    {
+      "id": "teaching",
+      "volumeRoman": "III",
+      "spineTitle": "Teaching",
+      "status": "published",
+      "heightPx": 192,
+      "spineColor": "#64403B",
+      "chapterLabel": "Vol. III",
+      "title": "Teaching programming",
+      "description": "I teach competitive programming to middle-school students and adapt exercises to each lesson, using recordings and shared materials to support review.",
+      "tags": [
+        "Competitive programming",
+        "Teaching"
+      ],
+      "pageNote": "ThinkMath to ThinkAlgo, July 2026 onward."
+    },
+    {
+      "id": "testing",
+      "volumeRoman": "IV",
+      "spineTitle": "Testing",
+      "status": "published",
+      "heightPx": 160,
+      "spineColor": "#4C4840",
+      "chapterLabel": "Vol. IV",
+      "title": "Integration testing",
+      "description": "I use integration and end-to-end tests to check permissions, concurrent edits and the paths that staff and learners rely on.",
+      "tags": [
+        "Integration tests",
+        "E2E",
+        "Docker",
+        "WSL"
+      ],
+      "pageNote": "Veylo was an opportunity to test the dispatcher workflow across roles and hubs."
+    },
+    {
+      "id": "volume-v",
+      "volumeRoman": "V",
+      "spineTitle": "To come",
+      "status": "upcoming",
+      "heightPx": 166,
+      "spineColor": "#513D32",
+      "chapterLabel": "Vol. V",
+      "title": "Future volume V",
+      "description": "This space is reserved for a future write-up.",
+      "tags": [],
+      "pageNote": "Coming later."
+    },
+    {
+      "id": "volume-vi",
+      "volumeRoman": "VI",
+      "spineTitle": "To come",
+      "status": "upcoming",
+      "heightPx": 179,
+      "spineColor": "#513D32",
+      "chapterLabel": "Vol. VI",
+      "title": "Future volume VI",
+      "description": "This space is reserved for a future write-up.",
+      "tags": [],
+      "pageNote": "Coming later."
+    },
+    {
+      "id": "volume-vii",
+      "volumeRoman": "VII",
+      "spineTitle": "To come",
+      "status": "upcoming",
+      "heightPx": 156,
+      "spineColor": "#513D32",
+      "chapterLabel": "Vol. VII",
+      "title": "Future volume VII",
+      "description": "This space is reserved for a future write-up.",
+      "tags": [],
+      "pageNote": "Coming later."
+    },
+    {
+      "id": "volume-viii",
+      "volumeRoman": "VIII",
+      "spineTitle": "To come",
+      "status": "upcoming",
+      "heightPx": 185,
+      "spineColor": "#513D32",
+      "chapterLabel": "Vol. VIII",
+      "title": "Future volume VIII",
+      "description": "This space is reserved for a future write-up.",
+      "tags": [],
+      "pageNote": "Coming later."
+    },
+    {
+      "id": "volume-ix",
+      "volumeRoman": "IX",
+      "spineTitle": "To come",
+      "status": "upcoming",
+      "heightPx": 168,
+      "spineColor": "#513D32",
+      "chapterLabel": "Vol. IX",
+      "title": "Future volume IX",
+      "description": "This space is reserved for a future write-up.",
+      "tags": [],
+      "pageNote": "Coming later."
+    }
+  ],
+  "stageSessions": [
+    {
+      "id": "studev",
+      "pillLabel": "StuDev",
+      "sessionTag": "Nov 2025–Present",
+      "title": "Building with StuDev",
+      "story": "I contribute back-end features, data models and business logic as a core member of a 12-person student team. We use Git branches and pull requests to review and coordinate work."
+    },
+    {
+      "id": "vnu-hcm",
+      "pillLabel": "VNU-HCM",
+      "sessionTag": "2024–Present",
+      "title": "Studying Information Technology",
+      "story": "I study at the University of Science, VNU-HCM. I received a full-tuition academic scholarship in the second semester of my first year and held a GPA of 3.72/4.0 through Year 2."
+    },
+    {
+      "id": "voi-2023",
+      "pillLabel": "VOI 2023",
+      "sessionTag": "2023",
+      "title": "Competing in informatics",
+      "story": "I studied Informatics at the High School for the Gifted and reached the national final of the Vietnam National Olympiad in Informatics in 2023."
+    }
+  ],
+  "galleryFrames": []
+}
