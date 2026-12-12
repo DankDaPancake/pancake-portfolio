@@ -21,6 +21,8 @@ With `npm run dev`, open `/preview/coffee/` and `/preview/chess/` to compare the
 
 The Café Walkthrough is available in dev at `/preview/cafe/` and `/vi/preview/cafe/`. Its sections read `src/data/cafe-content.en.json` and `src/data/cafe-content.vi.json`, which are also available in the local CMS. Add gallery images and project logos through the corresponding fields. Set `activeTheme` to `cafe` in your local site settings to check the new theme at the public entry points.
 
+Café opens in Evening Roastery. The Light and Dark buttons switch between Morning and Evening and save the choice across both languages in `pancake_cafe_theme`. The CMS controls the evening palette. The morning palette and material blends live in `src/themes/cafe/styles/cafe-tokens.css`. Replace the repeating tiles in `public/textures/` using the same filenames to change the surfaces.
+
 The Motion button saves the visitor's choice across both languages. With the system's reduced-motion setting and no saved choice, scroll-controlled scenes stay active and looping effects stop.
 
 To use a profile photo, add `src/assets/portrait.jpg`. Astro displays it in the existing 3:4 arch. The illustration appears when the file is absent.

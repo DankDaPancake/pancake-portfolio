@@ -11,14 +11,12 @@ interface Props {
 
 const { id, bag, locale } = Astro.props;
 const labels = locale === 'vi'
-  ? { close: 'Đóng', reserve: 'Mẻ dự trữ', context: 'Bối cảnh', contribution: 'Đóng góp', stack: 'Công nghệ', visit: 'Xem dự án' }
-  : { close: 'Close', reserve: 'Held in reserve', context: 'Context', contribution: 'Contribution', stack: 'Tech stack', visit: 'Visit project' };
+  ? { close: 'Đóng', context: 'Bối cảnh', contribution: 'Đóng góp', stack: 'Công nghệ' }
+  : { close: 'Close', context: 'Context', contribution: 'Contribution', stack: 'Tech stack' };
 ---
 
 <CafeDialog {id} title={bag.title} closeLabel={labels.close}>
   <div class="project-context">
-    <p class="project-batch">{bag.batchLabel} · {bag.category}{bag.isReserve && ` · ${labels.reserve}`}</p>
-    <p>{bag.tagline}</p>
     <section>
       <h3>{labels.context}</h3>
       <p>{bag.context}</p>
@@ -37,7 +35,6 @@ const labels = locale === 'vi'
         </ul>
       </section>
     )}
-    {bag.url && <a class="project-link" href={bag.url}>{labels.visit} <span aria-hidden="true">↗</span></a>}
   </div>
 </CafeDialog>
 
@@ -45,7 +42,9 @@ const labels = locale === 'vi'
   .project-context {
     display: grid;
     gap: 1.1rem;
-    margin-block-start: .55rem;
+    margin-block-start: 1rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--paper-muted);
     overflow-wrap: anywhere;
   }
 
@@ -57,12 +56,6 @@ const labels = locale === 'vi'
   .project-context h3 {
     margin-block-end: .25rem;
     font-size: 1rem;
-  }
-
-  .project-batch {
-    color: var(--paper-muted);
-    font-family: var(--theme-font-mono);
-    font-size: .8125rem;
   }
 
   .project-stack {
@@ -80,18 +73,5 @@ const labels = locale === 'vi'
     border-radius: 2rem;
     color: var(--paper-muted);
     font-size: .8125rem;
-  }
-
-  .project-link {
-    justify-self: start;
-    color: var(--paper-ink);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-
-  .project-link:focus-visible {
-    outline: 2px solid var(--paper-ink);
-    outline-offset: 3px;
   }
 </style>

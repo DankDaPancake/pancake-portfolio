@@ -11,6 +11,7 @@ import GalleryWall from './components/GalleryWall.astro';
 import KnowledgeBookshelf from './components/KnowledgeBookshelf.astro';
 import LoungeTable from './components/LoungeTable.astro';
 import StorefrontFacade from './components/StorefrontFacade.astro';
+import { CAFE_THEME_KEY } from './scripts/preferences';
 import styles from './styles/cafe.css?url';
 import type { CafeContent } from './types';
 
@@ -47,21 +48,30 @@ const zones = [
 
 <BaseLayout locale={locale} config={config} bodyId="cafe-walkthrough">
   <Fragment slot="head">
-    <link rel="stylesheet" href={styles} />
-    <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY }}>
+    <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, themeKey: CAFE_THEME_KEY }}>
+      const root = document.documentElement;
+      root.dataset.theme = 'dark';
       try {
+        if (localStorage.getItem(themeKey) === 'light') root.dataset.theme = 'light';
         const saved = localStorage.getItem(motionStorageKey);
-        if (saved === 'true' || saved === 'false') document.documentElement.dataset.forceMotion = saved;
+        if (saved === 'true' || saved === 'false') root.dataset.forceMotion = saved;
       } catch {
         // System motion preferences still apply when storage is unavailable.
       }
+      const motion = root.dataset.forceMotion ?? String(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+      root.dataset.motion = motion === 'true' ? 'on' : 'off';
     </script>
+    <link rel="stylesheet" href={styles} />
   </Fragment>
 
+  <span class="cafe-texture tex-plaster tex-grain" aria-hidden="true"></span>
   <a class="cafe-skip-link" href="#zone-facade">{vi ? 'Đến nội dung chính' : 'Skip to main content'}</a>
   <header class="cafe-header">
     <div class="cafe-header-inner">
-      <a class="cafe-wordmark" href="#zone-facade">DankDaPancake Café</a>
+      <a class="cafe-wordmark" href="#zone-facade">
+        <img src={base + 'cafe-favicon.svg'} alt="" width="28" height="28" />
+        <span>DankDaPancake Café</span>
+      </a>
       <nav class="cafe-nav" aria-label={vi ? 'Các khu trong quán' : 'Café areas'}>
         {zones.map(({ id, label }) => <a href={`#zone-${id}`}>{label}</a>)}
       </nav>
@@ -70,13 +80,18 @@ const zones = [
           <a href={enPath} hreflang="en" lang="en" aria-current={!vi ? 'page' : undefined}>EN</a>
           <a href={viPath} hreflang="vi" lang="vi" aria-current={vi ? 'page' : undefined}>VI</a>
         </nav>
-        <button type="button" class="cafe-motion" data-motion-toggle aria-pressed="false" hidden>
+        <button type="button" class="cafe-switch" data-light-toggle hidden>
+          <span class="cafe-day"><span aria-hidden="true">☀</span> {vi ? 'Sáng' : 'Light'}</span>
+          <span class="cafe-night"><span aria-hidden="true">☾</span> {vi ? 'Tối' : 'Dark'}</span>
+        </button>
+        <button type="button" class="cafe-switch cafe-motion" data-motion-toggle aria-pressed="false" hidden>
           {vi ? 'Chuyển động' : 'Motion'}
           <span aria-hidden="true" class="cafe-motion-on">{vi ? ' · Bật' : ' · On'}</span>
           <span aria-hidden="true" class="cafe-motion-off">{vi ? ' · Tắt' : ' · Off'}</span>
         </button>
       </div>
     </div>
+    <div class="cafe-progress" aria-hidden="true"></div>
   </header>
 
   <main class="cafe-walkthrough">
@@ -90,10 +105,12 @@ const zones = [
   </main>
 
   <script>
-    import { initMotion } from '../coffee/scripts/motion-controller';
     import { initCafeDialogs } from './scripts/dialogs';
+    import { initCafePreferences } from './scripts/preferences';
+    import { initCafeNavigation } from './scripts/navigation';
 
-    initMotion();
+    initCafePreferences();
+    initCafeNavigation();
     initCafeDialogs();
   </script>
 </BaseLayout>

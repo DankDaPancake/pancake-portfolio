@@ -1,0 +1,76 @@
+#cafe-walkthrough {
+  --wall: var(--theme-bg);
+  --wall-warm: var(--theme-wall-warm);
+  --wood-dark: var(--theme-wood-dark);
+  --wood-mid: var(--theme-wood-mid);
+  --wood-light: var(--theme-wood-light);
+  --paper-kraft: var(--theme-paper-kraft);
+  --paper-cream: var(--theme-paper-cream);
+  --paper-ink: var(--theme-paper-ink);
+  --paper-muted: var(--theme-paper-muted);
+  --chalkboard: var(--theme-chalkboard);
+  --amber: var(--theme-amber);
+  --amber-hi: var(--theme-amber-hi);
+  --sage: var(--theme-sage);
+  --terracotta: var(--theme-terracotta);
+  --ink: var(--theme-ink);
+  --ink-muted: var(--theme-ink-muted);
+  --chalk-ink: #f3ede2;
+  --chalk-muted: #d5c8b6;
+  --chalk-amber: #df9a57;
+  --chalk-amber-hi: #f4ba78;
+  --shadow-obj: 0 22px 48px rgb(0 0 0 / 55%);
+  --surface-blend: soft-light;
+  --surface-opacity-wall: .14;
+  --surface-opacity-brick: .16;
+  --surface-opacity-obj: .18;
+}
+
+html[data-theme="light"] #cafe-walkthrough {
+  --wall: #f4ede2;
+  --wall-warm: #ece3d4;
+  --wood-dark: #fbf6ee;
+  --wood-mid: #e7dac6;
+  --wood-light: #7c583e;
+  --paper-kraft: #fffbf3;
+  --paper-cream: #fffdf8;
+  --paper-ink: #1c130d;
+  --paper-muted: #4a372b;
+  --chalkboard: #1b2521;
+  --chalk-ink: #f5efe6;
+  --amber: #984f16;
+  --amber-hi: #7a3c0d;
+  --sage: #365a2b;
+  --terracotta: #a1421c;
+  --ink: #1c130d;
+  --ink-muted: #4a372b;
+  --shadow-obj: 0 20px 44px rgb(42 26 16 / 14%);
+  --surface-blend: multiply;
+  --surface-opacity-wall: .16;
+  --surface-opacity-brick: .18;
+  --surface-opacity-obj: .22;
+}
+
+/* The isolated parent keeps this layer above its artwork and below its text. */
+.cafe-texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: var(--surface-blend);
+  opacity: var(--surface-opacity-obj);
+  background-image: var(--material);
+  background-size: 256px 256px;
+}
+.tex-brick { --material: url('/textures/brick-limewash.webp'); opacity: var(--surface-opacity-brick); }
+.tex-plaster { --material: url('/textures/plaster-stucco.webp'); opacity: var(--surface-opacity-wall); }
+.tex-subway { --material: url('/textures/subway-tile.webp'); opacity: var(--surface-opacity-wall); }
+.tex-kraft { --material: url('/textures/kraft-paper.webp'); }
+.tex-wood { --material: url('/textures/raw-wood.webp'); }
+.tex-cork { --material: url('/textures/natural-cork.webp'); opacity: .26; }
+.tex-grain {
+  background-image: url('/textures/paper-grain.svg'), var(--material);
+  background-size: 180px 180px, 256px 256px;
+  background-blend-mode: overlay;
+}

@@ -13,36 +13,39 @@ const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
 
 <section class="cafe-zone" id="zone-shelf" aria-labelledby="cafe-shelf-title">
   <h2 id="cafe-shelf-title">{title}</h2>
-  <ul class="project-shelf">
-    {content.projectBags.map(bag => (
-      <li class="project-shelf-slot">
-        <button
-          class:list={['coffee-bag', { 'coffee-bag-reserve': bag.isReserve }]}
-          type="button"
-          aria-haspopup="dialog"
-          aria-labelledby={`cafe-bag-${bag.id}-title`}
-          aria-describedby={`cafe-bag-${bag.id}-details`}
-          data-cafe-dialog-open={`cafe-project-${bag.id}`}
-        >
-          <img class="coffee-bag-art" src={bagArtwork} width="280" height="360" alt="" loading="lazy" />
-          <span class="coffee-bag-label">
-            <span class="coffee-bag-batch">{bag.batchLabel} · {bag.category}</span>
-            <span class="coffee-bag-logo" aria-hidden="true">
-              {bag.logoSrc
-                ? <img src={resolveMediaUrl(bag.logoSrc)} alt="" loading="lazy" />
-                : bag.title.charAt(0)}
+  <div class="project-shelf">
+    <span aria-hidden="true" class="cafe-texture tex-wood"></span>
+    <ul>
+      {content.projectBags.map(bag => (
+        <li class="project-shelf-slot">
+          <button
+            class:list={['coffee-bag', { 'coffee-bag-reserve': bag.isReserve }]}
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls={`cafe-project-${bag.id}`}
+            data-cafe-dialog-open={`cafe-project-${bag.id}`}
+          >
+            <img class="coffee-bag-art" src={bagArtwork} width="280" height="360" alt="" loading="lazy" />
+            <span class="coffee-bag-label">
+              <span aria-hidden="true" class="cafe-texture tex-kraft tex-grain"></span>
+              <span class="coffee-bag-batch">{bag.batchLabel}<br />{bag.category}</span>
+              <span class="coffee-bag-logo" aria-hidden="true">
+                {bag.logoSrc
+                  ? <img src={resolveMediaUrl(bag.logoSrc)} alt="" loading="lazy" />
+                  : bag.title.charAt(0)}
+              </span>
+              <strong>{bag.title}</strong>
+              <span class="coffee-bag-details">
+                {bag.isReserve && <span class="coffee-bag-status">{reserveLabel}</span>}
+                {bag.tagline}
+              </span>
             </span>
-            <strong id={`cafe-bag-${bag.id}-title`}>{bag.title}</strong>
-            <span class="coffee-bag-details" id={`cafe-bag-${bag.id}-details`}>
-              {bag.isReserve && <span class="coffee-bag-status">{reserveLabel}</span>}
-              {bag.tagline}
-            </span>
-          </span>
-        </button>
-        <ProjectContextModal id={`cafe-project-${bag.id}`} bag={bag} locale={locale} />
-      </li>
-    ))}
-  </ul>
+          </button>
+          <ProjectContextModal id={`cafe-project-${bag.id}`} bag={bag} locale={locale} />
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 
 <style>
@@ -51,20 +54,21 @@ const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
   }
 
   .project-shelf {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-    align-items: end;
-    gap: clamp(.5rem, 3vw, 2.5rem);
-    margin: 0;
-    padding: 1.25rem clamp(.5rem, 3vw, 2rem) .625rem;
+    position: relative;
+    isolation: isolate;
     border: 7px solid var(--wood-light);
     border-block-end: 1rem solid var(--wood-light);
     border-radius: .8rem;
-    background:
-      radial-gradient(ellipse at 50% 0, rgb(223 154 87 / 31%), transparent 68%),
-      repeating-linear-gradient(0deg, transparent 0 4px, rgb(0 0 0 / 8%) 5px 6px),
-      var(--wood-dark);
-    box-shadow: inset 0 .6rem 1rem rgb(0 0 0 / 65%), 0 .8rem 2rem rgb(0 0 0 / 24%);
+    background: var(--wood-mid);
+    box-shadow: inset 0 .6rem 1rem rgb(0 0 0 / 48%), var(--shadow-obj);
+  }
+
+  .project-shelf > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    align-items: end;
+    margin: 0;
+    padding: 0;
     list-style: none;
   }
 
@@ -72,6 +76,8 @@ const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
     display: grid;
     justify-items: center;
     min-inline-size: 0;
+    padding: 1.25rem clamp(.4rem, 1.5vw, 1.25rem) .625rem;
+    background: radial-gradient(ellipse at 50% 0, rgb(255 200 131 / 52%), transparent 68%);
   }
 
   .coffee-bag {
@@ -97,8 +103,10 @@ const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
 
   .coffee-bag-label {
     position: absolute;
+    isolation: isolate;
     inset: 23.33% 12.85% 12.22%;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-content: center;
     gap: clamp(.2rem, 2cqi, .5rem);
@@ -124,7 +132,7 @@ const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
     max-inline-size: 3.2rem;
     aspect-ratio: 1;
     padding: .2rem;
-    border: 1px dashed var(--paper-muted);
+    border: 1px solid var(--paper-muted);
     border-radius: .6rem;
     background: rgb(36 25 19 / 5%);
     color: var(--paper-muted);
@@ -156,7 +164,7 @@ const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
     -webkit-line-clamp: 2;
   }
 
-  .coffee-bag-batch { -webkit-line-clamp: 1; }
+  .coffee-bag-details { -webkit-line-clamp: 3; }
 
   .coffee-bag-reserve .coffee-bag-label {
     background: linear-gradient(rgb(138 79 30 / 10%), rgb(138 79 30 / 10%)), var(--paper-kraft);
@@ -178,11 +186,9 @@ const reserveLabel = locale === 'vi' ? 'Mẻ dự trữ' : 'Held in reserve';
     outline-offset: 2px;
   }
 
-  @media (max-width: 39rem) {
-    .project-shelf {
+  @media (max-width: 43rem) {
+    .project-shelf > ul {
       grid-template-columns: 1fr;
-      gap: 0;
-      padding: 0;
     }
 
     .project-shelf-slot {

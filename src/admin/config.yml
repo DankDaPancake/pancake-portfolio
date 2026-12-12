@@ -498,12 +498,12 @@ collections:
       - {name: category, label: Category, widget: string}
       - {name: title, label: Title, widget: string}
       - {name: logoSrc, label: Project logo, widget: image, required: false}
-      - {name: tagline, label: Short description, widget: string, hint: 'The bag shows up to two lines. The project dialog shows the full text.'}
+      - {name: tagline, label: Short description, widget: string, hint: 'Write one short sentence for the bag label. Put details in the project background.'}
       - {name: isReserve, label: Reserve bag, widget: boolean, default: false}
       - {name: context, label: Background, widget: text}
       - {name: contribution, label: Contribution, widget: text}
       - &cafe-tags {name: tags, label: Tags, widget: list, required: false, field: {name: value, label: Tag, widget: string}}
-      - {name: url, label: Project URL, widget: string, required: false}
+      - {name: url, label: Project URL, widget: string, required: false, hint: 'Saved for reference. The Café dialog only shows background, contribution and technology.'}
     - name: libraryBooks
       label: Bookshelf
       widget: list

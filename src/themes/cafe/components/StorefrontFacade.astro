@@ -40,6 +40,7 @@ const windowFrame = windowSvg
 
 <section id="zone-facade" class="cafe-zone facade-zone" aria-labelledby="facade-title">
   <div class="storefront">
+    <span aria-hidden="true" class="cafe-texture tex-brick tex-grain"></span>
     <div class="awning" aria-hidden="true">
       <Fragment set:html={awning} />
       <span class="sign-name">DankDaPancake Café</span>
@@ -120,18 +121,21 @@ const windowFrame = windowSvg
 <style>
   .storefront {
     position: relative;
+    isolation: isolate;
     border: 1px solid var(--wood-light);
     border-radius: 1rem;
     background:
       radial-gradient(ellipse at 72% 34%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 62%),
       linear-gradient(155deg, var(--wall-warm), var(--wall) 75%);
-    box-shadow: inset 0 -0.55rem var(--wood-dark), 0 1.3rem 2.4rem #0003;
+    box-shadow: inset 0 -0.55rem var(--wood-mid), var(--shadow-obj);
   }
 
   .awning {
     position: relative;
     aspect-ratio: 760 / 150;
-    color: var(--amber-hi);
+    border-radius: 1rem 1rem 0 0;
+    overflow: hidden;
+    color: var(--chalk-amber-hi);
   }
 
   .awning :global(svg), .window-frame :global(svg) {
@@ -158,7 +162,7 @@ const windowFrame = windowSvg
   .sign-open {
     top: 68%;
     left: 73.1%;
-    color: var(--sage);
+    color: #8fa876;
     font-family: var(--theme-font-mono, monospace);
     font-size: clamp(0.5rem, 1.05vw, 0.85rem);
     letter-spacing: 0.075em;
@@ -194,6 +198,8 @@ const windowFrame = windowSvg
 
   .window {
     grid-area: window;
+    --amber-hi: var(--chalk-amber-hi);
+    --amber: var(--chalk-amber);
     position: relative;
     isolation: isolate;
     aspect-ratio: 360 / 320;
@@ -231,9 +237,12 @@ const windowFrame = windowSvg
 
   .window-guide {
     position: absolute;
-    inset-block-start: 43%;
+    inset-block: 43% 16%;
     inset-inline-start: 58.9%;
     width: 27.2%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     text-align: center;
   }
 
@@ -264,11 +273,12 @@ const windowFrame = windowSvg
   }
 
   .guide-button {
-    display: grid;
-    place-items: center;
+    display: block;
     width: min(100%, 7rem);
     min-height: 2.75rem;
-    margin-inline: auto;
+    max-height: 7rem;
+    margin: auto;
+    height: 100%;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -278,9 +288,10 @@ const windowFrame = windowSvg
   .guide-button:not(:disabled) { cursor: pointer; }
   .guide-button:not(:disabled):is(:hover, :focus-visible) { background: color-mix(in srgb, var(--amber) 13%, transparent); }
   .guide-button:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 2px; }
-  .guide-button img { display: block; width: 100%; height: auto; }
+  .guide-button img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
   .chalk-sign {
+    --amber-hi: var(--chalk-amber-hi);
     grid-area: chalk;
     position: relative;
     isolation: isolate;
@@ -292,7 +303,7 @@ const windowFrame = windowSvg
     border: 0.32rem solid var(--wood-light);
     border-radius: 0.3rem;
     background: var(--chalkboard);
-    color: var(--paper-cream);
+    color: var(--chalk-ink);
     box-shadow: inset 0 0 1rem #0004, 0 0.5rem 0.9rem #0004;
   }
 
@@ -312,7 +323,7 @@ const windowFrame = windowSvg
 
   .chalk-sign p {
     margin: 0 0 0.15rem;
-    color: var(--ink-muted);
+    color: var(--chalk-muted);
     font: 600 1rem/1.2 var(--theme-font-display, Georgia, serif);
   }
 
@@ -322,17 +333,17 @@ const windowFrame = windowSvg
     justify-content: space-between;
     gap: 0.7em;
     min-height: 2.75rem;
-    color: var(--paper-cream);
+    color: var(--chalk-ink);
     font-size: 0.88rem;
     font-weight: 600;
     text-underline-offset: 0.22em;
   }
 
-  .chalk-sign a + a { border-block-start: 1px dashed color-mix(in srgb, var(--ink-muted) 45%, transparent); }
+  .chalk-sign a + a { border-block-start: 1px dashed color-mix(in srgb, var(--chalk-muted) 45%, transparent); }
   .chalk-sign a span, .chalk-sign a:hover { color: var(--amber-hi); }
 
   @media (max-width: 730px) {
-    .entry { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "window" "chalk"; }
+    .entry { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "window" "chalk"; padding-block-start: 1rem; }
     .window { width: min(100%, 29rem); }
     .introduction h1 { text-wrap: wrap; }
     .chalk-sign { justify-self: center; }
@@ -340,6 +351,5 @@ const windowFrame = windowSvg
 
   @media (max-width: 420px) {
     .entry { padding-inline: 0.8rem; }
-    .guide-button { width: 79%; }
   }
 </style>

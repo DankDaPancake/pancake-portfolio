@@ -13,6 +13,7 @@ const topicsLabel = locale === 'vi' ? 'Chủ đề' : 'Topics';
 ---
 
 <div class="open-book" id="cafe-open-book">
+  <span aria-hidden="true" class="cafe-texture tex-kraft tex-grain book-paper"></span>
   <OpenBookArtwork class="open-book-art" preserveAspectRatio="none" aria-hidden="true" focusable="false" />
   {books.map((book, index) => (
     <article
@@ -49,12 +50,22 @@ const topicsLabel = locale === 'vi' ? 'Chủ đề' : 'Topics';
 
   .open-book-art {
     position: absolute;
-    z-index: -1;
+    z-index: -2;
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
     filter: drop-shadow(0 .65rem .65rem rgb(0 0 0 / 33%));
     pointer-events: none;
+  }
+
+  .open-book-art :global(#paper-spread > rect:first-child) {
+    fill: var(--paper-cream);
+  }
+
+  /* Match the inset sheet in the 460 × 230 book artwork. */
+  .open-book > .book-paper {
+    inset: 8.7% 3.91%;
+    border-radius: 1.42% / 3.16%;
   }
 
   .open-book-spread {
@@ -104,7 +115,8 @@ const topicsLabel = locale === 'vi' ? 'Chủ đề' : 'Topics';
     flex-wrap: wrap;
     gap: .3rem .4rem;
     margin: 0;
-    padding: 0;
+    /* Keep the first row clear of the ribbon on the outer page edge. */
+    padding: 0 20% 0 0;
     list-style: none;
   }
 
