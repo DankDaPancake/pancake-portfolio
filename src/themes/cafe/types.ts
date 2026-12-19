@@ -37,6 +37,7 @@ export interface CafeContent {
   stageSessions: {
     id: string;
     pillLabel: string;
+    logoSrc?: string | null;
     sessionTag: string;
     title: string;
     story: string;

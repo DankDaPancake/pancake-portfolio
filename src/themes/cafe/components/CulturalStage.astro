@@ -1,5 +1,6 @@
 ---
 import StageArtwork from '../../../assets/cafe/10-cultural-stage-easel-mic.svg';
+import { resolveMediaUrl } from '../../../data/media';
 import type { CafeZoneProps } from '../types';
 
 type Props = CafeZoneProps;
@@ -43,8 +44,15 @@ const sessions = content.stageSessions;
         <div class="stage-stories" aria-live="polite" aria-atomic="true">
           {sessions.map((session, index) => (
             <article id={'cafe-stage-story-' + session.id} data-stage-story={session.id} hidden={index !== 0}>
-              <p class="stage-tag">{session.sessionTag}</p>
-              <h3>{session.title}</h3>
+              <header class="stage-story-heading">
+                {session.logoSrc && (
+                  <img class="stage-story-logo" src={resolveMediaUrl(session.logoSrc)} alt="" width="64" height="64" loading="lazy" />
+                )}
+                <div>
+                  <p class="stage-tag">{session.sessionTag}</p>
+                  <h3>{session.title}</h3>
+                </div>
+              </header>
               <p class="stage-story">{session.story}</p>
             </article>
           ))}
@@ -215,6 +223,24 @@ const sessions = content.stageSessions;
   .stage-pick input:focus-visible + span {
     outline: 2px solid var(--chalk-amber-hi);
     outline-offset: 3px;
+  }
+
+  .stage-story-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .stage-story-heading > div { min-inline-size: 0; }
+
+  .stage-story-logo {
+    flex: none;
+    inline-size: clamp(2.25rem, 6vw, 4rem);
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: .35rem;
+    background: var(--paper-cream);
+    object-fit: contain;
   }
 
   .stage-stories h3 {

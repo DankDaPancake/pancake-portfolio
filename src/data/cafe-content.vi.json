@@ -2,27 +2,8 @@
   "wipOrders": [],
   "projectBags": [
     {
-      "id": "thinkalgo",
-      "batchLabel": "Mẻ 01",
-      "category": "Giáo dục lập trình",
-      "title": "ThinkAlgo",
-      "logoSrc": null,
-      "tagline": "Nền tảng soạn và chấm bài lập trình.",
-      "isReserve": false,
-      "context": "ThinkAlgo tập trung học liệu, công cụ soạn đề và hệ thống chấm code tự động để hỗ trợ người dạy lập trình.",
-      "contribution": "Mình xây luồng soạn đề có xem trước Markdown, KaTeX, quản lý phiên bản và phân quyền tài liệu đính kèm. Mình cũng bổ sung tính năng nhập gói Themis, VNOJ và Polygon để giảng viên dùng lại các bộ đề sẵn có.",
-      "tags": [
-        "Next.js",
-        "TypeScript",
-        "PostgreSQL",
-        "Cloudflare R2",
-        "Python"
-      ],
-      "url": "https://thinkalgo-landing.vercel.app/"
-    },
-    {
       "id": "veylo",
-      "batchLabel": "Mẻ 02",
+      "batchLabel": "Mẻ 01",
       "category": "Giao hàng chặng cuối",
       "title": "Veylo",
       "logoSrc": null,
@@ -36,6 +17,25 @@
         "PostgreSQL",
         "Better Auth"
       ]
+    },
+    {
+      "id": "thinkalgo",
+      "batchLabel": "Mẻ 02",
+      "category": "Giáo dục lập trình",
+      "title": "ThinkAlgo",
+      "logoSrc": "/uploads/logo-thinkalgo.webp",
+      "tagline": "Nền tảng soạn và chấm bài lập trình.",
+      "isReserve": false,
+      "context": "ThinkAlgo tập trung học liệu, công cụ soạn đề và hệ thống chấm code tự động để hỗ trợ người dạy lập trình.",
+      "contribution": "Mình xây luồng soạn đề có xem trước Markdown, KaTeX, quản lý phiên bản và phân quyền tài liệu đính kèm. Mình cũng bổ sung tính năng nhập gói Themis, VNOJ và Polygon để giảng viên dùng lại các bộ đề sẵn có.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Cloudflare R2",
+        "Python"
+      ],
+      "url": "https://thinkalgo-landing.vercel.app/"
     },
     {
       "id": "reserve",
@@ -68,13 +68,29 @@
       "pageNote": "Tham dự kỳ thi chọn học sinh giỏi quốc gia môn Tin học năm 2023."
     },
     {
-      "id": "web",
+      "id": "teaching",
       "volumeRoman": "II",
+      "spineTitle": "Giảng dạy",
+      "status": "published",
+      "heightPx": 192,
+      "spineColor": "#64403B",
+      "chapterLabel": "Tập II",
+      "title": "Dạy lập trình",
+      "description": "Mình dạy lập trình thi đấu cho học sinh THCS, soạn bài tập theo từng buổi và dùng học liệu chung cùng bản ghi để các bạn ôn lại.",
+      "tags": [
+        "Lập trình thi đấu",
+        "Giảng dạy"
+      ],
+      "pageNote": "ThinkMath đến ThinkAlgo, từ tháng 7/2026."
+    },
+    {
+      "id": "web",
+      "volumeRoman": "III",
       "spineTitle": "Full-stack",
       "status": "published",
       "heightPx": 170,
       "spineColor": "#36504A",
-      "chapterLabel": "Tập II",
+      "chapterLabel": "Tập III",
       "title": "Phát triển full-stack",
       "description": "Mình xây giao diện, mô hình dữ liệu và quy tắc phân quyền cho các công cụ học tập và vận hành.",
       "tags": [
@@ -83,23 +99,7 @@
         "Next.js",
         "PostgreSQL"
       ],
-      "pageNote": "Xem ThinkAlgo và Veylo ở kệ dự án."
-    },
-    {
-      "id": "teaching",
-      "volumeRoman": "III",
-      "spineTitle": "Giảng dạy",
-      "status": "published",
-      "heightPx": 192,
-      "spineColor": "#64403B",
-      "chapterLabel": "Tập III",
-      "title": "Dạy lập trình",
-      "description": "Mình dạy lập trình thi đấu cho học sinh THCS, soạn bài tập theo từng buổi và dùng học liệu chung cùng bản ghi để các bạn ôn lại.",
-      "tags": [
-        "Lập trình thi đấu",
-        "Giảng dạy"
-      ],
-      "pageNote": "ThinkMath đến ThinkAlgo, từ tháng 7/2026."
+      "pageNote": "Xem Veylo và ThinkAlgo ở kệ dự án."
     },
     {
       "id": "testing",
@@ -187,11 +187,19 @@
   ],
   "stageSessions": [
     {
-      "id": "studev",
-      "pillLabel": "StuDev",
-      "sessionTag": "11/2025–nay",
-      "title": "Làm dự án cùng StuDev",
-      "story": "Là thành viên nòng cốt của nhóm 12 sinh viên, mình phát triển tính năng backend, mô hình dữ liệu và logic nghiệp vụ. Nhóm dùng nhánh Git và pull request để phối hợp và review."
+      "id": "gifted-battlefield",
+      "pillLabel": "The Gifted Battlefield",
+      "logoSrc": "/uploads/logo-tgb.webp",
+      "sessionTag": "09/2021–05/2024",
+      "title": "Soạn đề cho The Gifted Battlefield",
+      "story": "Là thành viên nòng cốt học thuật môn Tin học, mình soạn đề và lời giải cho các kỳ thi thử vào lớp 10 chuyên, thi học sinh giỏi lớp 9 và Olympic cấp quận, thành phố."
+    },
+    {
+      "id": "voi-2023",
+      "pillLabel": "VOI 2023",
+      "sessionTag": "2023",
+      "title": "Thi học sinh giỏi Tin học",
+      "story": "Mình học chuyên Tin tại Trường Phổ thông Năng khiếu và tham dự kỳ thi chọn học sinh giỏi quốc gia môn Tin học năm 2023."
     },
     {
       "id": "vnu-hcm",
@@ -201,11 +209,12 @@
       "story": "Mình học tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Mình nhận học bổng toàn học phí vào học kỳ II năm nhất và đạt GPA 3,72/4,0 đến hết năm hai."
     },
     {
-      "id": "voi-2023",
-      "pillLabel": "VOI 2023",
-      "sessionTag": "2023",
-      "title": "Thi học sinh giỏi Tin học",
-      "story": "Mình học chuyên Tin tại Trường Phổ thông Năng khiếu và tham dự kỳ thi chọn học sinh giỏi quốc gia môn Tin học năm 2023."
+      "id": "studev",
+      "pillLabel": "StuDev",
+      "logoSrc": "/uploads/logo-studev.webp",
+      "sessionTag": "11/2025–nay",
+      "title": "Làm dự án cùng StuDev",
+      "story": "Là thành viên nòng cốt của nhóm 12 sinh viên, mình phát triển tính năng backend, mô hình dữ liệu và logic nghiệp vụ. Nhóm dùng nhánh Git và pull request để phối hợp và review."
     }
   ],
   "galleryFrames": []

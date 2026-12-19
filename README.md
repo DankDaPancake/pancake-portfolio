@@ -19,7 +19,7 @@ Local builds default to `https://dankdapancake.me` and base path `/`. Production
 
 With `npm run dev`, open `/preview/coffee/` and `/preview/chess/` to compare themes without changing the active theme. These previews are available in dev builds only.
 
-The Café Walkthrough is available in dev at `/preview/cafe/` and `/vi/preview/cafe/`. Its sections read `src/data/cafe-content.en.json` and `src/data/cafe-content.vi.json`, which are also available in the local CMS. Add gallery images and project logos through the corresponding fields. Set `activeTheme` to `cafe` in your local site settings to check the new theme at the public entry points.
+The Café Walkthrough is the default theme at `/` and `/vi/`, and is also available in dev at `/preview/cafe/` and `/vi/preview/cafe/`. Its sections read `src/data/cafe-content.en.json` and `src/data/cafe-content.vi.json`, which are also available in the local CMS. Add gallery images and logos through the corresponding fields. Keep dated entries in each list ordered from earliest to latest, with reserved items at the end.
 
 Café opens in Evening Roastery. The Light and Dark buttons switch between Morning and Evening and save the choice across both languages in `pancake_cafe_theme`. The CMS controls the evening palette. The morning palette and material blends live in `src/themes/cafe/styles/cafe-tokens.css`. Replace the repeating tiles in `public/textures/` using the same filenames to change the surfaces.
 

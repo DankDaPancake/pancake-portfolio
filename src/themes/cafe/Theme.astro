@@ -10,6 +10,7 @@ import EspressoBarZone from './components/EspressoBarZone.astro';
 import GalleryWall from './components/GalleryWall.astro';
 import KnowledgeBookshelf from './components/KnowledgeBookshelf.astro';
 import LoungeTable from './components/LoungeTable.astro';
+import PancakeGuide from './components/PancakeGuide.astro';
 import StorefrontFacade from './components/StorefrontFacade.astro';
 import { CAFE_THEME_KEY } from './scripts/preferences';
 import styles from './styles/cafe.css?url';
@@ -96,6 +97,7 @@ const zones = [
 
   <main class="cafe-walkthrough">
     <StorefrontFacade {...zoneProps} />
+    <PancakeGuide locale={locale} />
     <EspressoBarZone {...zoneProps} />
     <CoffeeBagShelf {...zoneProps} />
     <KnowledgeBookshelf {...zoneProps} />

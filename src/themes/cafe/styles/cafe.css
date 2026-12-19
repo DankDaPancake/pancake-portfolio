@@ -114,7 +114,7 @@ html:not([data-theme="light"]) .cafe-night,
 }
 
 .cafe-zone { padding-block: clamp(2.4rem, 6vw, 6rem); }
-.cafe-zone + .cafe-zone { border-block-start: 1px solid var(--wood-mid); }
+.cafe-zone ~ .cafe-zone { border-block-start: 1px solid var(--wood-mid); }
 .cafe-kicker {
   color: var(--amber-hi);
   font: 500 .75rem/1.4 var(--theme-font-mono);
