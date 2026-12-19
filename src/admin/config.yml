@@ -450,7 +450,7 @@ collections:
     file: src/themes/cafe/config.json
     fields:
     - name: colors
-      label: Evening Roastery palette
+      label: Morning palette
       widget: object
       fields:
       - {name: bg, label: Wall, widget: color, allowInput: true}
@@ -464,11 +464,11 @@ collections:
       - {name: paper-muted, label: Muted ink on paper, widget: color, allowInput: true}
       - {name: chalkboard, label: Chalkboard, widget: color, allowInput: true}
       - {name: amber, label: Amber, widget: color, allowInput: true}
-      - {name: amber-hi, label: Light amber, widget: color, allowInput: true}
+      - {name: amber-hi, label: Amber accent text, widget: color, allowInput: true}
       - {name: sage, label: Sage, widget: color, allowInput: true}
       - {name: terracotta, label: Terracotta, widget: color, allowInput: true}
-      - {name: ink, label: Ink on dark surfaces, widget: color, allowInput: true}
-      - {name: ink-muted, label: Muted ink on dark surfaces, widget: color, allowInput: true}
+      - {name: ink, label: Ink on the wall, widget: color, allowInput: true}
+      - {name: ink-muted, label: Muted ink on the wall, widget: color, allowInput: true}
     - *typography
     - *theme-media
 - name: cafe_content

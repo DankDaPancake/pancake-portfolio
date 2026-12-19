@@ -12,7 +12,6 @@ import KnowledgeBookshelf from './components/KnowledgeBookshelf.astro';
 import LoungeTable from './components/LoungeTable.astro';
 import PancakeGuide from './components/PancakeGuide.astro';
 import StorefrontFacade from './components/StorefrontFacade.astro';
-import { CAFE_THEME_KEY } from './scripts/preferences';
 import styles from './styles/cafe.css?url';
 import type { CafeContent } from './types';
 
@@ -49,11 +48,9 @@ const zones = [
 
 <BaseLayout locale={locale} config={config} bodyId="cafe-walkthrough">
   <Fragment slot="head">
-    <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, themeKey: CAFE_THEME_KEY }}>
+    <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY }}>
       const root = document.documentElement;
-      root.dataset.theme = 'dark';
       try {
-        if (localStorage.getItem(themeKey) === 'light') root.dataset.theme = 'light';
         const saved = localStorage.getItem(motionStorageKey);
         if (saved === 'true' || saved === 'false') root.dataset.forceMotion = saved;
       } catch {
@@ -81,10 +78,6 @@ const zones = [
           <a href={enPath} hreflang="en" lang="en" aria-current={!vi ? 'page' : undefined}>EN</a>
           <a href={viPath} hreflang="vi" lang="vi" aria-current={vi ? 'page' : undefined}>VI</a>
         </nav>
-        <button type="button" class="cafe-switch" data-light-toggle hidden>
-          <span class="cafe-day"><span aria-hidden="true">☀</span> {vi ? 'Sáng' : 'Light'}</span>
-          <span class="cafe-night"><span aria-hidden="true">☾</span> {vi ? 'Tối' : 'Dark'}</span>
-        </button>
         <button type="button" class="cafe-switch cafe-motion" data-motion-toggle aria-pressed="false" hidden>
           {vi ? 'Chuyển động' : 'Motion'}
           <span aria-hidden="true" class="cafe-motion-on">{vi ? ' · Bật' : ' · On'}</span>
