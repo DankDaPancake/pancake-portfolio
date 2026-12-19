@@ -1,0 +1,59 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  closeLabel: string;
+}
+
+const { id, title, closeLabel } = Astro.props;
+---
+
+<dialog id={id} class="cafe-dialog" data-cafe-dialog aria-labelledby={id + '-title'}>
+  <div class="cafe-dialog-surface">
+    <span aria-hidden="true" class="cafe-texture tex-kraft tex-grain"></span>
+    <button type="button" class="cafe-dialog-close" data-cafe-dialog-close autofocus>{closeLabel}</button>
+    <h2 id={id + '-title'}>{title}</h2>
+    <slot />
+  </div>
+</dialog>
+
+<style>
+  .cafe-dialog {
+    inline-size: min(40rem, calc(100% - 2rem));
+    max-block-size: min(84dvh, 50rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--wood-light);
+    border-radius: 1rem;
+    background: var(--paper-cream);
+    color: var(--paper-ink);
+    box-shadow: var(--shadow-obj);
+    overscroll-behavior: contain;
+  }
+  .cafe-dialog::backdrop { background: rgb(12 8 6 / 82%); }
+  .cafe-dialog-surface {
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1rem, 4vw, 2.25rem);
+    background: var(--paper-cream);
+  }
+  .cafe-dialog-close {
+    display: block;
+    margin-inline-start: auto;
+    margin-block-end: .75rem;
+    padding: .45rem .8rem;
+    border: 1px solid var(--paper-muted);
+    border-radius: .35rem;
+    background: transparent;
+    color: inherit;
+  }
+  .cafe-dialog-close:hover {
+    background: var(--paper-ink);
+    color: var(--paper-cream);
+  }
+  .cafe-dialog-close:focus-visible {
+    outline: 2px solid var(--paper-ink);
+    outline-offset: 3px;
+  }
+  h2 { overflow-wrap: anywhere; }
+</style>

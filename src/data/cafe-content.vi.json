@@ -1,0 +1,221 @@
+{
+  "wipOrders": [],
+  "projectBags": [
+    {
+      "id": "veylo",
+      "batchLabel": "Mẻ 01",
+      "category": "Giao hàng chặng cuối",
+      "title": "Veylo",
+      "logoSrc": null,
+      "tagline": "Quản lý đơn và điều phối giao hàng cho các hub nhỏ.",
+      "isReserve": false,
+      "context": "Veylo là đồ án nhóm đại học hỗ trợ điều phối viên quản lý đơn, ca làm và giao hàng tại các hub nhỏ.",
+      "contribution": "Mình quản lý dự án và xây giao diện điều phối có báo lỗi nhập CSV và hỗ trợ khi cập nhật xung đột. Mình triển khai đăng nhập nhân viên, kiểm tra quyền theo vai trò và hub, đồng thời điều phối kiểm thử tích hợp.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Better Auth"
+      ]
+    },
+    {
+      "id": "thinkalgo",
+      "batchLabel": "Mẻ 02",
+      "category": "Giáo dục lập trình",
+      "title": "ThinkAlgo",
+      "logoSrc": "/uploads/logo-thinkalgo.webp",
+      "tagline": "Nền tảng soạn và chấm bài lập trình.",
+      "isReserve": false,
+      "context": "ThinkAlgo tập trung học liệu, công cụ soạn đề và hệ thống chấm code tự động để hỗ trợ người dạy lập trình.",
+      "contribution": "Mình xây luồng soạn đề có xem trước Markdown, KaTeX, quản lý phiên bản và phân quyền tài liệu đính kèm. Mình cũng bổ sung tính năng nhập gói Themis, VNOJ và Polygon để giảng viên dùng lại các bộ đề sẵn có.",
+      "tags": [
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Cloudflare R2",
+        "Python"
+      ],
+      "url": "https://thinkalgo-landing.vercel.app/"
+    },
+    {
+      "id": "reserve",
+      "batchLabel": "Dự trữ",
+      "category": "Dự án sắp tới",
+      "title": "Reserve",
+      "logoSrc": null,
+      "tagline": "Một chỗ dành cho dự án tiếp theo.",
+      "isReserve": true,
+      "context": "Vị trí này dành cho một dự án trong tương lai.",
+      "contribution": "Mình sẽ bổ sung chi tiết khi dự án có nội dung để chia sẻ.",
+      "tags": []
+    }
+  ],
+  "libraryBooks": [
+    {
+      "id": "algorithms",
+      "volumeRoman": "I",
+      "spineTitle": "Thuật toán",
+      "status": "published",
+      "heightPx": 185,
+      "spineColor": "#654634",
+      "chapterLabel": "Tập I",
+      "title": "Lập trình thi đấu",
+      "description": "Lập trình thi đấu giúp mình biết cách chia nhỏ đề bài, tìm trường hợp biên và cân nhắc ưu nhược điểm của từng lời giải.",
+      "tags": [
+        "Thuật toán",
+        "Giải bài"
+      ],
+      "pageNote": "Tham dự kỳ thi chọn học sinh giỏi quốc gia môn Tin học năm 2023."
+    },
+    {
+      "id": "teaching",
+      "volumeRoman": "II",
+      "spineTitle": "Giảng dạy",
+      "status": "published",
+      "heightPx": 192,
+      "spineColor": "#64403B",
+      "chapterLabel": "Tập II",
+      "title": "Dạy lập trình",
+      "description": "Mình dạy lập trình thi đấu cho học sinh THCS, soạn bài tập theo từng buổi và dùng học liệu chung cùng bản ghi để các bạn ôn lại.",
+      "tags": [
+        "Lập trình thi đấu",
+        "Giảng dạy"
+      ],
+      "pageNote": "ThinkMath đến ThinkAlgo, từ tháng 7/2026."
+    },
+    {
+      "id": "web",
+      "volumeRoman": "III",
+      "spineTitle": "Full-stack",
+      "status": "published",
+      "heightPx": 170,
+      "spineColor": "#36504A",
+      "chapterLabel": "Tập III",
+      "title": "Phát triển full-stack",
+      "description": "Mình xây giao diện, mô hình dữ liệu và quy tắc phân quyền cho các công cụ học tập và vận hành.",
+      "tags": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "PostgreSQL"
+      ],
+      "pageNote": "Xem Veylo và ThinkAlgo ở kệ dự án."
+    },
+    {
+      "id": "testing",
+      "volumeRoman": "IV",
+      "spineTitle": "Kiểm thử",
+      "status": "published",
+      "heightPx": 160,
+      "spineColor": "#4C4840",
+      "chapterLabel": "Tập IV",
+      "title": "Kiểm thử tích hợp",
+      "description": "Mình dùng kiểm thử tích hợp và kiểm thử đầu cuối để kiểm tra phân quyền, chỉnh sửa đồng thời và những luồng người dùng thường thao tác.",
+      "tags": [
+        "Kiểm thử tích hợp",
+        "E2E",
+        "Docker",
+        "WSL"
+      ],
+      "pageNote": "Tại Veylo mình kiểm thử luồng điều phối theo từng vai trò và hub."
+    },
+    {
+      "id": "volume-v",
+      "volumeRoman": "V",
+      "spineTitle": "Sắp tới",
+      "status": "upcoming",
+      "heightPx": 166,
+      "spineColor": "#513D32",
+      "chapterLabel": "Tập V",
+      "title": "Tập V đang chờ",
+      "description": "Vị trí dành cho một bài viết trong tương lai.",
+      "tags": [],
+      "pageNote": "Nội dung sẽ được cập nhật sau."
+    },
+    {
+      "id": "volume-vi",
+      "volumeRoman": "VI",
+      "spineTitle": "Sắp tới",
+      "status": "upcoming",
+      "heightPx": 179,
+      "spineColor": "#513D32",
+      "chapterLabel": "Tập VI",
+      "title": "Tập VI đang chờ",
+      "description": "Vị trí dành cho một bài viết trong tương lai.",
+      "tags": [],
+      "pageNote": "Nội dung sẽ được cập nhật sau."
+    },
+    {
+      "id": "volume-vii",
+      "volumeRoman": "VII",
+      "spineTitle": "Sắp tới",
+      "status": "upcoming",
+      "heightPx": 156,
+      "spineColor": "#513D32",
+      "chapterLabel": "Tập VII",
+      "title": "Tập VII đang chờ",
+      "description": "Vị trí dành cho một bài viết trong tương lai.",
+      "tags": [],
+      "pageNote": "Nội dung sẽ được cập nhật sau."
+    },
+    {
+      "id": "volume-viii",
+      "volumeRoman": "VIII",
+      "spineTitle": "Sắp tới",
+      "status": "upcoming",
+      "heightPx": 185,
+      "spineColor": "#513D32",
+      "chapterLabel": "Tập VIII",
+      "title": "Tập VIII đang chờ",
+      "description": "Vị trí dành cho một bài viết trong tương lai.",
+      "tags": [],
+      "pageNote": "Nội dung sẽ được cập nhật sau."
+    },
+    {
+      "id": "volume-ix",
+      "volumeRoman": "IX",
+      "spineTitle": "Sắp tới",
+      "status": "upcoming",
+      "heightPx": 168,
+      "spineColor": "#513D32",
+      "chapterLabel": "Tập IX",
+      "title": "Tập IX đang chờ",
+      "description": "Vị trí dành cho một bài viết trong tương lai.",
+      "tags": [],
+      "pageNote": "Nội dung sẽ được cập nhật sau."
+    }
+  ],
+  "stageSessions": [
+    {
+      "id": "gifted-battlefield",
+      "pillLabel": "The Gifted Battlefield",
+      "logoSrc": "/uploads/logo-tgb.webp",
+      "sessionTag": "09/2021–05/2024",
+      "title": "Soạn đề cho The Gifted Battlefield",
+      "story": "Là thành viên nòng cốt học thuật môn Tin học, mình soạn đề và lời giải cho các kỳ thi thử vào lớp 10 chuyên, thi học sinh giỏi lớp 9 và Olympic cấp quận, thành phố."
+    },
+    {
+      "id": "voi-2023",
+      "pillLabel": "VOI 2023",
+      "sessionTag": "2023",
+      "title": "Thi học sinh giỏi Tin học",
+      "story": "Mình học chuyên Tin tại Trường Phổ thông Năng khiếu và tham dự kỳ thi chọn học sinh giỏi quốc gia môn Tin học năm 2023."
+    },
+    {
+      "id": "vnu-hcm",
+      "pillLabel": "VNU-HCM",
+      "sessionTag": "2024–nay",
+      "title": "Học Công nghệ thông tin",
+      "story": "Mình học tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Mình nhận học bổng toàn học phí vào học kỳ II năm nhất và đạt GPA 3,72/4,0 đến hết năm hai."
+    },
+    {
+      "id": "studev",
+      "pillLabel": "StuDev",
+      "logoSrc": "/uploads/logo-studev.webp",
+      "sessionTag": "11/2025–nay",
+      "title": "Làm dự án cùng StuDev",
+      "story": "Là thành viên nòng cốt của nhóm 12 sinh viên, mình phát triển tính năng backend, mô hình dữ liệu và logic nghiệp vụ. Nhóm dùng nhánh Git và pull request để phối hợp và review."
+    }
+  ],
+  "galleryFrames": []
+}

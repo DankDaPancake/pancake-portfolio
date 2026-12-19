@@ -1,0 +1,29 @@
+{
+  "colors": {
+    "bg": "#15100D",
+    "wall-warm": "#1D1612",
+    "wood-dark": "#251B15",
+    "wood-mid": "#34251C",
+    "wood-light": "#4A3426",
+    "paper-kraft": "#EFE4D2",
+    "paper-cream": "#F7F0E4",
+    "paper-ink": "#241913",
+    "paper-muted": "#5C493C",
+    "chalkboard": "#19211E",
+    "amber": "#DF9A57",
+    "amber-hi": "#F4BA78",
+    "sage": "#8FA876",
+    "terracotta": "#D97B48",
+    "ink": "#F5EFE6",
+    "ink-muted": "#C8B9A6"
+  },
+  "typography": {
+    "display": "Lora, Georgia, serif",
+    "body": "'Be Vietnam Pro', system-ui, sans-serif",
+    "mono": "'JetBrains Mono', ui-monospace, monospace",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@500;600;700&display=swap"
+  },
+  "media": {
+    "favicon": "/cafe-favicon.svg"
+  }
+}

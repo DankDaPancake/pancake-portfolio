@@ -1,0 +1,249 @@
+---
+import espressoUrl from '../../../assets/cafe/03-bar-espresso-machine.svg?url';
+import phinSvg from '../../../assets/cafe/04-bar-phin-and-grinder.svg?raw';
+import kettleUrl from '../../../assets/cafe/05-bar-gooseneck-v60.svg?url';
+import ticketSvg from '../../../assets/cafe/06-order-ticket-template.svg?raw';
+import type { CafeZoneProps } from '../types';
+
+type Props = CafeZoneProps;
+
+const { locale, content } = Astro.props;
+const copy = locale === 'vi' ? {
+  title: 'Quầy pha chế',
+  orders: 'Phiếu dự án đang thực hiện',
+  order: 'Phiếu',
+  emptyTitle: 'Chưa có phiếu mới',
+  emptySummary: 'Quầy sẽ treo phiếu khi có cập nhật về dự án đang thực hiện.',
+  progress: 'Tiến độ',
+  equipment: 'Máy espresso, máy xay, tay nén, ca đánh sữa, phin cà phê, ấm cổ ngỗng và phễu V60',
+} : {
+  title: 'Brew Bar',
+  orders: 'Work in progress tickets',
+  order: 'Order',
+  emptyTitle: 'No tickets on the rail',
+  emptySummary: 'Work-in-progress updates will appear on this rail when they’re posted.',
+  progress: 'Progress',
+  equipment: 'Espresso machine, grinder, tamper, milk pitcher, Vietnamese phin, gooseneck kettle and V60 brewer',
+};
+
+const railArtwork = ticketSvg.match(/<g id="ticket-rail">[\s\S]*?<\/g>/)?.[0] ?? '';
+const paperArtwork = ticketSvg.match(/<path\b[^>]*\/>/)?.[0] ?? '';
+const clipArtwork = ticketSvg.match(/<rect x="104"[^>]*\/>/)?.[0] ?? '';
+const tickets = content.wipOrders.length ? content.wipOrders : [null];
+const phin = phinSvg
+  .replace('id="coffee-drop"', 'id="coffee-drop" data-cafe-motion=""')
+  .replace('<g id="vietnamese-phin" transform="translate(232, 12)">', `<g id="vietnamese-phin" transform="translate(232, 12)">
+    <g class="bar-steam" data-cafe-motion="" fill="none" stroke="#EFE4D2" stroke-width="1.4" stroke-linecap="round">
+      <path d="M37 8 C32 2 42 -1 37 -8"/>
+      <path d="M48 6 C43 0 53 -3 48 -9"/>
+      <path d="M58 8 C53 3 63 0 58 -6"/>
+    </g>`);
+---
+
+<section id="zone-bar" class="cafe-zone bar-zone" aria-labelledby="bar-title">
+  <h2 id="bar-title">{copy.title}</h2>
+
+  <div class="bar-room">
+    <span aria-hidden="true" class="cafe-texture tex-subway"></span>
+    <div class="ticket-rack" role="region" aria-label={copy.orders} tabindex={tickets.length > 1 ? 0 : undefined}>
+      <div class="ticket-rack-track">
+        <svg class="ticket-rail" viewBox="0 6 240 10" preserveAspectRatio="none" aria-hidden="true">
+          <Fragment set:html={railArtwork} />
+        </svg>
+
+        <ul class="ticket-list">
+          {tickets.map(order => {
+            const progress = order && Number.isFinite(order.progressPercent)
+              ? Math.min(100, Math.max(0, order.progressPercent))
+              : null;
+
+            return (
+              <li class="ticket">
+                <span aria-hidden="true" class="cafe-texture tex-kraft"></span>
+                <svg class="ticket-paper" viewBox="19 12 202 203" preserveAspectRatio="none" aria-hidden="true">
+                  <Fragment set:html={paperArtwork} />
+                </svg>
+                <svg class="ticket-clip" viewBox="104 12 32 8" aria-hidden="true">
+                  <Fragment set:html={clipArtwork} />
+                </svg>
+
+                {order && (
+                  <p class="ticket-meta">
+                    <span>{copy.order} {order.orderNo}</span>
+                    <span>{order.statusLabel}</span>
+                  </p>
+                )}
+                <h3>{order?.title ?? copy.emptyTitle}</h3>
+                <p class="ticket-copy">{order?.summary ?? copy.emptySummary}</p>
+                {progress !== null && (
+                  <div class="ticket-progress">
+                    <progress aria-label={copy.progress} value={progress} max="100">{progress}%</progress>
+                    <span aria-hidden="true">{progress}%</span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+
+    <div class="bar-equipment" role="img" aria-label={copy.equipment}>
+      <img src={espressoUrl} width="240" height="150" alt="" loading="lazy" decoding="async" />
+      <div class="phin-art" aria-hidden="true">
+        <Fragment set:html={phin} />
+      </div>
+      <img src={kettleUrl} width="260" height="150" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="bar-counter" aria-hidden="true">
+      <span aria-hidden="true" class="cafe-texture tex-wood"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+  #bar-title { margin-block-end: clamp(.7rem, 2vw, 1.35rem); }
+
+  .bar-room {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--amber) 18%, transparent), transparent 68%),
+      linear-gradient(165deg, var(--wall-warm), var(--wall));
+    border: 1px solid var(--wood-light);
+    border-radius: 0.85rem;
+    box-shadow: var(--shadow-obj);
+    overflow: hidden;
+  }
+
+  .ticket-rack {
+    margin: clamp(1rem, 3vw, 2rem) clamp(0.85rem, 5vw, 3.75rem) 0;
+    overflow-x: auto;
+    scrollbar-color: var(--amber) var(--wall);
+  }
+
+  .ticket-rack:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 4px; }
+
+  .ticket-rack-track {
+    position: relative;
+    inline-size: max-content;
+    min-inline-size: 100%;
+  }
+
+  .ticket-rail {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: 0.66rem;
+    border-radius: 1rem;
+    box-shadow: inset 0 1px #fff3, 0 0.28rem 0.45rem #0007;
+  }
+
+  .ticket-list {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0 0.55rem .6rem;
+    list-style: none;
+  }
+
+  .ticket {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    inline-size: clamp(13rem, 26vw, 21rem);
+    min-height: 9.2rem;
+    border-radius: 0 0 4.5% 4.5%;
+    margin-block-start: 0.44rem;
+    padding: 1.2rem clamp(0.95rem, 2vw, 1.5rem) 1rem;
+    color: var(--paper-ink);
+    overflow-wrap: anywhere;
+    filter: drop-shadow(0 0.35rem 0.45rem #0005);
+  }
+
+  .ticket-paper { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+  .ticket-paper :global(path) { fill: var(--paper-kraft); }
+  .ticket-clip {
+    position: absolute;
+    width: 2.3rem;
+    height: auto;
+    inset: -0.25rem auto auto 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 1px #0007);
+  }
+
+  .ticket-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.65rem;
+    margin: 0 0 0.7rem;
+    padding-block-end: 0.48rem;
+    border-block-end: 1px dashed var(--paper-muted);
+    color: var(--paper-muted);
+    font: 600 0.76rem/1.4 var(--theme-font-mono, monospace);
+  }
+
+  .ticket h3 { margin: 0; font-size: clamp(1.03rem, 2vw, 1.25rem); line-height: 1.3; }
+  .ticket-copy { margin: 0.4rem 0 0; color: var(--paper-muted); font-size: 0.88rem; line-height: 1.45; }
+  .ticket-progress {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-block-start: auto;
+    padding-block-start: 0.8rem;
+    color: var(--paper-muted);
+    font: 600 0.76rem/1 var(--theme-font-mono, monospace);
+  }
+
+  .ticket-progress progress { flex: 1; min-width: 2rem; height: 0.57rem; accent-color: var(--wood-light); }
+
+  .bar-equipment {
+    display: grid;
+    grid-template-columns: minmax(0, 240fr) minmax(0, 340fr) minmax(0, 260fr);
+    align-items: end;
+    width: min(100% - 1rem, 57rem);
+    margin: clamp(0.3rem, 1vw, 0.75rem) auto -0.4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .bar-equipment img, .phin-art :global(svg) { display: block; width: 100%; height: auto; }
+
+  .bar-counter {
+    position: relative;
+    isolation: isolate;
+    height: clamp(1.7rem, 3.8vw, 3.25rem);
+    border-block-start: 0.35rem solid var(--wood-light);
+    background:
+      repeating-linear-gradient(89.5deg, transparent 0 9.1rem, #0004 9.1rem 9.22rem),
+      linear-gradient(180deg, var(--wood-mid), var(--wood-dark) 82%);
+    box-shadow: inset 0 1px color-mix(in srgb, var(--amber) 28%, transparent);
+  }
+
+  .phin-art :global(#coffee-drop) {
+    animation: cafe-bar-drip 2s cubic-bezier(0.55, 0, 1, 0.55) infinite;
+  }
+
+  .phin-art :global(.bar-steam) {
+    stroke: var(--ink-muted);
+    opacity: 0.45;
+    animation: cafe-bar-steam 3.2s ease-in-out infinite;
+  }
+
+  @keyframes cafe-bar-drip {
+    0%, 24% { opacity: 1; transform: translateY(0); }
+    73% { opacity: 0.94; transform: translateY(18px); }
+    80%, 100% { opacity: 0; transform: translateY(23px); }
+  }
+
+  @keyframes cafe-bar-steam {
+    0%, 100% { opacity: 0.25; transform: translateY(2px); }
+    42% { opacity: 0.72; transform: translateY(-1px); }
+    72% { opacity: 0.4; transform: translateY(-5px); }
+  }
+</style>

@@ -1,6 +1,6 @@
 export type Locale = 'en' | 'vi';
 export type LocalizedText = Record<Locale, string>;
-export type ThemeId = 'coffee' | 'chess';
+export type ThemeId = 'coffee' | 'chess' | 'cafe';
 
 export interface SiteSettings {
   activeTheme: ThemeId;

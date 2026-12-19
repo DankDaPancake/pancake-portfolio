@@ -1,0 +1,112 @@
+---
+import mascotUrl from '../../../assets/cafe/pancake_mascot_detailed.svg?url';
+import type { Locale } from '../../types';
+
+interface Props {
+  locale: Locale;
+}
+
+const copy = Astro.props.locale === 'vi' ? {
+  title: 'Chào bạn, mình là Pancake!',
+  intro: 'Mình sẽ dẫn bạn dạo quán: ghé quầy pha chế, xem các dự án trên kệ rồi gặp nhau ở góc lounge nhé.',
+  button: 'Xem gợi ý tiếp theo của Pancake',
+  tips: ['Bấm vào mình để xem gợi ý dạo quán.', 'Ghé quầy pha chế nhé!', 'Xem kệ dự án nhé!', 'Gặp mình ở góc lounge!'],
+} : {
+  title: 'Hi, I’m Pancake!',
+  intro: 'I’ll show you around. We’ll stop by the brew bar, browse the project shelf, and catch up in the lounge.',
+  button: 'Show Pancake’s next tour tip',
+  tips: ['Tap me for a tip on where to go next.', 'See what’s brewing.', 'Browse the project shelf.', 'Say hi in the lounge.'],
+};
+---
+
+<section class="pancake-guide" aria-labelledby="cafe-guide-title">
+  <button
+    type="button"
+    class="guide-button"
+    data-cafe-guide={JSON.stringify(copy.tips)}
+    aria-label={copy.button}
+    aria-controls="cafe-guide-line"
+    disabled
+  >
+    <img src={mascotUrl} width="240" height="240" alt="" loading="lazy" decoding="async" />
+  </button>
+
+  <div class="guide-copy">
+    <h2 id="cafe-guide-title">{copy.title}</h2>
+    <p>{copy.intro}</p>
+    <p class="guide-line" id="cafe-guide-line" role="status" aria-atomic="true">{copy.tips[0]}</p>
+  </div>
+</section>
+
+<script>
+  const guide = document.querySelector<HTMLButtonElement>('[data-cafe-guide]');
+  const line = document.querySelector('#cafe-guide-line');
+
+  if (guide && line) {
+    const tips: string[] = JSON.parse(guide.dataset.cafeGuide ?? '[]');
+    if (tips.length > 1) {
+      let current = 0;
+      guide.disabled = false;
+      guide.addEventListener('click', () => {
+        current = (current + 1) % tips.length;
+        line.textContent = tips[current];
+      });
+    }
+  }
+</script>
+
+<style>
+  .pancake-guide {
+    display: grid;
+    grid-template-columns: clamp(7rem, 20vw, 12rem) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 2.5rem);
+    max-inline-size: 41rem;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2rem) 1rem;
+  }
+
+  .guide-button {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--amber) 18%, transparent), transparent 70%);
+  }
+
+  .guide-button:disabled { cursor: default; }
+
+  .guide-button:not(:disabled):hover {
+    background: radial-gradient(circle, color-mix(in srgb, var(--amber) 30%, transparent), transparent 70%);
+  }
+
+  .guide-button img { display: block; inline-size: 100%; block-size: auto; }
+
+  .guide-copy h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+
+  .guide-copy h2 + p {
+    margin-block-start: .45rem;
+    color: var(--ink-muted);
+  }
+
+  .guide-line {
+    inline-size: fit-content;
+    margin-block-start: .85rem;
+    padding: .35rem .7rem;
+    border-radius: .55rem;
+    background: var(--paper-cream);
+    color: var(--paper-ink);
+    font-size: .875rem;
+  }
+
+  @media (max-width: 36rem) {
+    .pancake-guide {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+    }
+
+    .guide-button { inline-size: 7.5rem; }
+    .guide-line { margin-inline: auto; }
+  }
+</style>

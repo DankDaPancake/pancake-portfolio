@@ -1,0 +1,289 @@
+---
+import StageArtwork from '../../../assets/cafe/10-cultural-stage-easel-mic.svg';
+import { resolveMediaUrl } from '../../../data/media';
+import type { CafeZoneProps } from '../types';
+
+type Props = CafeZoneProps;
+
+const { locale, content } = Astro.props;
+const isVietnamese = locale === 'vi';
+const sessions = content.stageSessions;
+---
+
+<section id="zone-stage" class="cafe-zone" aria-labelledby="cafe-stage-title" data-cultural-stage>
+  <header>
+    <p class="cafe-kicker">{isVietnamese ? '05 · Sân khấu giao lưu' : '05 · Cultural Stage'}</p>
+    <h2 id="cafe-stage-title">{isVietnamese ? 'Chuyện học và làm cùng nhau' : 'Community stories'}</h2>
+  </header>
+
+  <div class="stage-set">
+    <span aria-hidden="true" class="cafe-texture tex-brick"></span>
+    <div class="stage-floor" aria-hidden="true">
+      <span aria-hidden="true" class="cafe-texture tex-wood"></span>
+    </div>
+    <div class="stage-easel">
+      <div class="stage-chalkboard">
+        {sessions.length > 0 && (
+          <fieldset class="stage-sessions">
+            <legend>{isVietnamese ? 'Chọn một buổi giao lưu' : 'Choose a session'}</legend>
+            {sessions.map((session, index) => (
+              <label class="stage-pick">
+                <input
+                  type="radio"
+                  name="cafe-stage-session"
+                  value={session.id}
+                  checked={index === 0}
+                  aria-controls={'cafe-stage-story-' + session.id}
+                />
+                <span>{session.pillLabel}</span>
+              </label>
+            ))}
+          </fieldset>
+        )}
+
+        <div class="stage-stories" aria-live="polite" aria-atomic="true">
+          {sessions.map((session, index) => (
+            <article id={'cafe-stage-story-' + session.id} data-stage-story={session.id} hidden={index !== 0}>
+              <header class="stage-story-heading">
+                {session.logoSrc && (
+                  <img class="stage-story-logo" src={resolveMediaUrl(session.logoSrc)} alt="" width="64" height="64" loading="lazy" />
+                )}
+                <div>
+                  <p class="stage-tag">{session.sessionTag}</p>
+                  <h3>{session.title}</h3>
+                </div>
+              </header>
+              <p class="stage-story">{session.story}</p>
+            </article>
+          ))}
+          {sessions.length === 0 && <p>{isVietnamese ? 'Chưa có buổi giao lưu nào.' : 'No sessions are listed yet.'}</p>}
+        </div>
+      </div>
+    </div>
+
+    <StageArtwork class="stage-microphone" viewBox="342 39 64 169" aria-hidden="true" focusable="false" />
+  </div>
+</section>
+
+<script>
+  for (const stage of document.querySelectorAll('[data-cultural-stage]')) {
+    const controls = stage.querySelector('.stage-sessions');
+    const stories = stage.querySelectorAll<HTMLElement>('[data-stage-story]');
+
+    const showSelectedStory = () => {
+      const selected = controls?.querySelector<HTMLInputElement>('input:checked');
+      if (!selected) return;
+
+      for (const story of stories) {
+        story.hidden = story.dataset.stageStory !== selected.value;
+      }
+    };
+
+    controls?.addEventListener('change', showSelectedStory);
+    window.addEventListener('pageshow', showSelectedStory);
+    showSelectedStory();
+  }
+</script>
+
+<style>
+  .stage-set {
+    --floor-height: 3.25rem;
+    --easel-wood: #4e3626;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(3.75rem, 11vw, 8rem);
+    align-items: end;
+    gap: clamp(.75rem, 4vw, 3rem);
+    max-inline-size: 60rem;
+    margin: clamp(1.5rem, 3vw, 2.5rem) auto 0;
+    padding: clamp(2rem, 6vw, 5.25rem) clamp(.75rem, 4vw, 3.25rem) 3.75rem;
+    border-radius: .75rem;
+    background:
+      radial-gradient(ellipse at 50% 0%, transparent 38%, rgb(35 19 11 / 18%)),
+      var(--wall-warm);
+  }
+
+  .stage-set::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 var(--floor-height);
+    clip-path: polygon(47% 0, 53% 0, 100% 100%, 0 100%);
+    background: radial-gradient(ellipse at 50% 0%, #ffe8ba, var(--chalk-amber-hi) 38%, transparent 85%);
+    opacity: .34;
+    content: '';
+  }
+
+  .stage-set::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0 47% auto;
+    block-size: .55rem;
+    border-radius: 0 0 .2rem .2rem;
+    background: #37271e;
+    border-block-end: 2px solid #ffe8ba;
+    box-shadow: 0 .25rem .8rem var(--chalk-amber-hi);
+    content: '';
+  }
+
+  .stage-floor {
+    position: absolute;
+    isolation: isolate;
+    z-index: -1;
+    inset: auto 0 0;
+    block-size: var(--floor-height);
+    border-radius: 0 0 .75rem .75rem;
+    background:
+      radial-gradient(ellipse at 50% 25%, rgb(255 201 129 / 28%), transparent 70%),
+      linear-gradient(to bottom, var(--wood-mid), var(--wood-light) 76%, var(--wood-dark) 77%);
+    box-shadow: inset 0 1px 0 rgb(255 231 195 / 24%), inset 0 -.6rem 0 rgb(47 27 16 / 46%);
+  }
+
+  .stage-easel {
+    position: relative;
+    isolation: isolate;
+    min-inline-size: 0;
+  }
+
+  .stage-easel::before,
+  .stage-easel::after {
+    position: absolute;
+    z-index: -1;
+    inset-block-end: -1.85rem;
+    inline-size: clamp(.6rem, 1.8vw, 1.15rem);
+    block-size: 4.75rem;
+    border: 1px solid #34251c;
+    border-radius: .16rem;
+    background: linear-gradient(90deg, #34251c, #835b3e 42%, var(--easel-wood));
+    box-shadow: .12rem .2rem .25rem rgb(0 0 0 / 38%);
+    content: '';
+  }
+
+  .stage-easel::before { inset-inline-start: 13%; transform: rotate(12deg); }
+  .stage-easel::after { inset-inline-end: 13%; transform: rotate(-12deg); }
+
+  .stage-chalkboard {
+    min-block-size: 16rem;
+    padding: clamp(1rem, 3.6vw, 2.25rem);
+    border: clamp(.45rem, 1.1vw, .8rem) solid var(--easel-wood);
+    border-radius: .55rem;
+    background:
+      radial-gradient(ellipse at 29% 24%, rgb(245 239 230 / 6%), transparent 65%),
+      var(--chalkboard);
+    box-shadow:
+      0 0 0 1px #251b15,
+      0 .3rem 0 .08rem #34251c,
+      0 .8rem 1.5rem rgb(0 0 0 / 38%),
+      inset 0 0 0 1px rgb(0 0 0 / 54%),
+      inset 0 0 1rem rgb(0 0 0 / 40%);
+    color: var(--chalk-ink);
+  }
+
+  .stage-sessions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    min-inline-size: 0;
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .stage-sessions legend,
+  .stage-pick input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .stage-pick { min-inline-size: 0; cursor: pointer; }
+
+  .stage-pick span {
+    display: inline-block;
+    padding: .5em .85em;
+    border: 1px solid color-mix(in srgb, var(--chalk-muted) 65%, var(--chalkboard));
+    border-radius: 1.5em;
+    color: var(--chalk-ink);
+    font-size: .84rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .stage-pick input:checked + span {
+    border-color: var(--chalk-amber-hi);
+    background: var(--chalk-amber-hi);
+    color: var(--paper-ink);
+  }
+
+  .stage-pick:hover span { border-color: var(--chalk-amber-hi); }
+
+  .stage-pick input:focus-visible + span {
+    outline: 2px solid var(--chalk-amber-hi);
+    outline-offset: 3px;
+  }
+
+  .stage-story-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .stage-story-heading > div { min-inline-size: 0; }
+
+  .stage-story-logo {
+    flex: none;
+    inline-size: clamp(2.25rem, 6vw, 4rem);
+    block-size: auto;
+    aspect-ratio: 1;
+    border-radius: .35rem;
+    background: var(--paper-cream);
+    object-fit: contain;
+  }
+
+  .stage-stories h3 {
+    margin: .4rem 0 .6rem;
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .stage-tag {
+    margin: 0;
+    color: var(--chalk-amber-hi);
+    font-family: var(--theme-font-mono, monospace);
+    font-size: .76rem;
+    letter-spacing: .06em;
+  }
+
+  .stage-story {
+    margin: 0;
+    color: var(--chalk-muted);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+
+  .stage-microphone {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 64 / 169;
+    margin-block-end: -1.8rem;
+    overflow: hidden;
+    filter: drop-shadow(.5rem 1rem .5rem rgb(0 0 0 / 48%));
+  }
+
+  @media (max-width: 36rem) {
+    .stage-set {
+      grid-template-columns: minmax(0, 1fr) 2.8rem;
+      gap: .35rem;
+      padding-inline: .5rem;
+    }
+
+    .stage-chalkboard { min-block-size: 0; }
+    .stage-sessions { gap: .375rem; }
+    .stage-pick span { padding-inline: .65em; }
+  }
+</style>

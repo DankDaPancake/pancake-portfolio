@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: string | null;
+  alt: string;
+  missingLabel?: string;
+  expanded?: boolean;
+}
+
+const { src, alt, missingLabel, expanded = false } = Astro.props;
+// Public CMS files lack build-time metadata. Reserve the SVG opening's 164:128 ratio.
+const scale = expanded ? 8 : 3;
+---
+
+<span class:list={['gallery-photo', { 'gallery-photo-expanded': expanded }]}>
+  {src ? (
+    <Image src={src} alt={alt} width={164 * scale} height={128 * scale} loading="lazy" decoding="async" />
+  ) : (
+    <span class="gallery-photo-placeholder">
+      <svg viewBox="0 0 48 40" width="48" height="40" fill="none" aria-hidden="true" focusable="false">
+        <rect x="1" y="1" width="46" height="38" rx="3" />
+        <circle cx="33" cy="12" r="3" />
+        <path d="m2 32 13-13 9 9 7-6 15 13" />
+      </svg>
+      {missingLabel && <span>{missingLabel}</span>}
+    </span>
+  )}
+</span>
+
+<style>
+  .gallery-photo {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    aspect-ratio: 164 / 128;
+    overflow: hidden;
+    border-radius: .125rem;
+    background: var(--chalkboard);
+  }
+
+  .gallery-photo :global(img) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .gallery-photo:not(.gallery-photo-expanded) :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .gallery-photo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .7rem;
+    padding: .75rem;
+    background:
+      repeating-linear-gradient(145deg, transparent 0 8px, rgb(245 239 230 / 4%) 8px 9px),
+      radial-gradient(ellipse at top, #34251c, transparent 86%);
+    color: var(--chalk-muted);
+    font-size: .78rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .gallery-photo-placeholder svg {
+    color: var(--chalk-amber-hi);
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gallery-photo-expanded {
+    aspect-ratio: auto;
+    border-radius: .35rem;
+  }
+
+  .gallery-photo-expanded :global(img) {
+    block-size: auto;
+    max-block-size: 54dvh;
+    object-fit: contain;
+  }
+
+  .gallery-photo-expanded .gallery-photo-placeholder { min-block-size: 10rem; }
+</style>

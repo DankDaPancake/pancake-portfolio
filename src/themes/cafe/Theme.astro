@@ -1,0 +1,118 @@
+---
+import english from '../../data/cafe-content.en.json';
+import vietnamese from '../../data/cafe-content.vi.json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import type { ThemeProps } from '../types';
+import { MOTION_STORAGE_KEY } from '../coffee/scripts/motion-controller';
+import CoffeeBagShelf from './components/CoffeeBagShelf.astro';
+import CulturalStage from './components/CulturalStage.astro';
+import EspressoBarZone from './components/EspressoBarZone.astro';
+import GalleryWall from './components/GalleryWall.astro';
+import KnowledgeBookshelf from './components/KnowledgeBookshelf.astro';
+import LoungeTable from './components/LoungeTable.astro';
+import PancakeGuide from './components/PancakeGuide.astro';
+import StorefrontFacade from './components/StorefrontFacade.astro';
+import { CAFE_THEME_KEY } from './scripts/preferences';
+import styles from './styles/cafe.css?url';
+import type { CafeContent } from './types';
+
+type Props = ThemeProps;
+const { config, locale, profile } = Astro.props;
+const vi = locale === 'vi';
+const localizedContent = (vi ? vietnamese : english) as CafeContent;
+const content = {
+  ...localizedContent,
+  wipOrders: localizedContent.wipOrders ?? [],
+  projectBags: localizedContent.projectBags.map(bag => ({ ...bag, tags: bag.tags ?? [] })),
+  libraryBooks: localizedContent.libraryBooks.map(book => ({ ...book, tags: book.tags ?? [] })),
+  galleryFrames: localizedContent.galleryFrames ?? [],
+};
+const cafeProfile = {
+  ...profile,
+  identity: { ...profile.identity, portrait: config.media?.portrait || profile.identity.portrait },
+};
+const zoneProps = { locale, profile: cafeProfile, content };
+const base = import.meta.env.BASE_URL;
+const preview = Astro.url.pathname.endsWith('/preview/cafe/');
+const enPath = preview ? base + 'preview/cafe/' : base;
+const viPath = preview ? base + 'vi/preview/cafe/' : base + 'vi/';
+const zones = [
+  { id: 'facade', label: vi ? 'Mặt tiền' : 'Facade' },
+  { id: 'bar', label: vi ? 'Quầy pha' : 'Bar' },
+  { id: 'shelf', label: vi ? 'Kệ dự án' : 'Projects' },
+  { id: 'books', label: vi ? 'Tủ sách' : 'Books' },
+  { id: 'stage', label: vi ? 'Sân khấu' : 'Stage' },
+  { id: 'gallery', label: vi ? 'Ảnh' : 'Gallery' },
+  { id: 'lounge', label: vi ? 'Liên hệ' : 'Contact' },
+];
+---
+
+<BaseLayout locale={locale} config={config} bodyId="cafe-walkthrough">
+  <Fragment slot="head">
+    <script define:vars={{ motionStorageKey: MOTION_STORAGE_KEY, themeKey: CAFE_THEME_KEY }}>
+      const root = document.documentElement;
+      root.dataset.theme = 'dark';
+      try {
+        if (localStorage.getItem(themeKey) === 'light') root.dataset.theme = 'light';
+        const saved = localStorage.getItem(motionStorageKey);
+        if (saved === 'true' || saved === 'false') root.dataset.forceMotion = saved;
+      } catch {
+        // System motion preferences still apply when storage is unavailable.
+      }
+      const motion = root.dataset.forceMotion ?? String(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+      root.dataset.motion = motion === 'true' ? 'on' : 'off';
+    </script>
+    <link rel="stylesheet" href={styles} />
+  </Fragment>
+
+  <span class="cafe-texture tex-plaster tex-grain" aria-hidden="true"></span>
+  <a class="cafe-skip-link" href="#zone-facade">{vi ? 'Đến nội dung chính' : 'Skip to main content'}</a>
+  <header class="cafe-header">
+    <div class="cafe-header-inner">
+      <a class="cafe-wordmark" href="#zone-facade">
+        <img src={base + 'cafe-favicon.svg'} alt="" width="28" height="28" />
+        <span>DankDaPancake Café</span>
+      </a>
+      <nav class="cafe-nav" aria-label={vi ? 'Các khu trong quán' : 'Café areas'}>
+        {zones.map(({ id, label }) => <a href={`#zone-${id}`}>{label}</a>)}
+      </nav>
+      <div class="cafe-controls">
+        <nav class="cafe-languages" aria-label={vi ? 'Ngôn ngữ' : 'Language'}>
+          <a href={enPath} hreflang="en" lang="en" aria-current={!vi ? 'page' : undefined}>EN</a>
+          <a href={viPath} hreflang="vi" lang="vi" aria-current={vi ? 'page' : undefined}>VI</a>
+        </nav>
+        <button type="button" class="cafe-switch" data-light-toggle hidden>
+          <span class="cafe-day"><span aria-hidden="true">☀</span> {vi ? 'Sáng' : 'Light'}</span>
+          <span class="cafe-night"><span aria-hidden="true">☾</span> {vi ? 'Tối' : 'Dark'}</span>
+        </button>
+        <button type="button" class="cafe-switch cafe-motion" data-motion-toggle aria-pressed="false" hidden>
+          {vi ? 'Chuyển động' : 'Motion'}
+          <span aria-hidden="true" class="cafe-motion-on">{vi ? ' · Bật' : ' · On'}</span>
+          <span aria-hidden="true" class="cafe-motion-off">{vi ? ' · Tắt' : ' · Off'}</span>
+        </button>
+      </div>
+    </div>
+    <div class="cafe-progress" aria-hidden="true"></div>
+  </header>
+
+  <main class="cafe-walkthrough">
+    <StorefrontFacade {...zoneProps} />
+    <PancakeGuide locale={locale} />
+    <EspressoBarZone {...zoneProps} />
+    <CoffeeBagShelf {...zoneProps} />
+    <KnowledgeBookshelf {...zoneProps} />
+    <CulturalStage {...zoneProps} />
+    <GalleryWall {...zoneProps} />
+    <LoungeTable {...zoneProps} />
+  </main>
+
+  <script>
+    import { initCafeDialogs } from './scripts/dialogs';
+    import { initCafePreferences } from './scripts/preferences';
+    import { initCafeNavigation } from './scripts/navigation';
+
+    initCafePreferences();
+    initCafeNavigation();
+    initCafeDialogs();
+  </script>
+</BaseLayout>
