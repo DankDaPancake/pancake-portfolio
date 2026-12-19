@@ -4,10 +4,9 @@ html:has(#cafe-walkthrough) {
   scroll-behavior: smooth;
   scroll-padding-block-start: var(--cafe-header-height, 7rem);
   scrollbar-gutter: stable;
-  color-scheme: dark;
+  color-scheme: light;
   background: var(--theme-bg);
 }
-html[data-theme="light"]:has(#cafe-walkthrough) { color-scheme: light; background: #f4ede2; }
 html:has(#cafe-walkthrough dialog[open]) { overflow: hidden; }
 
 #cafe-walkthrough {
@@ -100,8 +99,6 @@ html:has(#cafe-walkthrough dialog[open]) { overflow: hidden; }
 }
 .cafe-switch:hover { border-color: var(--amber); }
 .cafe-switch[aria-pressed="true"] { color: var(--amber-hi); border-color: var(--amber); }
-html[data-theme="light"] .cafe-day,
-html:not([data-theme="light"]) .cafe-night,
 .cafe-motion[aria-pressed="true"] .cafe-motion-off,
 .cafe-motion[aria-pressed="false"] .cafe-motion-on { display: none; }
 .cafe-progress {

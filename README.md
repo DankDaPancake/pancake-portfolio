@@ -21,7 +21,7 @@ With `npm run dev`, open `/preview/coffee/` and `/preview/chess/` to compare the
 
 The Café Walkthrough is the default theme at `/` and `/vi/`, and is also available in dev at `/preview/cafe/` and `/vi/preview/cafe/`. Its sections read `src/data/cafe-content.en.json` and `src/data/cafe-content.vi.json`, which are also available in the local CMS. Add gallery images and logos through the corresponding fields. Keep dated entries in each list ordered from earliest to latest, with reserved items at the end.
 
-Café opens in Evening Roastery. The Light and Dark buttons switch between Morning and Evening and save the choice across both languages in `pancake_cafe_theme`. The CMS controls the evening palette. The morning palette and material blends live in `src/themes/cafe/styles/cafe-tokens.css`. Replace the repeating tiles in `public/textures/` using the same filenames to change the surfaces.
+Café always uses the Morning palette. Edit its colors in the CMS or `src/themes/cafe/config.json`. The material blends live in `src/themes/cafe/styles/cafe-tokens.css`. Replace the repeating tiles in `public/textures/` using the same filenames to change the surfaces.
 
 The Motion button saves the visitor's choice across both languages. With the system's reduced-motion setting and no saved choice, scroll-controlled scenes stay active and looping effects stop.
 
